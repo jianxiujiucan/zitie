@@ -1,0 +1,30 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "汉字数据服务：按年级提供拼音、笔划、笔画数、组词、结构、部首",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "data:fetch": "node scripts/fetch-curriculum.js",
+    "data:dict": "node scripts/extract-word-dict.js",
+    "data:build": "node scripts/build-data.js",
+    "data:strokes": "node scripts/build-strokes.js"
+  },
+  "dependencies": {
+    "cnchar": "^3.2.6",
+    "cnchar-order": "^3.2.6",
+    "cnchar-poly": "^3.2.6",
+    "cnchar-radical": "^3.2.6",
+    "cnchar-trad": "^3.2.6",
+    "cnchar-words": "^3.2.6",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "hanzi-writer-data": "^2.0.1",
+    "segmentit": "^2.0.3"
+  }
+}

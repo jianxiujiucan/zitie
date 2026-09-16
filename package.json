@@ -1,0 +1,30 @@
+{
+  "name": "hanzi-card-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "小学生一至六年级汉字卡片预览与批量出图（Vue 3 + Node.js）",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c green,cyan \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "data:fetch": "npm run data:fetch -w server",
+    "data:dict": "npm run data:dict -w server",
+    "data:build": "npm run data:build -w server",
+    "data:strokes": "npm run data:strokes -w server",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "verify:export": "node tools/verify-export.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "puppeteer-core": "^25.11.0"
+  }
+}

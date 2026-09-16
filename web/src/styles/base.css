@@ -1,0 +1,33 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #33312e;
+  --ink-soft: #6d675f;
+  --line: #e3dcd0;
+  --paper: #f6f3ed;
+  --card: #ffffff;
+  --brand: #2f7f7a;
+  --brand-soft: #e6f1f0;
+  --warn: #c8622f;
+  --grid: #d96a6a;
+  --hz-font: 'KaiTi', 'STKaiti', 'Kaiti SC', '楷体', 'Kaiti TC', serif;
+  --py-font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  --ui-font: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}

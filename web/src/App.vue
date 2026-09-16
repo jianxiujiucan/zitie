@@ -1,0 +1,477 @@
+<script setup>
+import { computed, nextTick, onMounted, reactive, ref } from 'vue';
+import { exportUrl, fetchGrade, fetchGrades, fetchGradeStrokes } from './api.js';
+import CardPage from './components/CardPage.vue';
+import { canvasToBlob, captureElement, downloadBlob, exportAllPages } from './utils/export-images.js';
+
+const CHARS_PER_PAGE = 3;
+
+const grades = ref([]);
+const level = ref(1);
+const grade = ref(null);
+const strokeMap = ref(null);
+const loading = ref(false);
+const error = ref('');
+const status = ref('');
+
+const pageIndex = ref(0);
+const pageRef = ref(null);
+const viewportRef = ref(null);
+
+const options = reactive({
+  gridStyle: 'mi',
+  scale: 2,
+  format: 'png',
+});
+
+const generating = ref(false);
+const progress = reactive({ done: 0, total: 0 });
+let stopFlag = false;
+
+const totalPages = computed(() => Math.max(1, Math.ceil((grade.value?.chars.length ?? 0) / CHARS_PER_PAGE)));
+const pageNumber = computed(() => pageIndex.value + 1);
+const pageItems = computed(() => {
+  const chars = grade.value?.chars ?? [];
+  const start = pageIndex.value * CHARS_PER_PAGE;
+  return [0, 1, 2].map((offset) => chars[start + offset] ?? null);
+});
+const progressPercent = computed(() =>
+  progress.total ? Math.round((progress.done / progress.total) * 100) : 0,
+);
+
+async function loadGrades() {
+  const data = await fetchGrades();
+  grades.value = data.grades;
+}
+
+async function loadGrade(nextLevel = level.value) {
+  loading.value = true;
+  error.value = '';
+  status.value = '';
+  try {
+    // 笔顺 SVG 数据与汉字数据并行加载；strokes 为 null 时前端按字回退文字笔画名称
+    const [gradeData, strokesData] = await Promise.all([fetchGrade(nextLevel), fetchGradeStrokes(nextLevel)]);
+    grade.value = gradeData;
+    strokeMap.value = strokesData.strokes ?? null;
+    level.value = nextLevel;
+    pageIndex.value = 0;
+    progress.done = 0;
+    progress.total = 0;
+  } catch (err) {
+    error.value = err.message;
+  } finally {
+    loading.value = false;
+  }
+}
+
+function goToPage(index) {
+  const target = Math.min(Math.max(index, 0), totalPages.value - 1);
+  pageIndex.value = target;
+}
+
+async function goToPageAndWait(index) {
+  pageIndex.value = index;
+  await nextTick();
+  if (generating.value) viewportRef.value?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+async function startGenerate() {
+  if (!grade.value || generating.value) return;
+  generating.value = true;
+  stopFlag = false;
+  error.value = '';
+  progress.done = 0;
+  progress.total = totalPages.value;
+  status.value = '正在依次渲染每一页……';
+
+  try {
+    const { blob, count } = await exportAllPages({
+      totalPages: totalPages.value,
+      getPageElement: () => pageRef.value,
+      goToPage: goToPageAndWait,
+      shouldStop: () => stopFlag,
+      scale: options.scale,
+      format: options.format,
+      fileBaseName: `${grade.value.label}汉字卡片`,
+      onProgress: (done, total) => {
+        progress.done = done;
+        progress.total = total;
+        status.value = `正在生成第 ${done} / ${total} 张图片……`;
+      },
+    });
+
+    if (blob) {
+      downloadBlob(blob, `${grade.value.label}汉字卡片_共${count}张.zip`);
+      status.value = stopFlag
+        ? `已取消，已打包 ${count} 张图片为 zip 下载。`
+        : `完成！共生成 ${count} 张图片，已打包为 zip 开始下载。`;
+    } else {
+      status.value = '已取消，未生成图片。';
+    }
+  } catch (err) {
+    error.value = `生成失败：${err.message}`;
+  } finally {
+    generating.value = false;
+  }
+}
+
+function cancelGenerate() {
+  stopFlag = true;
+  status.value = '正在停止……';
+}
+
+async function downloadCurrentPage() {
+  if (!pageRef.value || !grade.value) return;
+  status.value = '正在导出当前页图片……';
+  try {
+    const canvas = await captureElement(pageRef.value, options.scale);
+    const blob = await canvasToBlob(canvas, options.format);
+    const ext = options.format === 'jpg' ? 'jpg' : 'png';
+    downloadBlob(blob, `${grade.value.label}汉字卡片_第${String(pageNumber.value).padStart(3, '0')}张.${ext}`);
+    status.value = `已导出第 ${pageNumber.value} 张图片。`;
+  } catch (err) {
+    error.value = `导出失败：${err.message}`;
+    status.value = '';
+  }
+}
+
+function openExport(format) {
+  if (!grade.value) return;
+  window.open(exportUrl(grade.value.level, format), '_blank');
+}
+
+onMounted(async () => {
+  try {
+    await loadGrades();
+    await loadGrade(1);
+  } catch (err) {
+    error.value = `无法连接 Node.js 服务：${err.message}`;
+  }
+});
+</script>
+
+<template>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>小学汉字卡片生成器</h1>
+        <p>Vue 3 + Node.js · 一至六年级生字（拼音 / 笔划 / 笔画数 / 组词 / 结构 / 部首）</p>
+      </div>
+      <div class="brand-side">
+        <span class="version-tag">v1.0</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <label class="field">
+          <span class="field-label">选择年级</span>
+          <select :value="level" :disabled="generating" @change="loadGrade(Number($event.target.value))">
+            <option v-for="g in grades" :key="g.level" :value="g.level">
+              {{ g.label }}（{{ g.count }} 个生字）
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">格子样式</span>
+          <select v-model="options.gridStyle" :disabled="generating">
+            <option value="mi">米字格</option>
+            <option value="tian">田字格</option>
+            <option value="none">无格</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">清晰度</span>
+          <select v-model.number="options.scale" :disabled="generating">
+            <option :value="2">标准（2 倍）</option>
+            <option :value="3">高清（3 倍）</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">图片格式</span>
+          <select v-model="options.format" :disabled="generating">
+            <option value="png">PNG（清晰）</option>
+            <option value="jpg">JPG（体积小）</option>
+          </select>
+        </label>
+
+        <div class="field actions">
+          <span class="field-label">操作</span>
+          <div class="action-row">
+            <button class="btn primary" :disabled="generating || !grade" @click="startGenerate">
+              {{ generating ? '生成中…' : '一键生成全部图片' }}
+            </button>
+            <button v-if="generating" class="btn danger" @click="cancelGenerate">取消</button>
+            <button class="btn" :disabled="generating" @click="downloadCurrentPage">导出当前页图片</button>
+            <button class="btn ghost" :disabled="generating" @click="openExport('json')">导出数据 JSON</button>
+            <button class="btn ghost" :disabled="generating" @click="openExport('csv')">导出数据 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-area">
+        <div class="progress" :class="{ active: generating }">
+          <div class="progress-bar" :style="{ width: `${progressPercent}%` }"></div>
+        </div>
+        <p class="status-text">
+          <template v-if="generating">生成进度：{{ progress.done }} / {{ progress.total }}（{{ progressPercent }}%）</template>
+          <template v-else-if="status">{{ status }}</template>
+          <template v-else-if="grade">
+            {{ grade.label }}共 {{ grade.count }} 个生字，每页 3 个，共 {{ totalPages }} 张图片。
+          </template>
+          <template v-else>正在加载数据……</template>
+        </p>
+        <p v-if="error" class="status-text error">{{ error }}</p>
+      </div>
+    </section>
+
+    <main class="preview" ref="viewportRef">
+      <div v-if="loading" class="loading">正在加载汉字数据……</div>
+      <div v-else ref="pageRef" class="page-shell">
+        <CardPage
+          :grade-label="grade?.label ?? ''"
+          :page-number="pageNumber"
+          :total-pages="totalPages"
+          :items="pageItems"
+          :grid-style="options.gridStyle"
+          :total-chars="grade?.chars.length ?? 0"
+          :stroke-map="strokeMap"
+        />
+      </div>
+    </main>
+
+    <nav class="pager">
+      <button class="btn" :disabled="pageNumber <= 1 || generating" @click="goToPage(pageIndex - 1)">
+        ← 上一页
+      </button>
+      <div class="pager-info">
+        <strong>第 {{ pageNumber }} 页</strong>
+        <span>共 {{ totalPages }} 页</span>
+      </div>
+      <button class="btn" :disabled="pageNumber >= totalPages || generating" @click="goToPage(pageIndex + 1)">
+        下一页 →
+      </button>
+    </nav>
+
+    <footer class="foot">
+      <p>
+        生字表来源：统编版（人教版）小学语文 12 册；属性数据来源：cnchar 汉字库。
+        点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip 下载。
+      </p>
+    </footer>
+  </div>
+</template>
+
+<style scoped>
+.app {
+  min-height: 100vh;
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1140px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: #2b2925;
+}
+
+.brand p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.version-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 12px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 1140px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.field select {
+  min-width: 160px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+}
+
+.field.actions {
+  flex: 1 1 420px;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #c9c2b5;
+  background: #faf8f4;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #296e6a;
+}
+
+.btn.danger {
+  border-color: #e0b9a8;
+  background: #fdf3ee;
+  color: var(--warn);
+}
+
+.btn.ghost {
+  color: var(--ink-soft);
+}
+
+.status-area {
+  margin-top: 14px;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #efeae1;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2f7f7a, #62b0a6);
+  transition: width 0.2s ease;
+}
+
+.status-text {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.status-text.error {
+  color: var(--warn);
+}
+
+.preview {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+
+.page-shell {
+  flex: 0 0 auto;
+}
+
+.loading {
+  padding: 60px 0;
+  color: var(--ink-soft);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.pager-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.pager-info strong {
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.foot {
+  max-width: 1140px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #9c9384;
+}
+
+.foot p {
+  margin: 0;
+}
+
+@media (max-width: 1140px) {
+  .preview {
+    justify-content: flex-start;
+  }
+}
+</style>

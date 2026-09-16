@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-09-15T07:19:39.497Z",
+  "source": "https://github.com/baileexing/LowerSchoolChineseLearning",
+  "totalChars": 2487,
+  "grades": [
+    {
+      "level": 1,
+      "label": "一年级",
+      "count": 288,
+      "withWords": 288
+    },
+    {
+      "level": 2,
+      "label": "二年级",
+      "count": 499,
+      "withWords": 499
+    },
+    {
+      "level": 3,
+      "label": "三年级",
+      "count": 500,
+      "withWords": 500
+    },
+    {
+      "level": 4,
+      "label": "四年级",
+      "count": 500,
+      "withWords": 500
+    },
+    {
+      "level": 5,
+      "label": "五年级",
+      "count": 400,
+      "withWords": 400
+    },
+    {
+      "level": 6,
+      "label": "六年级",
+      "count": 300,
+      "withWords": 300
+    }
+  ]
+}
