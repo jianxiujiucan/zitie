@@ -1,6 +1,6 @@
 <script setup>
-import { computed } from 'vue';
-import StrokeSteps from './StrokeSteps.vue';
+import { computed } from "vue";
+import StrokeSteps from "./StrokeSteps.vue";
 
 /**
  * 单个字帖行（版式参照 design/html/index.html）：
@@ -10,20 +10,20 @@ const props = defineProps({
   /** 汉字数据对象；为空时渲染无字空行（格线完整），保证每页排版一致 */
   item: { type: Object, default: null },
   /** 描红格线样式：米字格 mi（加对角虚线）/ 田字格 tian / 无格 none */
-  gridStyle: { type: String, default: 'tian' },
+  gridStyle: { type: String, default: "tian" },
   /** 该字的逐笔 SVG path 数组（已烘焙 y 翻转）；无数据或笔画数不符时回退文字笔画名称 */
   strokePaths: { type: Array, default: null },
 });
 
-const hasGrid = computed(() => props.gridStyle !== 'none');
-const showDiagonal = computed(() => props.gridStyle === 'mi');
+const hasGrid = computed(() => props.gridStyle !== "none");
+const showDiagonal = computed(() => props.gridStyle === "mi");
 
 /** 有 SVG 数据且与 cnchar 笔画数一致才用图形笔顺，否则回退文字（不大改、不静默） */
 const useStrokeSvg = computed(() => {
   if (!props.item || !props.strokePaths) return false;
   if (props.strokePaths.length !== props.item.strokeCount) {
     console.warn(
-      `[笔顺图]「${props.item.char}」SVG 笔画数（${props.strokePaths.length}）与数据笔画数（${props.item.strokeCount}）不一致，回退文字显示`,
+      `[笔顺图]「${props.item.char}」SVG 笔画数（${props.strokePaths.length}）与数据笔画数（${props.item.strokeCount}）不一致，回退文字显示`
     );
     return false;
   }
@@ -35,7 +35,7 @@ const useStrokeSvg = computed(() => {
   <article class="wrapper" :class="{ 'is-empty': !item }">
     <div class="box">
       <!-- 左列：楷体大字方框 -->
-      <div class="mainText">{{ item?.char ?? '' }}</div>
+      <div class="mainText">{{ item?.char ?? "" }}</div>
 
       <div class="content">
         <div class="order">
@@ -43,8 +43,13 @@ const useStrokeSvg = computed(() => {
             <span>笔顺：</span>
             <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
             <ol v-else class="stroke-list">
-              <li v-for="(name, i) in item.strokeNames" :key="i" class="stroke-chip">
-                <b>{{ i + 1 }}</b>{{ name }}
+              <li
+                v-for="(name, i) in item.strokeNames"
+                :key="i"
+                class="stroke-chip"
+              >
+                <b>{{ i + 1 }}</b
+                >{{ name }}
               </li>
             </ol>
           </template>
@@ -52,14 +57,14 @@ const useStrokeSvg = computed(() => {
 
         <div class="detail">
           <ul v-if="item">
-            <li>结构：{{ item.structure || '—' }}</li>
-            <li>部首：{{ item.radical || '—' }}</li>
-            <li>组词：{{ item.words.length ? item.words.join('、') : '—' }}</li>
+            <li>结构：{{ item.structure || "—" }}</li>
+            <li>部首：{{ item.radical || "—" }}</li>
+            <li>组词：{{ item.words.length ? item.words.join("、") : "—" }}</li>
           </ul>
         </div>
 
         <div class="pinyin">
-          <p class="demo">{{ item?.pinyin ?? '' }}</p>
+          <p class="demo">{{ item?.pinyin ?? "" }}</p>
           <ul>
             <li v-for="n in 7" :key="n"></li>
           </ul>
@@ -70,17 +75,20 @@ const useStrokeSvg = computed(() => {
     <!-- 2 行 × 10 列描红格：首行浅绿范字，次行空白 -->
     <ul class="grid" :class="`grid-${gridStyle}`">
       <li v-for="i in 20" :key="i">
+        <!-- 米字格：横竖中线 + 对角线全部由 SVG 虚线绘制（不用 li 伪元素） -->
         <svg
           v-if="showDiagonal"
-          class="diag-lines"
+          class="mi-lines"
           viewBox="0 0 72 72"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          <line x1="0" y1="36" x2="72" y2="36" />
+          <line x1="36" y1="0" x2="36" y2="72" />
           <line x1="0" y1="0" x2="72" y2="72" />
           <line x1="72" y1="0" x2="0" y2="72" />
         </svg>
-        {{ item && i <= 10 ? item.char : '' }}
+        {{ item && i <= 10 ? item.char : "" }}
       </li>
     </ul>
   </article>
@@ -123,15 +131,17 @@ const useStrokeSvg = computed(() => {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 49px;
+  height: 50px;
   border-bottom: solid 2px var(--cb-line);
   font-size: 16px;
 }
 
 .detail {
   display: flex;
+  align-items: center;
   padding: 10px 16px;
   font-size: 16px;
+  height: 46px;
 }
 
 .detail ul {
@@ -204,6 +214,7 @@ const useStrokeSvg = computed(() => {
 }
 
 .pinyin ul li {
+  width: 72px;
   height: 45px;
   border-left: 2px solid var(--cb-line);
   box-sizing: border-box;
@@ -215,7 +226,7 @@ const useStrokeSvg = computed(() => {
   left: 0;
   width: 100%;
   border-bottom: dotted 1.5px var(--cb-line-soft);
-  content: '';
+  content: "";
 }
 
 .pinyin::before {
@@ -253,7 +264,7 @@ const useStrokeSvg = computed(() => {
 .grid li::before,
 .grid li::after {
   position: absolute;
-  content: '';
+  content: "";
 }
 
 .grid li::before {
@@ -276,12 +287,18 @@ const useStrokeSvg = computed(() => {
   display: none;
 }
 
+/* 米字格：十字虚线改由 SVG 绘制，去掉伪元素 */
+.grid-mi li::before,
+.grid-mi li::after {
+  display: none;
+}
+
 /* 每行最后一格补右边框（边框拼接：格线 = 左/下边框，末格补右） */
 .grid li:nth-child(10n) {
   border-right: solid 2px var(--cb-line);
 }
 
-.diag-lines {
+.mi-lines {
   position: absolute;
   top: 0;
   left: 0;
@@ -289,9 +306,9 @@ const useStrokeSvg = computed(() => {
   height: 100%;
 }
 
-.diag-lines line {
+.mi-lines line {
   stroke: var(--cb-line-soft);
-  stroke-width: 1;
+  stroke-width: 1.5;
   stroke-dasharray: 3 2;
 }
 </style>
