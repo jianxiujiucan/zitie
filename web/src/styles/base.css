@@ -12,6 +12,11 @@
   --brand-soft: #e6f1f0;
   --warn: #c8622f;
   --grid: #d96a6a;
+  /* 字帖配色：橄榄绿格线 / 浅绿描红字 / 笔顺当前笔红 */
+  --cb-line: #8d9c58;
+  --cb-line-soft: #b3bf8e;
+  --cb-trace: #d6e0c2;
+  --cb-stroke-red: #c53f3f;
   --hz-font: 'KaiTi', 'STKaiti', 'Kaiti SC', '楷体', 'Kaiti TC', serif;
   --py-font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
   --ui-font: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;

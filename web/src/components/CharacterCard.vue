@@ -1,12 +1,11 @@
 <script setup>
 import { computed } from 'vue';
-import PinyinLines from './PinyinLines.vue';
 import StrokeSteps from './StrokeSteps.vue';
 
 const props = defineProps({
-  /** 汉字数据对象；为空时渲染占位卡片，保证每页排版一致 */
+  /** 汉字数据对象；为空时渲染无字空行（格线完整），保证每页排版一致 */
   item: { type: Object, default: null },
-  /** 米字格 mi / 田字格 tian / 无格 none */
+  /** 描红格线样式：米字格 mi / 田字格 tian / 无格 none */
   gridStyle: { type: String, default: 'mi' },
   /** 该字的逐笔 SVG path 数组（已烘焙 y 翻转）；无数据或笔画数不符时回退文字笔画名称 */
   strokePaths: { type: Array, default: null },
@@ -29,184 +28,118 @@ const useStrokeSvg = computed(() => {
 </script>
 
 <template>
-  <article class="character-card" :class="{ 'is-empty': !item }">
-    <template v-if="item">
-      <header class="card-pinyin">
-        <PinyinLines :text="item.pinyin" :row-height="26" />
-        <p v-if="item.pinyinAll && item.pinyinAll.length > 1" class="pinyin-all">
-          多音字：{{ item.pinyinAll.join(' / ') }}
-        </p>
-      </header>
+  <article class="copybook-row" :class="{ 'is-empty': !item }">
+    <div class="row-top">
+      <!-- 左列：楷体大字，无格线 -->
+      <div class="big-char">{{ item?.char ?? '' }}</div>
 
-      <div class="card-core">
-        <div class="char-grid" :class="`grid-${gridStyle}`">
-          <svg v-if="hasGrid" class="grid-svg" viewBox="0 0 200 200" width="200" height="200">
-            <rect x="0.5" y="0.5" width="199" height="199" fill="none" stroke="#d96a6a" stroke-width="2" />
-            <line x1="0" y1="100" x2="200" y2="100" stroke="#e7a6a6" stroke-width="1.5" stroke-dasharray="7 6" />
-            <line x1="100" y1="0" x2="100" y2="200" stroke="#e7a6a6" stroke-width="1.5" stroke-dasharray="7 6" />
-            <template v-if="showDiagonal">
-              <line x1="0" y1="0" x2="200" y2="200" stroke="#f0c8c8" stroke-width="1.5" stroke-dasharray="7 6" />
-              <line x1="200" y1="0" x2="0" y2="200" stroke="#f0c8c8" stroke-width="1.5" stroke-dasharray="7 6" />
-            </template>
-          </svg>
-          <span class="char-glyph">{{ item.char }}</span>
+      <div class="row-info">
+        <div class="info-line stroke-line">
+          <template v-if="item">
+            <span class="info-label">笔顺：</span>
+            <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
+            <ol v-else class="stroke-list">
+              <li v-for="(name, i) in item.strokeNames" :key="i" class="stroke-chip">
+                <b>{{ i + 1 }}</b>{{ name }}
+              </li>
+            </ol>
+          </template>
         </div>
 
-        <dl class="char-meta">
-          <div class="meta-row">
-            <dt>笔画数</dt>
-            <dd>{{ item.strokeCount }} 画</dd>
+        <div class="info-line meta-line">
+          <template v-if="item">
+            <span class="meta-item">结构：{{ item.structure || '—' }}</span>
+            <span class="meta-item">部首：{{ item.radical || '—' }}</span>
+            <span class="meta-item meta-words">
+              组词：
+              <i v-for="word in item.words" :key="word" class="word-chip">{{ word }}</i>
+              <i v-if="!item.words.length" class="word-chip is-empty">—</i>
+            </span>
+          </template>
+        </div>
+
+        <div class="info-line pinyin-line">
+          <span v-if="item" class="pinyin-text">{{ item.pinyin }}</span>
+          <!-- 空白四线三格，供书写练习 -->
+          <div class="pinyin-practice">
+            <i v-for="n in 6" :key="n" class="pp-cell"></i>
           </div>
-          <div class="meta-row">
-            <dt>部首</dt>
-            <dd>
-              {{ item.radical || '—' }}
-              <small v-if="item.radicalCount">（{{ item.radicalCount }} 画）</small>
-            </dd>
-          </div>
-          <div class="meta-row">
-            <dt>结构</dt>
-            <dd>{{ item.structure || '—' }}</dd>
-          </div>
-        </dl>
+        </div>
       </div>
+    </div>
 
-      <section class="card-block">
-        <h3 class="block-title">笔划（笔顺）</h3>
-        <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
-        <ol v-else class="stroke-list">
-          <li v-for="(name, i) in item.strokeNames" :key="i" class="stroke-chip">
-            <b>{{ i + 1 }}</b>{{ name }}
-          </li>
-        </ol>
-      </section>
-
-      <section class="card-block">
-        <h3 class="block-title">组词</h3>
-        <ul class="word-list">
-          <li v-for="word in item.words" :key="word" class="word-chip">{{ word }}</li>
-          <li v-if="!item.words.length" class="word-chip is-empty">—</li>
-        </ul>
-      </section>
-    </template>
+    <!-- 2 行 × 10 列描红格：首行浅绿范字，次行空白 -->
+    <div class="trace-grid">
+      <div v-for="i in 20" :key="i" class="trace-cell">
+        <svg v-if="hasGrid" class="trace-lines" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="65" x2="100" y2="65" />
+          <line x1="50" y1="0" x2="50" y2="130" />
+          <template v-if="showDiagonal">
+            <line x1="0" y1="0" x2="100" y2="130" />
+            <line x1="100" y1="0" x2="0" y2="130" />
+          </template>
+        </svg>
+        <span v-if="item && i <= 10" class="trace-char">{{ item.char }}</span>
+      </div>
+    </div>
   </article>
 </template>
 
 <style scoped>
-.character-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 504px;
-  padding: 14px 14px 16px;
-  border: 1px solid #e5ded1;
-  border-radius: 14px;
+.copybook-row {
+  border: 1.5px solid var(--cb-line);
   background: #ffffff;
 }
 
-.card-pinyin {
+/* ---- 上部：左大字 + 右三行 ---- */
+.row-top {
   display: flex;
-  flex-direction: column;
-  /* 固定高度，保证“多音字”那一行不会把下面的格子挤下去，三张卡片保持对齐 */
-  height: 96px;
-  padding: 2px 8px 0;
+  height: 162px;
 }
 
-.pinyin-all {
-  margin: 4px 0 0;
-  font-size: 11px;
-  line-height: 1.3;
-  color: #a08a6c;
-  text-align: center;
-}
-
-.card-core {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.char-grid {
-  position: relative;
+.big-char {
   flex: 0 0 auto;
-  width: 160px;
-  height: 160px;
+  width: 190px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.grid-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.char-glyph {
-  position: relative;
+  border-right: 1px solid var(--cb-line);
   font-family: var(--hz-font);
-  font-size: 108px;
+  font-size: 120px;
   line-height: 1;
   color: #23211f;
 }
 
-.char-meta {
+.row-info {
   flex: 1 1 auto;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  min-width: 0;
 }
 
-.meta-row {
+.info-line {
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: #f7f4ee;
+  align-items: center;
+  padding: 0 14px;
 }
 
-.meta-row dt {
-  font-size: 11px;
-  color: #978d7e;
+.info-line + .info-line {
+  border-top: 1px solid var(--cb-line);
 }
 
-.meta-row dd {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: #33302b;
+.stroke-line {
+  height: 48px;
+  gap: 4px;
 }
 
-.meta-row dd small {
-  font-size: 11px;
-  font-weight: 400;
-  color: #978d7e;
+.info-label {
+  flex: 0 0 auto;
+  font-size: 17px;
+  color: var(--ink);
 }
 
-.card-block {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 0;
-}
-
-.card-block:first-of-type {
-  flex: 1 1 auto;
-  overflow: hidden;
-}
-
-.block-title {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: #8d8475;
-}
-
-.stroke-list,
-.word-list {
+/* 回退用的文字笔画名称 chips */
+.stroke-list {
   display: flex;
   flex-wrap: wrap;
   gap: 3px 4px;
@@ -234,13 +167,30 @@ const useStrokeSvg = computed(() => {
   color: #a9a094;
 }
 
+.meta-line {
+  height: 48px;
+  gap: 26px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.meta-words {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .word-chip {
   padding: 3px 9px;
   border-radius: 999px;
   background: #eaf3f1;
   color: #2b6b67;
   font-size: 14px;
+  font-style: normal;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .word-chip.is-empty {
@@ -248,8 +198,106 @@ const useStrokeSvg = computed(() => {
   color: #a9a094;
 }
 
-.character-card.is-empty {
-  border-style: dashed;
-  background: #fcfbf8;
+/* ---- 拼音行：左拼音文本 + 右 6 格空白四线三格 ---- */
+.pinyin-line {
+  flex: 1 1 auto;
+  gap: 12px;
+}
+
+.pinyin-text {
+  flex: 0 0 auto;
+  width: 170px;
+  font-family: var(--py-font);
+  font-size: 32px;
+  color: #1f5d59;
+}
+
+.pinyin-practice {
+  position: relative;
+  flex: 1 1 auto;
+  height: 56px;
+  display: flex;
+  border-top: 1px solid var(--cb-line);
+  border-bottom: 1px solid var(--cb-line);
+}
+
+/* 中间两条虚线（四线三格） */
+.pinyin-practice::before,
+.pinyin-practice::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--cb-line-soft);
+}
+
+.pinyin-practice::before {
+  top: 33.3%;
+}
+
+.pinyin-practice::after {
+  top: 66.6%;
+}
+
+.pp-cell {
+  flex: 1 1 0;
+  border-left: 1px dashed var(--cb-line-soft);
+}
+
+.pp-cell:first-child {
+  border-left: none;
+}
+
+/* ---- 描红格 ---- */
+.trace-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  border-top: 1.5px solid var(--cb-line);
+}
+
+.trace-cell {
+  position: relative;
+  height: 130px;
+  border-right: 1px solid var(--cb-line);
+  border-bottom: 1px solid var(--cb-line);
+}
+
+/* 最右列与最下行的边框由格外框补齐，避免双边 */
+.trace-cell:nth-child(10n) {
+  border-right: none;
+}
+
+.trace-cell:nth-child(n + 11) {
+  border-bottom: none;
+}
+
+.trace-lines {
+  position: absolute;
+  /* 不用 inset 简写：html2canvas 不支持，导出时会丢定位 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trace-lines line {
+  stroke: var(--cb-line-soft);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.trace-char {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hz-font);
+  font-size: 88px;
+  line-height: 1;
+  color: var(--cb-trace);
 }
 </style>

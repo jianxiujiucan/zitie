@@ -1,7 +1,8 @@
 <script setup>
+import { computed } from 'vue';
 import CharacterCard from './CharacterCard.vue';
 
-defineProps({
+const props = defineProps({
   /** 年级名称，例如 “一年级” */
   gradeLabel: { type: String, default: '' },
   /** 当前页序号，从 1 开始 */
@@ -14,22 +15,25 @@ defineProps({
   /** 逐笔 SVG 路径表：{ 字: [path, …] }，未生成数据时为 null */
   strokeMap: { type: Object, default: null },
 });
+
+/** 页头标题 = 年级 + 本页首字的册次（如“一年级下册”）；数据按册排序，极少跨页 */
+const pageTitle = computed(() => {
+  const volume = props.items.find(Boolean)?.volume ?? '';
+  return `${props.gradeLabel}${volume}`;
+});
 </script>
 
 <template>
   <section class="card-page">
     <header class="page-head">
-      <div class="head-left">
-        <h2 class="page-title">{{ gradeLabel }}汉字卡片</h2>
-        <p class="page-sub">拼音 · 笔划 · 笔画数 · 组词 · 结构 · 部首</p>
-      </div>
-      <div class="head-right">
-        <span class="page-index">第 {{ pageNumber }} / {{ totalPages }} 页</span>
-        <span v-if="totalChars" class="page-count">共 {{ totalChars }} 个生字</span>
+      <h2 class="page-title">{{ pageTitle }}</h2>
+      <div class="head-fields">
+        <span class="head-field">姓名：<i class="blank-line"></i></span>
+        <span class="head-field">日期：<i class="blank-line"></i></span>
       </div>
     </header>
 
-    <div class="card-row">
+    <div class="row-list">
       <CharacterCard
         v-for="(item, i) in items"
         :key="item?.char ?? `slot-${i}`"
@@ -42,49 +46,56 @@ defineProps({
 </template>
 
 <style scoped>
+/* A4 纵向比例：210:297，1080 宽对应约 1528 高 */
 .card-page {
   width: 1080px;
-  padding: 26px 30px 30px;
-  border: 1px solid #e0d9cc;
-  border-radius: 18px;
+  height: 1528px;
+  padding: 40px 40px 44px;
   background: #ffffff;
+  display: flex;
+  flex-direction: column;
 }
 
 .page-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  border-bottom: 2px solid #ead9c0;
+  padding: 0 4px;
+  margin-bottom: 30px;
 }
 
 .page-title {
   margin: 0;
-  font-size: 24px;
-  letter-spacing: 0.06em;
-  color: #33302b;
+  font-family: 'SimSun', 'Songti SC', serif;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
-.page-sub {
-  margin: 4px 0 0;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: #a08a6c;
+.head-fields {
+  display: flex;
+  gap: 34px;
+  padding-bottom: 6px;
 }
 
-.head-right {
+.head-field {
+  display: inline-flex;
+  align-items: flex-end;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.blank-line {
+  display: inline-block;
+  width: 130px;
+  border-bottom: 1px solid #9a948a;
+}
+
+.row-list {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
-  font-size: 13px;
-  color: #8d8475;
-}
-
-.card-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  justify-content: space-between;
 }
 </style>
