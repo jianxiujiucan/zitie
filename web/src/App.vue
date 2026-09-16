@@ -19,7 +19,7 @@ const pageRef = ref(null);
 const viewportRef = ref(null);
 
 const options = reactive({
-  gridStyle: 'mi',
+  gridStyle: 'tian',
   scale: 2,
   format: 'png',
 });

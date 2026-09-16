@@ -2,11 +2,15 @@
 import { computed } from 'vue';
 import StrokeSteps from './StrokeSteps.vue';
 
+/**
+ * 单个字帖行（版式参照 design/html/index.html）：
+ * 左大字方框 + 右侧「笔顺 / 结构·部首·组词 / 拼音练习格」+ 两行 10 列田字格（首行浅绿范字、次行空白）。
+ */
 const props = defineProps({
   /** 汉字数据对象；为空时渲染无字空行（格线完整），保证每页排版一致 */
   item: { type: Object, default: null },
-  /** 描红格线样式：米字格 mi / 田字格 tian / 无格 none */
-  gridStyle: { type: String, default: 'mi' },
+  /** 描红格线样式：米字格 mi（加对角虚线）/ 田字格 tian / 无格 none */
+  gridStyle: { type: String, default: 'tian' },
   /** 该字的逐笔 SVG path 数组（已烘焙 y 翻转）；无数据或笔画数不符时回退文字笔画名称 */
   strokePaths: { type: Array, default: null },
 });
@@ -28,15 +32,15 @@ const useStrokeSvg = computed(() => {
 </script>
 
 <template>
-  <article class="copybook-row" :class="{ 'is-empty': !item }">
-    <div class="row-top">
-      <!-- 左列：楷体大字，无格线 -->
-      <div class="big-char">{{ item?.char ?? '' }}</div>
+  <article class="wrapper" :class="{ 'is-empty': !item }">
+    <div class="box">
+      <!-- 左列：楷体大字方框 -->
+      <div class="mainText">{{ item?.char ?? '' }}</div>
 
-      <div class="row-info">
-        <div class="info-line stroke-line">
+      <div class="content">
+        <div class="order">
           <template v-if="item">
-            <span class="info-label">笔顺：</span>
+            <span>笔顺：</span>
             <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
             <ol v-else class="stroke-list">
               <li v-for="(name, i) in item.strokeNames" :key="i" class="stroke-chip">
@@ -46,96 +50,96 @@ const useStrokeSvg = computed(() => {
           </template>
         </div>
 
-        <div class="info-line meta-line">
-          <template v-if="item">
-            <span class="meta-item">结构：{{ item.structure || '—' }}</span>
-            <span class="meta-item">部首：{{ item.radical || '—' }}</span>
-            <span class="meta-item meta-words">
-              组词：
-              <i v-for="word in item.words" :key="word" class="word-chip">{{ word }}</i>
-              <i v-if="!item.words.length" class="word-chip is-empty">—</i>
-            </span>
-          </template>
+        <div class="detail">
+          <ul v-if="item">
+            <li>结构：{{ item.structure || '—' }}</li>
+            <li>部首：{{ item.radical || '—' }}</li>
+            <li>组词：{{ item.words.length ? item.words.join('、') : '—' }}</li>
+          </ul>
         </div>
 
-        <div class="info-line pinyin-line">
-          <span v-if="item" class="pinyin-text">{{ item.pinyin }}</span>
-          <!-- 空白四线三格，供书写练习 -->
-          <div class="pinyin-practice">
-            <i v-for="n in 6" :key="n" class="pp-cell"></i>
-          </div>
+        <div class="pinyin">
+          <p class="demo">{{ item?.pinyin ?? '' }}</p>
+          <ul>
+            <li v-for="n in 7" :key="n"></li>
+          </ul>
         </div>
       </div>
     </div>
 
     <!-- 2 行 × 10 列描红格：首行浅绿范字，次行空白 -->
-    <div class="trace-grid">
-      <div v-for="i in 20" :key="i" class="trace-cell">
-        <svg v-if="hasGrid" class="trace-lines" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="0" y1="65" x2="100" y2="65" />
-          <line x1="50" y1="0" x2="50" y2="130" />
-          <template v-if="showDiagonal">
-            <line x1="0" y1="0" x2="100" y2="130" />
-            <line x1="100" y1="0" x2="0" y2="130" />
-          </template>
+    <ul class="grid" :class="`grid-${gridStyle}`">
+      <li v-for="i in 20" :key="i">
+        <svg
+          v-if="showDiagonal"
+          class="diag-lines"
+          viewBox="0 0 72 72"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <line x1="0" y1="0" x2="72" y2="72" />
+          <line x1="72" y1="0" x2="0" y2="72" />
         </svg>
-        <span v-if="item && i <= 10" class="trace-char">{{ item.char }}</span>
-      </div>
-    </div>
+        {{ item && i <= 10 ? item.char : '' }}
+      </li>
+    </ul>
   </article>
 </template>
 
 <style scoped>
-.copybook-row {
-  border: 1.5px solid var(--cb-line);
-  background: #ffffff;
-}
-
-/* ---- 上部：左大字 + 右三行 ---- */
-.row-top {
-  display: flex;
-  height: 162px;
-}
-
-.big-char {
-  flex: 0 0 auto;
-  width: 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-right: 1px solid var(--cb-line);
+/* 版式与配色 1:1 参照 design/html/index.html（--cb-line #7cab65 / --cb-line-soft #cde3c2） */
+.wrapper {
+  width: 720px;
+  margin: 0 auto 40px;
   font-family: var(--hz-font);
-  font-size: 120px;
-  line-height: 1;
-  color: #23211f;
+  color: var(--ink);
 }
 
-.row-info {
-  flex: 1 1 auto;
+.box {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  overflow: hidden;
 }
 
-.info-line {
+.mainText {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 146px;
+  height: 146px;
+  font-size: 88px;
+  box-sizing: border-box;
+  border: solid 2px var(--cb-line);
+}
+
+.content {
+  flex: 1;
+  border: solid 2px var(--cb-line);
+  border-left: 0;
+  overflow: hidden;
+}
+
+.order {
   display: flex;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 16px;
+  height: 49px;
+  border-bottom: solid 2px var(--cb-line);
+  font-size: 16px;
 }
 
-.info-line + .info-line {
-  border-top: 1px solid var(--cb-line);
+.detail {
+  display: flex;
+  padding: 10px 16px;
+  font-size: 16px;
 }
 
-.stroke-line {
-  height: 48px;
-  gap: 4px;
-}
-
-.info-label {
-  flex: 0 0 auto;
-  font-size: 17px;
-  color: var(--ink);
+.detail ul {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* 回退用的文字笔画名称 chips */
@@ -158,6 +162,7 @@ const useStrokeSvg = computed(() => {
   border-radius: 6px;
   background: #fbfaf7;
   font-size: 11.5px;
+  font-family: var(--ui-font);
   color: #4b463f;
 }
 
@@ -167,137 +172,126 @@ const useStrokeSvg = computed(() => {
   color: #a9a094;
 }
 
-.meta-line {
-  height: 48px;
-  gap: 26px;
-  font-size: 17px;
-  color: var(--ink);
-}
-
-.meta-words {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  overflow: hidden;
-}
-
-.word-chip {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #eaf3f1;
-  color: #2b6b67;
-  font-size: 14px;
-  font-style: normal;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.word-chip.is-empty {
-  background: #f2efe9;
-  color: #a9a094;
-}
-
-/* ---- 拼音行：左拼音文本 + 右 6 格空白四线三格 ---- */
-.pinyin-line {
-  flex: 1 1 auto;
-  gap: 12px;
-}
-
-.pinyin-text {
-  flex: 0 0 auto;
-  width: 170px;
-  font-family: var(--py-font);
-  font-size: 32px;
-  color: #1f5d59;
-}
-
-.pinyin-practice {
+/* 拼音行：左 demo 拼音 + 右 7 格练习格（竖实线分隔 + 两条横向 dotted 虚线） */
+.pinyin {
   position: relative;
-  flex: 1 1 auto;
-  height: 56px;
   display: flex;
-  border-top: 1px solid var(--cb-line);
-  border-bottom: 1px solid var(--cb-line);
+  justify-content: space-between;
+  height: 45px;
+  font-family: var(--py-font);
+  border-top: var(--cb-line) solid 2px;
 }
 
-/* 中间两条虚线（四线三格） */
-.pinyin-practice::before,
-.pinyin-practice::after {
-  content: '';
+.pinyin .demo {
+  position: relative;
+  z-index: 1;
+  width: 70px;
+  margin: 0;
+  text-align: center;
+  line-height: 38px;
+  font-size: 27px;
+  letter-spacing: -2px;
+  flex-shrink: 0;
+}
+
+.pinyin ul {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pinyin ul li {
+  height: 45px;
+  border-left: 2px solid var(--cb-line);
+  box-sizing: border-box;
+}
+
+.pinyin::before,
+.pinyin::after {
   position: absolute;
   left: 0;
-  right: 0;
-  border-top: 1px dashed var(--cb-line-soft);
+  width: 100%;
+  border-bottom: dotted 1.5px var(--cb-line-soft);
+  content: '';
 }
 
-.pinyin-practice::before {
-  top: 33.3%;
+.pinyin::before {
+  top: 15px;
 }
 
-.pinyin-practice::after {
-  top: 66.6%;
+.pinyin::after {
+  top: 30px;
 }
 
-.pp-cell {
-  flex: 1 1 0;
-  border-left: 1px dashed var(--cb-line-soft);
+/* 描红格：72×72 方框 + 十字 dotted 虚线（米字格再叠对角虚线 svg） */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.pp-cell:first-child {
-  border-left: none;
-}
-
-/* ---- 描红格 ---- */
-.trace-grid {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  border-top: 1.5px solid var(--cb-line);
-}
-
-.trace-cell {
+.grid li {
   position: relative;
-  height: 130px;
-  border-right: 1px solid var(--cb-line);
-  border-bottom: 1px solid var(--cb-line);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  border: solid 2px var(--cb-line);
+  border-top: 0;
+  border-right: 0;
+  font-size: 48px;
+  color: var(--cb-trace);
+  box-sizing: border-box;
 }
 
-/* 最右列与最下行的边框由格外框补齐，避免双边 */
-.trace-cell:nth-child(10n) {
-  border-right: none;
-}
-
-.trace-cell:nth-child(n + 11) {
-  border-bottom: none;
-}
-
-.trace-lines {
+.grid li::before,
+.grid li::after {
   position: absolute;
-  /* 不用 inset 简写：html2canvas 不支持，导出时会丢定位 */
+  content: '';
+}
+
+.grid li::before {
+  top: 34px;
+  left: 0;
+  width: calc(100% - 2px);
+  border-bottom: dotted 1.5px var(--cb-line-soft);
+}
+
+.grid li::after {
+  top: 0;
+  left: 34px;
+  height: calc(100% - 1px);
+  border-left: dotted 1.5px var(--cb-line-soft);
+}
+
+/* 无格样式时只留外框线 */
+.grid-none li::before,
+.grid-none li::after {
+  display: none;
+}
+
+/* 每行最后一格补右边框（边框拼接：格线 = 左/下边框，末格补右） */
+.grid li:nth-child(10n) {
+  border-right: solid 2px var(--cb-line);
+}
+
+.diag-lines {
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
 }
 
-.trace-lines line {
+.diag-lines line {
   stroke: var(--cb-line-soft);
   stroke-width: 1;
-  stroke-dasharray: 5 4;
-}
-
-.trace-char {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--hz-font);
-  font-size: 88px;
-  line-height: 1;
-  color: var(--cb-trace);
+  stroke-dasharray: 3 2;
 }
 </style>

@@ -12,9 +12,9 @@ const props = defineProps({
   paths: { type: Array, required: true },
 });
 
-/** 字号按笔画数分档：笔画多的字缩小字号，保证一行（右区约 780px）能放下 23 画 */
-const cellSize = computed(() => (props.paths.length <= 16 ? 36 : 24));
-const cellGap = computed(() => (props.paths.length <= 16 ? 6 : 3));
+/** 字号按笔画数分档：笔画多的字缩小字号，保证一行（content 区约 570px）能放下 23 画 */
+const cellSize = computed(() => (props.paths.length <= 15 ? 30 : 18));
+const cellGap = computed(() => (props.paths.length <= 15 ? 2 : 1));
 </script>
 
 <template>
@@ -25,7 +25,7 @@ const cellGap = computed(() => (props.paths.length <= 16 ? 6 : 3));
           v-for="(d, j) in paths.slice(0, i + 1)"
           :key="j"
           :d="d"
-          :fill="j === i ? 'var(--cb-stroke-red)' : 'var(--ink)'"
+          :fill="j === i ? 'var(--cb-stroke-red)' : '#000'"
         />
       </svg>
     </li>

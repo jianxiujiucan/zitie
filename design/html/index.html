@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5175/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module" src="./index_files/client"></script>
+
+    
+    <link rel="icon" type="image/svg+xml" href="http://localhost:5175/vite.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vite + Vue + TS</title>
+  <style type="text/css" data-vite-dev-id="D:/work/vue/text-svg/src/style.css">:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+p {
+  margin: 0;
+}
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+#app {
+
+  margin: 0 auto;
+
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="D:/work/vue/text-svg/src/components/TextSingle.vue?vue&amp;type=style&amp;index=0&amp;lang.scss">@charset "UTF-8";
+.current-fill {
+  color: #ef4444;
+}
+body {
+  --colorBorder: #7cab65;
+  --colorStoke: #cde3c2;
+  --borderSize: 2px;
+  align-items: flex-start;
+  font-family: "楷体";
+}
+ul {
+  padding: 0;
+  margin: 0;
+}
+li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wrapper {
+  width: 720px;
+  margin: 0 auto 40px;
+}
+.box {
+  display: flex;
+  overflow: hidden;
+}
+.order {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 49px;
+  border-bottom: solid var(--borderSize) var(--colorBorder);
+}
+.mainText {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 146px;
+  height: 146px;
+  font-size: 88px;
+  box-sizing: border-box;
+  border: solid var(--borderSize) var(--colorBorder);
+}
+.content {
+  flex: 1;
+  border: solid var(--borderSize) var(--colorBorder);
+  border-left: 0;
+  overflow: hidden;
+}
+.detail {
+  display: flex;
+  padding: 10px 16px;
+}
+.detail ul {
+  display: flex;
+  gap: 30px;
+}
+.detail ul li {
+  display: flex;
+}
+.pinyin {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 45px;
+  font-family: Mulish;
+  border-top: var(--colorBorder) solid var(--borderSize);
+}
+.pinyin .demo {
+  position: relative;
+  z-index: 1;
+  width: 70px;
+  text-align: center;
+  line-height: 38px;
+  font-size: 27px;
+  letter-spacing: -2px;
+  flex-shrink: 0;
+}
+.pinyin ul {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.pinyin ul li {
+  width: 72px;
+  height: 46px;
+  border-left: 2px solid var(--colorBorder);
+  box-sizing: border-box;
+}
+.pinyin:before {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  border-bottom: dotted 1.5px var(--colorStoke);
+  content: "";
+}
+.pinyin:after {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 100%;
+  border-bottom: dotted 1.5px var(--colorStoke);
+  content: "";
+}
+.grid {
+  display: flex;
+}
+.grid li {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  border: solid 2px var(--colorBorder);
+  border-top: 0;
+  border-right: 0;
+  font-size: 48px;
+  color: var(--colorStoke);
+  box-sizing: border-box;
+}
+.grid li:before {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  width: calc(100% - 2px);
+  border-bottom: dotted 1.5px var(--colorStoke);
+  content: "";
+}
+.grid li:after {
+  position: absolute;
+  top: 0;
+  left: 34px;
+  height: calc(100% - 1px);
+  border-left: dotted 1.5px var(--colorStoke);
+  content: "";
+}
+.grid li:nth-last-child(1) {
+  border-right: solid 2px var(--colorBorder);
+}</style><style type="text/css" data-vite-dev-id="D:/work/vue/text-svg/src/App.vue?vue&amp;type=style&amp;index=0&amp;scoped=7a7a37b1&amp;lang.css">
+.page[data-v-7a7a37b1] {
+  padding: 40px;
+  background-color: #fff;
+}
+h1[data-v-7a7a37b1] {
+  font-size: 40px;
+  font-family: "方正小标宋简体";
+}
+.operate[data-v-7a7a37b1] {
+  display: flex;
+  justify-content: center;
+}
+header[data-v-7a7a37b1] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo[data-v-7a7a37b1] {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo[data-v-7a7a37b1]:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.vue[data-v-7a7a37b1]:hover {
+  filter: drop-shadow(0 0 2em #42b883aa);
+}
+</style><style type="text/css" data-vite-dev-id="D:/work/vue/text-svg/src/views/Home.vue?vue&amp;type=style&amp;index=0&amp;scoped=2dc54a20&amp;lang.css">
+.page-container[data-v-2dc54a20] {
+  padding: 20px;
+  text-align: center;
+}
+</style></head>
+  <body>
+    <div id="app" data-v-app=""><div data-v-7a7a37b1="" class="page"><header data-v-7a7a37b1=""><h1 data-v-7a7a37b1="">一年级下册</h1><div data-v-7a7a37b1=""><span data-v-7a7a37b1="">姓名：______________</span> <span data-v-7a7a37b1="">日期：______________</span></div></header><div data-v-7a7a37b1="" class="wrapper"><div class="box"><div class="mainText">春</div><div class="content"><div class="order"><span>笔顺：</span><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="#000"></path><path d="M 344 303 Q 371 333 430 432 Q 431 436 435 442 L 453 481 Q 469 521 480 562 L 489 605 Q 496 644 508 681 L 518 727 Q 525 755 540 781 Q 550 800 533 811 Q 484 853 453 844 Q 437 840 444 822 Q 459 786 454 714 L 449 670 Q 445 634 434 594 L 422 552 Q 404 495 393 473 L 371 430 Q 284 277 143 202 Q 127 190 108 178 Q 93 168 107 165 Q 156 162 266 235 Q 309 271 330 289 L 344 303 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="#000"></path><path d="M 344 303 Q 371 333 430 432 Q 431 436 435 442 L 453 481 Q 469 521 480 562 L 489 605 Q 496 644 508 681 L 518 727 Q 525 755 540 781 Q 550 800 533 811 Q 484 853 453 844 Q 437 840 444 822 Q 459 786 454 714 L 449 670 Q 445 634 434 594 L 422 552 Q 404 495 393 473 L 371 430 Q 284 277 143 202 Q 127 190 108 178 Q 93 168 107 165 Q 156 162 266 235 Q 309 271 330 289 L 344 303 Z" fill="#000"></path><path d="M 560 457 Q 651 351 750 254 Q 775 229 816 228 Q 891 225 969 241 Q 988 244 990 249 Q 993 256 976 262 Q 786 331 772 338 Q 762 345 752 350 Q 691 384 595 461 C 572 480 540 480 560 457 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="#000"></path><path d="M 344 303 Q 371 333 430 432 Q 431 436 435 442 L 453 481 Q 469 521 480 562 L 489 605 Q 496 644 508 681 L 518 727 Q 525 755 540 781 Q 550 800 533 811 Q 484 853 453 844 Q 437 840 444 822 Q 459 786 454 714 L 449 670 Q 445 634 434 594 L 422 552 Q 404 495 393 473 L 371 430 Q 284 277 143 202 Q 127 190 108 178 Q 93 168 107 165 Q 156 162 266 235 Q 309 271 330 289 L 344 303 Z" fill="#000"></path><path d="M 560 457 Q 651 351 750 254 Q 775 229 816 228 Q 891 225 969 241 Q 988 244 990 249 Q 993 256 976 262 Q 786 331 772 338 Q 762 345 752 350 Q 691 384 595 461 C 572 480 540 480 560 457 Z" fill="#000"></path><path d="M 372 291 Q 359 298 344 303 C 319 312 319 312 330 289 Q 330 288 333 284 Q 364 205 340 65 Q 316 44 349 -18 Q 350 -21 354 -25 Q 364 -37 373 -24 Q 380 -14 386 5 L 392 42 Q 393 61 394 130 L 395 161 Q 395 236 399 260 C 401 277 399 278 372 291 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="#000"></path><path d="M 344 303 Q 371 333 430 432 Q 431 436 435 442 L 453 481 Q 469 521 480 562 L 489 605 Q 496 644 508 681 L 518 727 Q 525 755 540 781 Q 550 800 533 811 Q 484 853 453 844 Q 437 840 444 822 Q 459 786 454 714 L 449 670 Q 445 634 434 594 L 422 552 Q 404 495 393 473 L 371 430 Q 284 277 143 202 Q 127 190 108 178 Q 93 168 107 165 Q 156 162 266 235 Q 309 271 330 289 L 344 303 Z" fill="#000"></path><path d="M 560 457 Q 651 351 750 254 Q 775 229 816 228 Q 891 225 969 241 Q 988 244 990 249 Q 993 256 976 262 Q 786 331 772 338 Q 762 345 752 350 Q 691 384 595 461 C 572 480 540 480 560 457 Z" fill="#000"></path><path d="M 372 291 Q 359 298 344 303 C 319 312 319 312 330 289 Q 330 288 333 284 Q 364 205 340 65 Q 316 44 349 -18 Q 350 -21 354 -25 Q 364 -37 373 -24 Q 380 -14 386 5 L 392 42 Q 393 61 394 130 L 395 161 Q 395 236 399 260 C 401 277 399 278 372 291 Z" fill="#000"></path><path d="M 555 18 Q 583 -18 604 -52 Q 614 -70 624 -69 Q 640 -68 656 -34 Q 674 3 671 51 Q 664 112 656 225 Q 655 256 671 278 Q 680 291 671 301 Q 652 320 600 344 Q 582 353 567 343 Q 501 313 372 291 C 342 286 369 256 399 260 Q 415 261 439 268 Q 574 298 587 289 Q 599 271 600 64 Q 599 58 599 53 Q 595 38 581 40 C 554 26 550 24 555 18 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="#000"></path><path d="M 344 303 Q 371 333 430 432 Q 431 436 435 442 L 453 481 Q 469 521 480 562 L 489 605 Q 496 644 508 681 L 518 727 Q 525 755 540 781 Q 550 800 533 811 Q 484 853 453 844 Q 437 840 444 822 Q 459 786 454 714 L 449 670 Q 445 634 434 594 L 422 552 Q 404 495 393 473 L 371 430 Q 284 277 143 202 Q 127 190 108 178 Q 93 168 107 165 Q 156 162 266 235 Q 309 271 330 289 L 344 303 Z" fill="#000"></path><path d="M 560 457 Q 651 351 750 254 Q 775 229 816 228 Q 891 225 969 241 Q 988 244 990 249 Q 993 256 976 262 Q 786 331 772 338 Q 762 345 752 350 Q 691 384 595 461 C 572 480 540 480 560 457 Z" fill="#000"></path><path d="M 372 291 Q 359 298 344 303 C 319 312 319 312 330 289 Q 330 288 333 284 Q 364 205 340 65 Q 316 44 349 -18 Q 350 -21 354 -25 Q 364 -37 373 -24 Q 380 -14 386 5 L 392 42 Q 393 61 394 130 L 395 161 Q 395 236 399 260 C 401 277 399 278 372 291 Z" fill="#000"></path><path d="M 555 18 Q 583 -18 604 -52 Q 614 -70 624 -69 Q 640 -68 656 -34 Q 674 3 671 51 Q 664 112 656 225 Q 655 256 671 278 Q 680 291 671 301 Q 652 320 600 344 Q 582 353 567 343 Q 501 313 372 291 C 342 286 369 256 399 260 Q 415 261 439 268 Q 574 298 587 289 Q 599 271 600 64 Q 599 58 599 53 Q 595 38 581 40 C 554 26 550 24 555 18 Z" fill="#000"></path><path d="M 394 130 Q 395 130 399 130 Q 477 140 533 146 Q 558 150 549 164 Q 539 180 511 184 Q 481 190 395 161 C 367 151 364 130 394 130 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 508 681 Q 569 694 634 703 Q 686 713 694 721 Q 703 728 699 736 Q 692 748 664 756 Q 636 763 606 752 Q 563 739 518 727 L 454 714 Q 394 704 326 699 Q 290 695 315 678 Q 351 654 422 667 Q 434 670 449 670 L 508 681 Z" fill="#000"></path><path d="M 480 562 Q 666 596 674 602 Q 681 609 678 617 Q 672 627 646 636 Q 618 643 591 633 Q 540 618 489 605 L 434 594 Q 373 585 310 581 Q 276 577 299 561 Q 329 542 410 551 Q 414 552 422 552 L 480 562 Z" fill="#000"></path><path d="M 435 442 Q 457 446 484 449 Q 521 453 560 457 L 595 461 Q 715 479 851 471 Q 873 470 878 477 Q 885 490 873 500 Q 810 552 759 536 Q 690 518 463 483 Q 457 483 453 481 L 393 473 Q 326 466 286 457 Q 220 444 121 440 Q 109 440 108 429 Q 108 419 125 405 Q 167 378 198 390 Q 253 408 371 430 L 435 442 Z" fill="#000"></path><path d="M 344 303 Q 371 333 430 432 Q 431 436 435 442 L 453 481 Q 469 521 480 562 L 489 605 Q 496 644 508 681 L 518 727 Q 525 755 540 781 Q 550 800 533 811 Q 484 853 453 844 Q 437 840 444 822 Q 459 786 454 714 L 449 670 Q 445 634 434 594 L 422 552 Q 404 495 393 473 L 371 430 Q 284 277 143 202 Q 127 190 108 178 Q 93 168 107 165 Q 156 162 266 235 Q 309 271 330 289 L 344 303 Z" fill="#000"></path><path d="M 560 457 Q 651 351 750 254 Q 775 229 816 228 Q 891 225 969 241 Q 988 244 990 249 Q 993 256 976 262 Q 786 331 772 338 Q 762 345 752 350 Q 691 384 595 461 C 572 480 540 480 560 457 Z" fill="#000"></path><path d="M 372 291 Q 359 298 344 303 C 319 312 319 312 330 289 Q 330 288 333 284 Q 364 205 340 65 Q 316 44 349 -18 Q 350 -21 354 -25 Q 364 -37 373 -24 Q 380 -14 386 5 L 392 42 Q 393 61 394 130 L 395 161 Q 395 236 399 260 C 401 277 399 278 372 291 Z" fill="#000"></path><path d="M 555 18 Q 583 -18 604 -52 Q 614 -70 624 -69 Q 640 -68 656 -34 Q 674 3 671 51 Q 664 112 656 225 Q 655 256 671 278 Q 680 291 671 301 Q 652 320 600 344 Q 582 353 567 343 Q 501 313 372 291 C 342 286 369 256 399 260 Q 415 261 439 268 Q 574 298 587 289 Q 599 271 600 64 Q 599 58 599 53 Q 595 38 581 40 C 554 26 550 24 555 18 Z" fill="#000"></path><path d="M 394 130 Q 395 130 399 130 Q 477 140 533 146 Q 558 150 549 164 Q 539 180 511 184 Q 481 190 395 161 C 367 151 364 130 394 130 Z" fill="#000"></path><path d="M 386 5 Q 393 5 402 6 Q 451 15 555 18 C 585 19 600 19 581 40 Q 574 49 556 61 Q 538 71 506 64 Q 443 51 392 42 C 362 37 356 4 386 5 Z" fill="currentColor"></path></g></svg><!--v-if--></div><div class="detail"><ul><li>结构：上下结构</li><li>部首：日</li><li>组词：春天、春季、春暖花开</li></ul></div><div class="pinyin"><p class="demo">chūn</p><ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div></div></div><ul class="grid"><li>春</li><li>春</li><li>春</li><li>春</li><li>春</li><li>春</li><li>春</li><li>春</li><li>春</li><li>春</li></ul><ul class="grid"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div><div data-v-7a7a37b1="" class="wrapper"><div class="box"><div class="mainText">的</div><div class="content"><div class="order"><span>笔顺：</span><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="#000"></path><path d="M 321 185 Q 333 164 353 130 Q 362 114 371 117 Q 384 120 391 144 Q 421 217 418 314 Q 419 375 420 444 Q 423 486 441 512 Q 454 530 444 541 Q 425 559 384 574 Q 368 583 340 571 Q 306 555 264 541 Q 240 535 211 528 L 189 524 Q 185 524 185 523 C 156 517 175 486 204 493 Q 210 494 215 495 Q 345 534 354 526 Q 387 475 357 239 Q 356 217 348 215 Q 344 214 330 218 C 300 221 306 211 321 185 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="#000"></path><path d="M 321 185 Q 333 164 353 130 Q 362 114 371 117 Q 384 120 391 144 Q 421 217 418 314 Q 419 375 420 444 Q 423 486 441 512 Q 454 530 444 541 Q 425 559 384 574 Q 368 583 340 571 Q 306 555 264 541 Q 240 535 211 528 L 189 524 Q 185 524 185 523 C 156 517 175 486 204 493 Q 210 494 215 495 Q 345 534 354 526 Q 387 475 357 239 Q 356 217 348 215 Q 344 214 330 218 C 300 221 306 211 321 185 Z" fill="#000"></path><path d="M 203 357 Q 234 351 318 369 Q 330 372 332 373 Q 339 380 335 387 Q 328 396 305 401 Q 284 404 231 387 Q 216 387 202 383 C 173 375 173 362 203 357 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="#000"></path><path d="M 321 185 Q 333 164 353 130 Q 362 114 371 117 Q 384 120 391 144 Q 421 217 418 314 Q 419 375 420 444 Q 423 486 441 512 Q 454 530 444 541 Q 425 559 384 574 Q 368 583 340 571 Q 306 555 264 541 Q 240 535 211 528 L 189 524 Q 185 524 185 523 C 156 517 175 486 204 493 Q 210 494 215 495 Q 345 534 354 526 Q 387 475 357 239 Q 356 217 348 215 Q 344 214 330 218 C 300 221 306 211 321 185 Z" fill="#000"></path><path d="M 203 357 Q 234 351 318 369 Q 330 372 332 373 Q 339 380 335 387 Q 328 396 305 401 Q 284 404 231 387 Q 216 387 202 383 C 173 375 173 362 203 357 Z" fill="#000"></path><path d="M 211 172 Q 215 172 220 173 Q 254 180 321 185 C 351 187 354 201 330 218 Q 326 221 324 222 Q 323 223 315 225 Q 311 228 311 226 Q 304 229 213 206 C 184 199 181 170 211 172 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="#000"></path><path d="M 321 185 Q 333 164 353 130 Q 362 114 371 117 Q 384 120 391 144 Q 421 217 418 314 Q 419 375 420 444 Q 423 486 441 512 Q 454 530 444 541 Q 425 559 384 574 Q 368 583 340 571 Q 306 555 264 541 Q 240 535 211 528 L 189 524 Q 185 524 185 523 C 156 517 175 486 204 493 Q 210 494 215 495 Q 345 534 354 526 Q 387 475 357 239 Q 356 217 348 215 Q 344 214 330 218 C 300 221 306 211 321 185 Z" fill="#000"></path><path d="M 203 357 Q 234 351 318 369 Q 330 372 332 373 Q 339 380 335 387 Q 328 396 305 401 Q 284 404 231 387 Q 216 387 202 383 C 173 375 173 362 203 357 Z" fill="#000"></path><path d="M 211 172 Q 215 172 220 173 Q 254 180 321 185 C 351 187 354 201 330 218 Q 326 221 324 222 Q 323 223 315 225 Q 311 228 311 226 Q 304 229 213 206 C 184 199 181 170 211 172 Z" fill="#000"></path><path d="M 581 551 Q 650 656 680 712 Q 699 755 718 776 Q 727 788 721 803 Q 714 816 681 838 Q 650 856 629 854 Q 608 850 620 827 Q 648 779 565 619 Q 528 546 472 462 Q 462 450 461 443 Q 458 430 473 435 Q 500 441 570 536 L 581 551 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="#000"></path><path d="M 321 185 Q 333 164 353 130 Q 362 114 371 117 Q 384 120 391 144 Q 421 217 418 314 Q 419 375 420 444 Q 423 486 441 512 Q 454 530 444 541 Q 425 559 384 574 Q 368 583 340 571 Q 306 555 264 541 Q 240 535 211 528 L 189 524 Q 185 524 185 523 C 156 517 175 486 204 493 Q 210 494 215 495 Q 345 534 354 526 Q 387 475 357 239 Q 356 217 348 215 Q 344 214 330 218 C 300 221 306 211 321 185 Z" fill="#000"></path><path d="M 203 357 Q 234 351 318 369 Q 330 372 332 373 Q 339 380 335 387 Q 328 396 305 401 Q 284 404 231 387 Q 216 387 202 383 C 173 375 173 362 203 357 Z" fill="#000"></path><path d="M 211 172 Q 215 172 220 173 Q 254 180 321 185 C 351 187 354 201 330 218 Q 326 221 324 222 Q 323 223 315 225 Q 311 228 311 226 Q 304 229 213 206 C 184 199 181 170 211 172 Z" fill="#000"></path><path d="M 581 551 Q 650 656 680 712 Q 699 755 718 776 Q 727 788 721 803 Q 714 816 681 838 Q 650 856 629 854 Q 608 850 620 827 Q 648 779 565 619 Q 528 546 472 462 Q 462 450 461 443 Q 458 430 473 435 Q 500 441 570 536 L 581 551 Z" fill="#000"></path><path d="M 710 74 Q 694 73 609 110 Q 599 114 599 108 Q 598 104 609 94 Q 661 43 684 6 Q 697 -18 712 -16 Q 733 -17 752 4 Q 822 64 840 212 Q 853 312 859 467 Q 859 501 880 528 Q 893 541 892 550 Q 891 559 871 572 Q 843 591 808 601 Q 786 608 719 585 Q 716 585 714 584 Q 683 575 581 551 C 552 544 548 543 570 536 Q 597 518 654 533 Q 781 549 787 541 Q 791 528 794 487 Q 801 231 746 111 Q 730 77 710 74 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 211 528 Q 337 718 364 741 Q 382 759 365 772 Q 346 785 315 791 Q 287 797 275 789 Q 263 783 272 772 Q 287 739 241 640 Q 217 586 190 527 Q 189 526 189 524 C 177 496 194 503 211 528 Z" fill="#000"></path><path d="M 185 523 Q 163 542 139 550 Q 132 553 127 548 Q 120 544 127 531 Q 169 441 158 244 Q 155 174 192 151 Q 207 145 211 172 L 213 206 Q 203 326 203 357 L 202 383 Q 202 443 204 493 C 205 507 205 507 185 523 Z" fill="#000"></path><path d="M 321 185 Q 333 164 353 130 Q 362 114 371 117 Q 384 120 391 144 Q 421 217 418 314 Q 419 375 420 444 Q 423 486 441 512 Q 454 530 444 541 Q 425 559 384 574 Q 368 583 340 571 Q 306 555 264 541 Q 240 535 211 528 L 189 524 Q 185 524 185 523 C 156 517 175 486 204 493 Q 210 494 215 495 Q 345 534 354 526 Q 387 475 357 239 Q 356 217 348 215 Q 344 214 330 218 C 300 221 306 211 321 185 Z" fill="#000"></path><path d="M 203 357 Q 234 351 318 369 Q 330 372 332 373 Q 339 380 335 387 Q 328 396 305 401 Q 284 404 231 387 Q 216 387 202 383 C 173 375 173 362 203 357 Z" fill="#000"></path><path d="M 211 172 Q 215 172 220 173 Q 254 180 321 185 C 351 187 354 201 330 218 Q 326 221 324 222 Q 323 223 315 225 Q 311 228 311 226 Q 304 229 213 206 C 184 199 181 170 211 172 Z" fill="#000"></path><path d="M 581 551 Q 650 656 680 712 Q 699 755 718 776 Q 727 788 721 803 Q 714 816 681 838 Q 650 856 629 854 Q 608 850 620 827 Q 648 779 565 619 Q 528 546 472 462 Q 462 450 461 443 Q 458 430 473 435 Q 500 441 570 536 L 581 551 Z" fill="#000"></path><path d="M 710 74 Q 694 73 609 110 Q 599 114 599 108 Q 598 104 609 94 Q 661 43 684 6 Q 697 -18 712 -16 Q 733 -17 752 4 Q 822 64 840 212 Q 853 312 859 467 Q 859 501 880 528 Q 893 541 892 550 Q 891 559 871 572 Q 843 591 808 601 Q 786 608 719 585 Q 716 585 714 584 Q 683 575 581 551 C 552 544 548 543 570 536 Q 597 518 654 533 Q 781 549 787 541 Q 791 528 794 487 Q 801 231 746 111 Q 730 77 710 74 Z" fill="#000"></path><path d="M 535 339 Q 560 311 587 277 Q 600 261 618 260 Q 630 259 637 273 Q 644 289 638 322 Q 631 358 536 391 Q 520 398 512 395 Q 506 391 506 377 Q 509 364 535 339 Z" fill="currentColor"></path></g></svg><!--v-if--></div><div class="detail"><ul><li>结构：上下结构</li><li>部首：白</li><li>组词：冬天、冬瓜、秋收冬藏</li></ul></div><div class="pinyin"><p class="demo">de</p><ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div></div></div><ul class="grid"><li>的</li><li>的</li><li>的</li><li>的</li><li>的</li><li>的</li><li>的</li><li>的</li><li>的</li><li>的</li></ul><ul class="grid"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div><div data-v-7a7a37b1="" class="wrapper"><div class="box"><div class="mainText">吹</div><div class="content"><div class="order"><span>笔顺：</span><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="#000"></path><path d="M 337 374 Q 358 477 387 509 Q 412 539 385 554 Q 363 567 331 585 Q 307 597 270 572 Q 227 551 161 532 C 132 524 145 491 174 500 Q 210 512 268 526 Q 293 532 300 522 Q 309 515 300 470 Q 291 427 281 377 C 275 348 331 345 337 374 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="#000"></path><path d="M 337 374 Q 358 477 387 509 Q 412 539 385 554 Q 363 567 331 585 Q 307 597 270 572 Q 227 551 161 532 C 132 524 145 491 174 500 Q 210 512 268 526 Q 293 532 300 522 Q 309 515 300 470 Q 291 427 281 377 C 275 348 331 345 337 374 Z" fill="#000"></path><path d="M 199 310 Q 286 331 351 342 Q 361 345 362 354 Q 362 361 337 374 L 281 377 Q 278 377 277 376 Q 231 360 194 347 C 166 337 170 303 199 310 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="#000"></path><path d="M 337 374 Q 358 477 387 509 Q 412 539 385 554 Q 363 567 331 585 Q 307 597 270 572 Q 227 551 161 532 C 132 524 145 491 174 500 Q 210 512 268 526 Q 293 532 300 522 Q 309 515 300 470 Q 291 427 281 377 C 275 348 331 345 337 374 Z" fill="#000"></path><path d="M 199 310 Q 286 331 351 342 Q 361 345 362 354 Q 362 361 337 374 L 281 377 Q 278 377 277 376 Q 231 360 194 347 C 166 337 170 303 199 310 Z" fill="#000"></path><path d="M 530 561 Q 564 618 598 696 Q 614 739 631 762 Q 638 775 631 789 Q 624 802 589 822 Q 556 837 536 833 Q 517 829 529 805 Q 560 760 490 597 Q 459 521 410 435 Q 401 422 399 415 Q 398 402 413 407 Q 444 419 516 539 L 530 561 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="#000"></path><path d="M 337 374 Q 358 477 387 509 Q 412 539 385 554 Q 363 567 331 585 Q 307 597 270 572 Q 227 551 161 532 C 132 524 145 491 174 500 Q 210 512 268 526 Q 293 532 300 522 Q 309 515 300 470 Q 291 427 281 377 C 275 348 331 345 337 374 Z" fill="#000"></path><path d="M 199 310 Q 286 331 351 342 Q 361 345 362 354 Q 362 361 337 374 L 281 377 Q 278 377 277 376 Q 231 360 194 347 C 166 337 170 303 199 310 Z" fill="#000"></path><path d="M 530 561 Q 564 618 598 696 Q 614 739 631 762 Q 638 775 631 789 Q 624 802 589 822 Q 556 837 536 833 Q 517 829 529 805 Q 560 760 490 597 Q 459 521 410 435 Q 401 422 399 415 Q 398 402 413 407 Q 444 419 516 539 L 530 561 Z" fill="#000"></path><path d="M 516 539 L 517 538 Q 542 514 569 525 Q 624 550 688 566 Q 719 576 731 574 Q 749 561 743 549 Q 744 543 699 454 Q 692 444 697 437 Q 701 431 713 445 Q 816 530 864 554 Q 874 557 875 567 Q 875 582 843 596 Q 767 639 750 631 Q 668 594 530 561 C 501 554 499 553 516 539 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="#000"></path><path d="M 337 374 Q 358 477 387 509 Q 412 539 385 554 Q 363 567 331 585 Q 307 597 270 572 Q 227 551 161 532 C 132 524 145 491 174 500 Q 210 512 268 526 Q 293 532 300 522 Q 309 515 300 470 Q 291 427 281 377 C 275 348 331 345 337 374 Z" fill="#000"></path><path d="M 199 310 Q 286 331 351 342 Q 361 345 362 354 Q 362 361 337 374 L 281 377 Q 278 377 277 376 Q 231 360 194 347 C 166 337 170 303 199 310 Z" fill="#000"></path><path d="M 530 561 Q 564 618 598 696 Q 614 739 631 762 Q 638 775 631 789 Q 624 802 589 822 Q 556 837 536 833 Q 517 829 529 805 Q 560 760 490 597 Q 459 521 410 435 Q 401 422 399 415 Q 398 402 413 407 Q 444 419 516 539 L 530 561 Z" fill="#000"></path><path d="M 516 539 L 517 538 Q 542 514 569 525 Q 624 550 688 566 Q 719 576 731 574 Q 749 561 743 549 Q 744 543 699 454 Q 692 444 697 437 Q 701 431 713 445 Q 816 530 864 554 Q 874 557 875 567 Q 875 582 843 596 Q 767 639 750 631 Q 668 594 530 561 C 501 554 499 553 516 539 Z" fill="#000"></path><path d="M 572 306 Q 593 405 599 413 Q 606 420 600 431 Q 594 438 563 451 Q 529 469 512 462 Q 499 456 510 438 Q 537 366 505 273 Q 465 156 329 88 Q 296 73 254 55 Q 226 42 258 40 Q 303 37 396 75 Q 459 108 488 140 Q 533 185 563 274 L 572 306 Z" fill="currentColor"></path></g></svg><svg viewBox="0 0 30 30" class="current-fill" style="width: 30px;"><g transform="translate(0,20) scale(0.02,-0.02)"><!-- 只渲染前 strokeCount 条 --><path d="M 161 532 Q 148 539 115 546 Q 102 550 97 544 Q 90 537 99 520 Q 132 439 148 311 Q 149 272 171 245 Q 190 220 196 238 Q 205 263 199 310 L 194 347 Q 176 465 174 500 C 172 527 172 527 161 532 Z" fill="#000"></path><path d="M 337 374 Q 358 477 387 509 Q 412 539 385 554 Q 363 567 331 585 Q 307 597 270 572 Q 227 551 161 532 C 132 524 145 491 174 500 Q 210 512 268 526 Q 293 532 300 522 Q 309 515 300 470 Q 291 427 281 377 C 275 348 331 345 337 374 Z" fill="#000"></path><path d="M 199 310 Q 286 331 351 342 Q 361 345 362 354 Q 362 361 337 374 L 281 377 Q 278 377 277 376 Q 231 360 194 347 C 166 337 170 303 199 310 Z" fill="#000"></path><path d="M 530 561 Q 564 618 598 696 Q 614 739 631 762 Q 638 775 631 789 Q 624 802 589 822 Q 556 837 536 833 Q 517 829 529 805 Q 560 760 490 597 Q 459 521 410 435 Q 401 422 399 415 Q 398 402 413 407 Q 444 419 516 539 L 530 561 Z" fill="#000"></path><path d="M 516 539 L 517 538 Q 542 514 569 525 Q 624 550 688 566 Q 719 576 731 574 Q 749 561 743 549 Q 744 543 699 454 Q 692 444 697 437 Q 701 431 713 445 Q 816 530 864 554 Q 874 557 875 567 Q 875 582 843 596 Q 767 639 750 631 Q 668 594 530 561 C 501 554 499 553 516 539 Z" fill="#000"></path><path d="M 572 306 Q 593 405 599 413 Q 606 420 600 431 Q 594 438 563 451 Q 529 469 512 462 Q 499 456 510 438 Q 537 366 505 273 Q 465 156 329 88 Q 296 73 254 55 Q 226 42 258 40 Q 303 37 396 75 Q 459 108 488 140 Q 533 185 563 274 L 572 306 Z" fill="#000"></path><path d="M 563 274 Q 650 147 760 14 Q 782 -8 817 -7 Q 938 -3 976 5 Q 986 8 989 13 Q 989 19 973 27 Q 810 93 726 162 Q 653 225 572 306 C 551 327 546 299 563 274 Z" fill="currentColor"></path></g></svg><!--v-if--></div><div class="detail"><ul><li>结构：左右结构</li><li>部首：口</li><li>组词：吹气、吹牛</li></ul></div><div class="pinyin"><p class="demo">chuī</p><ul><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div></div></div><ul class="grid"><li>吹</li><li>吹</li><li>吹</li><li>吹</li><li>吹</li><li>吹</li><li>吹</li><li>吹</li><li>吹</li><li>吹</li></ul><ul class="grid"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul></div></div><div data-v-7a7a37b1="" class="operate"></div></div>
+    <script type="module" src="./index_files/main.ts"></script>
+  
+
+</body></html>

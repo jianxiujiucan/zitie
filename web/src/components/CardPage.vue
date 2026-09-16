@@ -10,7 +10,7 @@ const props = defineProps({
   totalPages: { type: Number, default: 1 },
   /** 固定三个汉字，不足补 null，保证每张图排版一致 */
   items: { type: Array, default: () => [] },
-  gridStyle: { type: String, default: 'mi' },
+  gridStyle: { type: String, default: 'tian' },
   totalChars: { type: Number, default: 0 },
   /** 逐笔 SVG 路径表：{ 字: [path, …] }，未生成数据时为 null */
   strokeMap: { type: Object, default: null },
@@ -28,8 +28,8 @@ const pageTitle = computed(() => {
     <header class="page-head">
       <h2 class="page-title">{{ pageTitle }}</h2>
       <div class="head-fields">
-        <span class="head-field">姓名：<i class="blank-line"></i></span>
-        <span class="head-field">日期：<i class="blank-line"></i></span>
+        <span>姓名：______________</span>
+        <span>日期：______________</span>
       </div>
     </header>
 
@@ -46,56 +46,36 @@ const pageTitle = computed(() => {
 </template>
 
 <style scoped>
-/* A4 纵向比例：210:297，1080 宽对应约 1528 高 */
+/* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
-  width: 1080px;
-  height: 1528px;
-  padding: 40px 40px 44px;
+  width: 800px;
+  padding: 40px;
   background: #ffffff;
-  display: flex;
-  flex-direction: column;
 }
 
 .page-head {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
-  padding: 0 4px;
+  align-items: center;
   margin-bottom: 30px;
 }
 
 .page-title {
   margin: 0;
-  font-family: 'SimSun', 'Songti SC', serif;
-  font-size: 38px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 40px;
+  font-family: '方正小标宋简体', 'SimSun', 'Songti SC', serif;
   color: var(--ink);
 }
 
 .head-fields {
   display: flex;
-  gap: 34px;
-  padding-bottom: 6px;
-}
-
-.head-field {
-  display: inline-flex;
-  align-items: flex-end;
+  gap: 12px;
   font-size: 16px;
   color: var(--ink);
 }
 
-.blank-line {
-  display: inline-block;
-  width: 130px;
-  border-bottom: 1px solid #9a948a;
-}
-
-.row-list {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+/* 最后一行不需要底部间距 */
+.row-list :deep(.wrapper:last-child) {
+  margin-bottom: 0;
 }
 </style>

@@ -1,0 +1,9 @@
+import { createApp } from "/node_modules/.vite/deps/vue.js?v=527c54b2";
+import "/src/style.css";
+import App from "/src/App.vue";
+import router from "/src/router/index.ts";
+const app = createApp(App);
+app.mount("#app");
+app.use(router);
+
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm1haW4udHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgY3JlYXRlQXBwIH0gZnJvbSBcInZ1ZVwiO1xuaW1wb3J0IFwiLi9zdHlsZS5jc3NcIjtcbmltcG9ydCBBcHAgZnJvbSBcIi4vQXBwLnZ1ZVwiO1xuaW1wb3J0IHJvdXRlciBmcm9tIFwiLi9yb3V0ZXJcIjtcblxuY29uc3QgYXBwID0gY3JlYXRlQXBwKEFwcCk7XG5hcHAubW91bnQoXCIjYXBwXCIpO1xuYXBwLnVzZShyb3V0ZXIpO1xuXG4iXSwibWFwcGluZ3MiOiJBQUFBLFNBQVMsaUJBQWlCO0FBQzFCLE9BQU87QUFDUCxPQUFPLFNBQVM7QUFDaEIsT0FBTyxZQUFZO0FBRW5CLE1BQU0sTUFBTSxVQUFVLEdBQUc7QUFDekIsSUFBSSxNQUFNLE1BQU07QUFDaEIsSUFBSSxJQUFJLE1BQU07IiwibmFtZXMiOltdfQ==
