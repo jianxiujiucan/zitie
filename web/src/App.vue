@@ -248,7 +248,14 @@ onMounted(async () => {
         ← 上一页
       </button>
       <div class="pager-info">
-        <strong>第 {{ pageNumber }} 页</strong>
+        <select
+          class="pager-select"
+          :value="pageIndex"
+          :disabled="generating"
+          @change="goToPage(Number($event.target.value))"
+        >
+          <option v-for="n in totalPages" :key="n" :value="n - 1">第 {{ n }} 页</option>
+        </select>
         <span>共 {{ totalPages }} 页</span>
       </div>
       <button class="btn" :disabled="pageNumber >= totalPages || generating" @click="goToPage(pageIndex + 1)">
@@ -449,12 +456,18 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
   font-size: 13px;
   color: var(--ink-soft);
 }
 
-.pager-info strong {
-  font-size: 15px;
+.pager-select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  font-family: inherit;
   color: var(--ink);
 }
 
