@@ -7,6 +7,7 @@ import {
   fetchGradeStrokes,
 } from "./api.js";
 import CardPage from "./components/CardPage.vue";
+import GenerateModal from "./components/GenerateModal.vue";
 import {
   canvasToBlob,
   captureElement,
@@ -26,7 +27,13 @@ const status = ref("");
 
 const pageIndex = ref(0);
 const pageRef = ref(null);
-const viewportRef = ref(null);
+
+/**
+ * 批量生成的离屏渲染：每页渲染到移出视口的容器里截图，
+ * 主预览区始终停在用户当前页，不跳页（用户对生成过程无感知）。
+ */
+const offscreenIndex = ref(0);
+const offscreenRef = ref(null);
 
 const options = reactive({
   gridStyle: "tian",
@@ -47,9 +54,12 @@ const pageItems = computed(() => {
   const start = pageIndex.value * CHARS_PER_PAGE;
   return [0, 1, 2].map((offset) => chars[start + offset] ?? null);
 });
-const progressPercent = computed(() =>
-  progress.total ? Math.round((progress.done / progress.total) * 100) : 0
-);
+/** 离屏容器当前渲染的页（跟随 offscreenIndex） */
+const offscreenItems = computed(() => {
+  const chars = grade.value?.chars ?? [];
+  const start = offscreenIndex.value * CHARS_PER_PAGE;
+  return [0, 1, 2].map((offset) => chars[start + offset] ?? null);
+});
 
 async function loadGrades() {
   const data = await fetchGrades();
@@ -84,11 +94,10 @@ function goToPage(index) {
   pageIndex.value = target;
 }
 
-async function goToPageAndWait(index) {
-  pageIndex.value = index;
-  await nextTick();
-  if (generating.value)
-    viewportRef.value?.scrollIntoView({ block: "start", behavior: "smooth" });
+/** 离屏容器切到第 index 页并等 Vue 渲染完成 */
+function goToOffscreenPage(index) {
+  offscreenIndex.value = index;
+  return nextTick();
 }
 
 async function startGenerate() {
@@ -98,13 +107,17 @@ async function startGenerate() {
   error.value = "";
   progress.done = 0;
   progress.total = totalPages.value;
-  status.value = "正在依次渲染每一页……";
+  status.value = "";
+  offscreenIndex.value = 0;
+
+  // 等离屏容器挂载完成再开始逐页截图
+  await nextTick();
 
   try {
     const { blob, count } = await exportAllPages({
       totalPages: totalPages.value,
-      getPageElement: () => pageRef.value,
-      goToPage: goToPageAndWait,
+      getPageElement: () => offscreenRef.value,
+      goToPage: goToOffscreenPage,
       shouldStop: () => stopFlag,
       scale: options.scale,
       format: options.format,
@@ -112,7 +125,6 @@ async function startGenerate() {
       onProgress: (done, total) => {
         progress.done = done;
         progress.total = total;
-        status.value = `正在生成第 ${done} / ${total} 张图片……`;
       },
     });
 
@@ -238,13 +250,6 @@ onMounted(async () => {
               {{ generating ? "生成中…" : "一键生成全部图片" }}
             </button>
             <button
-              v-if="generating"
-              class="btn danger"
-              @click="cancelGenerate"
-            >
-              取消
-            </button>
-            <button
               class="btn"
               :disabled="generating"
               @click="downloadCurrentPage"
@@ -270,19 +275,8 @@ onMounted(async () => {
       </div>
 
       <div class="status-area">
-        <div class="progress" :class="{ active: generating }">
-          <div
-            class="progress-bar"
-            :style="{ width: `${progressPercent}%` }"
-          ></div>
-        </div>
         <p class="status-text">
-          <template v-if="generating"
-            >生成进度：{{ progress.done }} / {{ progress.total }}（{{
-              progressPercent
-            }}%）</template
-          >
-          <template v-else-if="status">{{ status }}</template>
+          <template v-if="status">{{ status }}</template>
           <template v-else-if="grade">
             {{ grade.label }}共 {{ grade.count }} 个生字，每页 3 个，共
             {{ totalPages }} 张图片。
@@ -293,7 +287,7 @@ onMounted(async () => {
       </div>
     </section>
 
-    <main class="preview" ref="viewportRef">
+    <main class="preview">
       <div v-if="loading" class="loading">正在加载汉字数据……</div>
       <div v-else ref="pageRef" class="page-shell">
         <CardPage
@@ -344,6 +338,27 @@ onMounted(async () => {
         汉字库。 点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip 下载。
       </p>
     </footer>
+
+    <!-- 批量生成的离屏渲染容器：移出视口，主预览区不跳页 -->
+    <div v-if="generating" ref="offscreenRef" class="offscreen-shell" aria-hidden="true">
+      <CardPage
+        :grade-label="grade?.label ?? ''"
+        :page-number="offscreenIndex + 1"
+        :total-pages="totalPages"
+        :items="offscreenItems"
+        :grid-style="options.gridStyle"
+        :total-chars="grade?.chars.length ?? 0"
+        :stroke-map="strokeMap"
+      />
+    </div>
+
+    <!-- 生成进度弹窗（环形进度条） -->
+    <GenerateModal
+      v-if="generating"
+      :done="progress.done"
+      :total="progress.total"
+      @cancel="cancelGenerate"
+    />
   </div>
 </template>
 
@@ -480,18 +495,12 @@ onMounted(async () => {
   margin-top: 14px;
 }
 
-.progress {
-  height: 8px;
-  border-radius: 999px;
-  background: #efeae1;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg, #2f7f7a, #62b0a6);
-  transition: width 0.2s ease;
+/* 离屏渲染容器：移出视口但保持完整布局，供 html2canvas 截图 */
+.offscreen-shell {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  pointer-events: none;
 }
 
 .status-text {
