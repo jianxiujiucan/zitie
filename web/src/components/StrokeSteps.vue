@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed } from "vue";
 
 /**
  * 课本式累积笔顺：第 N 个字 = 前 N-1 笔（黑）+ 第 N 笔（红），最后一个是完整的字。
@@ -13,14 +13,19 @@ const props = defineProps({
 });
 
 /** 字号按笔画数分档：笔画多的字缩小字号，保证一行（content 区约 570px）能放下 23 画 */
-const cellSize = computed(() => (props.paths.length <= 15 ? 30 : 18));
+const cellSize = computed(() => (props.paths.length <= 15 ? 24 : 18));
 const cellGap = computed(() => (props.paths.length <= 15 ? 2 : 1));
 </script>
 
 <template>
   <ol class="stroke-steps" :style="{ gap: `${cellGap}px` }">
     <li v-for="(_, i) in paths" :key="i" class="step-cell">
-      <svg viewBox="0 0 1024 1024" :width="cellSize" :height="cellSize" aria-hidden="true">
+      <svg
+        viewBox="0 0 1024 1024"
+        :width="cellSize"
+        :height="cellSize"
+        aria-hidden="true"
+      >
         <path
           v-for="(d, j) in paths.slice(0, i + 1)"
           :key="j"

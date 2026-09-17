@@ -125,6 +125,7 @@ const useStrokeSvg = computed(() => {
   border: solid 2px var(--cb-line);
   border-left: 0;
   overflow: hidden;
+  font-size: 16px;
 }
 
 .order {
@@ -133,14 +134,13 @@ const useStrokeSvg = computed(() => {
   padding: 0 16px;
   height: 50px;
   border-bottom: solid 2px var(--cb-line);
-  font-size: 16px;
 }
 
 .detail {
   display: flex;
   align-items: center;
   padding: 10px 16px;
-  font-size: 16px;
+
   height: 46px;
 }
 
@@ -199,7 +199,7 @@ const useStrokeSvg = computed(() => {
   margin: 0;
   text-align: center;
   line-height: 38px;
-  font-size: 27px;
+  font-size: 24px;
   letter-spacing: -2px;
   flex-shrink: 0;
 }

@@ -1,8 +1,18 @@
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref } from 'vue';
-import { exportUrl, fetchGrade, fetchGrades, fetchGradeStrokes } from './api.js';
-import CardPage from './components/CardPage.vue';
-import { canvasToBlob, captureElement, downloadBlob, exportAllPages } from './utils/export-images.js';
+import { computed, nextTick, onMounted, reactive, ref } from "vue";
+import {
+  exportUrl,
+  fetchGrade,
+  fetchGrades,
+  fetchGradeStrokes,
+} from "./api.js";
+import CardPage from "./components/CardPage.vue";
+import {
+  canvasToBlob,
+  captureElement,
+  downloadBlob,
+  exportAllPages,
+} from "./utils/export-images.js";
 
 const CHARS_PER_PAGE = 3;
 
@@ -11,24 +21,26 @@ const level = ref(1);
 const grade = ref(null);
 const strokeMap = ref(null);
 const loading = ref(false);
-const error = ref('');
-const status = ref('');
+const error = ref("");
+const status = ref("");
 
 const pageIndex = ref(0);
 const pageRef = ref(null);
 const viewportRef = ref(null);
 
 const options = reactive({
-  gridStyle: 'tian',
+  gridStyle: "tian",
   scale: 2,
-  format: 'png',
+  format: "png",
 });
 
 const generating = ref(false);
 const progress = reactive({ done: 0, total: 0 });
 let stopFlag = false;
 
-const totalPages = computed(() => Math.max(1, Math.ceil((grade.value?.chars.length ?? 0) / CHARS_PER_PAGE)));
+const totalPages = computed(() =>
+  Math.max(1, Math.ceil((grade.value?.chars.length ?? 0) / CHARS_PER_PAGE))
+);
 const pageNumber = computed(() => pageIndex.value + 1);
 const pageItems = computed(() => {
   const chars = grade.value?.chars ?? [];
@@ -36,7 +48,7 @@ const pageItems = computed(() => {
   return [0, 1, 2].map((offset) => chars[start + offset] ?? null);
 });
 const progressPercent = computed(() =>
-  progress.total ? Math.round((progress.done / progress.total) * 100) : 0,
+  progress.total ? Math.round((progress.done / progress.total) * 100) : 0
 );
 
 async function loadGrades() {
@@ -46,11 +58,14 @@ async function loadGrades() {
 
 async function loadGrade(nextLevel = level.value) {
   loading.value = true;
-  error.value = '';
-  status.value = '';
+  error.value = "";
+  status.value = "";
   try {
     // 笔顺 SVG 数据与汉字数据并行加载；strokes 为 null 时前端按字回退文字笔画名称
-    const [gradeData, strokesData] = await Promise.all([fetchGrade(nextLevel), fetchGradeStrokes(nextLevel)]);
+    const [gradeData, strokesData] = await Promise.all([
+      fetchGrade(nextLevel),
+      fetchGradeStrokes(nextLevel),
+    ]);
     grade.value = gradeData;
     strokeMap.value = strokesData.strokes ?? null;
     level.value = nextLevel;
@@ -72,17 +87,18 @@ function goToPage(index) {
 async function goToPageAndWait(index) {
   pageIndex.value = index;
   await nextTick();
-  if (generating.value) viewportRef.value?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (generating.value)
+    viewportRef.value?.scrollIntoView({ block: "start", behavior: "smooth" });
 }
 
 async function startGenerate() {
   if (!grade.value || generating.value) return;
   generating.value = true;
   stopFlag = false;
-  error.value = '';
+  error.value = "";
   progress.done = 0;
   progress.total = totalPages.value;
-  status.value = '正在依次渲染每一页……';
+  status.value = "正在依次渲染每一页……";
 
   try {
     const { blob, count } = await exportAllPages({
@@ -106,7 +122,7 @@ async function startGenerate() {
         ? `已取消，已打包 ${count} 张图片为 zip 下载。`
         : `完成！共生成 ${count} 张图片，已打包为 zip 开始下载。`;
     } else {
-      status.value = '已取消，未生成图片。';
+      status.value = "已取消，未生成图片。";
     }
   } catch (err) {
     error.value = `生成失败：${err.message}`;
@@ -117,27 +133,33 @@ async function startGenerate() {
 
 function cancelGenerate() {
   stopFlag = true;
-  status.value = '正在停止……';
+  status.value = "正在停止……";
 }
 
 async function downloadCurrentPage() {
   if (!pageRef.value || !grade.value) return;
-  status.value = '正在导出当前页图片……';
+  status.value = "正在导出当前页图片……";
   try {
     const canvas = await captureElement(pageRef.value, options.scale);
     const blob = await canvasToBlob(canvas, options.format);
-    const ext = options.format === 'jpg' ? 'jpg' : 'png';
-    downloadBlob(blob, `${grade.value.label}汉字卡片_第${String(pageNumber.value).padStart(3, '0')}张.${ext}`);
+    const ext = options.format === "jpg" ? "jpg" : "png";
+    downloadBlob(
+      blob,
+      `${grade.value.label}汉字卡片_第${String(pageNumber.value).padStart(
+        3,
+        "0"
+      )}张.${ext}`
+    );
     status.value = `已导出第 ${pageNumber.value} 张图片。`;
   } catch (err) {
     error.value = `导出失败：${err.message}`;
-    status.value = '';
+    status.value = "";
   }
 }
 
 function openExport(format) {
   if (!grade.value) return;
-  window.open(exportUrl(grade.value.level, format), '_blank');
+  window.open(exportUrl(grade.value.level, format), "_blank");
 }
 
 onMounted(async () => {
@@ -155,7 +177,10 @@ onMounted(async () => {
     <header class="topbar">
       <div class="brand">
         <h1>小学汉字卡片生成器</h1>
-        <p>Vue 3 + Node.js · 一至六年级生字（拼音 / 笔划 / 笔画数 / 组词 / 结构 / 部首）</p>
+        <p>
+          Vue 3 + Node.js · 一至六年级生字（拼音 / 笔划 / 笔画数 / 组词 / 结构 /
+          部首）
+        </p>
       </div>
       <div class="brand-side">
         <span class="version-tag">v1.0</span>
@@ -166,7 +191,11 @@ onMounted(async () => {
       <div class="controls">
         <label class="field">
           <span class="field-label">选择年级</span>
-          <select :value="level" :disabled="generating" @change="loadGrade(Number($event.target.value))">
+          <select
+            :value="level"
+            :disabled="generating"
+            @change="loadGrade(Number($event.target.value))"
+          >
             <option v-for="g in grades" :key="g.level" :value="g.level">
               {{ g.label }}（{{ g.count }} 个生字）
             </option>
@@ -201,26 +230,62 @@ onMounted(async () => {
         <div class="field actions">
           <span class="field-label">操作</span>
           <div class="action-row">
-            <button class="btn primary" :disabled="generating || !grade" @click="startGenerate">
-              {{ generating ? '生成中…' : '一键生成全部图片' }}
+            <button
+              class="btn primary"
+              :disabled="generating || !grade"
+              @click="startGenerate"
+            >
+              {{ generating ? "生成中…" : "一键生成全部图片" }}
             </button>
-            <button v-if="generating" class="btn danger" @click="cancelGenerate">取消</button>
-            <button class="btn" :disabled="generating" @click="downloadCurrentPage">导出当前页图片</button>
-            <button class="btn ghost" :disabled="generating" @click="openExport('json')">导出数据 JSON</button>
-            <button class="btn ghost" :disabled="generating" @click="openExport('csv')">导出数据 CSV</button>
+            <button
+              v-if="generating"
+              class="btn danger"
+              @click="cancelGenerate"
+            >
+              取消
+            </button>
+            <button
+              class="btn"
+              :disabled="generating"
+              @click="downloadCurrentPage"
+            >
+              导出当前页图片
+            </button>
+            <button
+              class="btn ghost"
+              :disabled="generating"
+              @click="openExport('json')"
+            >
+              导出数据 JSON
+            </button>
+            <button
+              class="btn ghost"
+              :disabled="generating"
+              @click="openExport('csv')"
+            >
+              导出数据 CSV
+            </button>
           </div>
         </div>
       </div>
 
       <div class="status-area">
         <div class="progress" :class="{ active: generating }">
-          <div class="progress-bar" :style="{ width: `${progressPercent}%` }"></div>
+          <div
+            class="progress-bar"
+            :style="{ width: `${progressPercent}%` }"
+          ></div>
         </div>
         <p class="status-text">
-          <template v-if="generating">生成进度：{{ progress.done }} / {{ progress.total }}（{{ progressPercent }}%）</template>
+          <template v-if="generating"
+            >生成进度：{{ progress.done }} / {{ progress.total }}（{{
+              progressPercent
+            }}%）</template
+          >
           <template v-else-if="status">{{ status }}</template>
           <template v-else-if="grade">
-            {{ grade.label }}共 {{ grade.count }} 个生字，每页 3 个，共 {{ totalPages }} 张图片。
+            {{ grade.label }}共 {{ grade.count }} 个生字，每页 3 个，共
+            {{ totalPages }} 张图片。
           </template>
           <template v-else>正在加载数据……</template>
         </p>
@@ -244,7 +309,11 @@ onMounted(async () => {
     </main>
 
     <nav class="pager">
-      <button class="btn" :disabled="pageNumber <= 1 || generating" @click="goToPage(pageIndex - 1)">
+      <button
+        class="btn"
+        :disabled="pageNumber <= 1 || generating"
+        @click="goToPage(pageIndex - 1)"
+      >
         ← 上一页
       </button>
       <div class="pager-info">
@@ -254,19 +323,25 @@ onMounted(async () => {
           :disabled="generating"
           @change="goToPage(Number($event.target.value))"
         >
-          <option v-for="n in totalPages" :key="n" :value="n - 1">第 {{ n }} 页</option>
+          <option v-for="n in totalPages" :key="n" :value="n - 1">
+            第 {{ n }} 页
+          </option>
         </select>
-        <span>共 {{ totalPages }} 页</span>
+        <span class="page-total">共 {{ totalPages }} 页</span>
       </div>
-      <button class="btn" :disabled="pageNumber >= totalPages || generating" @click="goToPage(pageIndex + 1)">
+      <button
+        class="btn"
+        :disabled="pageNumber >= totalPages || generating"
+        @click="goToPage(pageIndex + 1)"
+      >
         下一页 →
       </button>
     </nav>
 
     <footer class="foot">
       <p>
-        生字表来源：统编版（人教版）小学语文 12 册；属性数据来源：cnchar 汉字库。
-        点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip 下载。
+        生字表来源：统编版（人教版）小学语文 12 册；属性数据来源：cnchar
+        汉字库。 点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip 下载。
       </p>
     </footer>
   </div>
@@ -454,7 +529,6 @@ onMounted(async () => {
 
 .pager-info {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 2px;
   font-size: 13px;
@@ -467,8 +541,13 @@ onMounted(async () => {
   border-radius: 10px;
   background: #fff;
   font-size: 14px;
-  font-family: inherit;
   color: var(--ink);
+}
+
+.page-total {
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
 }
 
 .foot {
