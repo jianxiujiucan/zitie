@@ -1,16 +1,16 @@
 <script setup>
-import { computed } from 'vue';
-import CharacterCard from './CharacterCard.vue';
+import { computed } from "vue";
+import CharacterCard from "./CharacterCard.vue";
 
 const props = defineProps({
   /** 年级名称，例如 “一年级” */
-  gradeLabel: { type: String, default: '' },
+  gradeLabel: { type: String, default: "" },
   /** 当前页序号，从 1 开始 */
   pageNumber: { type: Number, default: 1 },
   totalPages: { type: Number, default: 1 },
   /** 固定三个汉字，不足补 null，保证每张图排版一致 */
   items: { type: Array, default: () => [] },
-  gridStyle: { type: String, default: 'tian' },
+  gridStyle: { type: String, default: "tian" },
   totalChars: { type: Number, default: 0 },
   /** 逐笔 SVG 路径表：{ 字: [path, …] }，未生成数据时为 null */
   strokeMap: { type: Object, default: null },
@@ -18,7 +18,7 @@ const props = defineProps({
 
 /** 页头标题 = 年级 + 本页首字的册次（如“一年级下册”）；数据按册排序，极少跨页 */
 const pageTitle = computed(() => {
-  const volume = props.items.find(Boolean)?.volume ?? '';
+  const volume = props.items.find(Boolean)?.volume ?? "";
   return `${props.gradeLabel}${volume}`;
 });
 </script>
@@ -42,15 +42,16 @@ const pageTitle = computed(() => {
         :stroke-paths="item ? strokeMap?.[item.char] ?? null : null"
       />
     </div>
+
+    <footer class="page-foot">第 {{ pageNumber }} 页</footer>
   </section>
 </template>
 
 <style scoped>
 /* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
-  width: 800px;
-  padding: 40px;
-  background: #ffffff;
+  width: 760px;
+  padding: 80px;
 }
 
 .page-head {
@@ -62,8 +63,8 @@ const pageTitle = computed(() => {
 
 .page-title {
   margin: 0;
-  font-size: 40px;
-  font-family: '方正小标宋简体', 'SimSun', 'Songti SC', serif;
+  font-size: 32px;
+  font-family: "方正小标宋简体", "SimSun", "Songti SC", serif;
   color: var(--ink);
 }
 
@@ -77,5 +78,13 @@ const pageTitle = computed(() => {
 /* 最后一行不需要底部间距 */
 .row-list :deep(.wrapper:last-child) {
   margin-bottom: 0;
+}
+
+/* 页码：居中显示在页面底部，随卡片一起被截图导出 */
+.page-foot {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--text-default);
 }
 </style>

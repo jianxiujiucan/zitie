@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import {
   exportUrl,
   fetchGrade,
@@ -39,6 +39,12 @@ const options = reactive({
   gridStyle: "tian",
   scale: 2,
   format: "png",
+});
+
+/** 配色方案：切换 <html> 的 data-theme，对应 base.css 里的主题块 */
+const theme = ref("default");
+watch(theme, (v) => {
+  document.documentElement.dataset.theme = v;
 });
 
 const generating = ref(false);
@@ -239,6 +245,16 @@ onMounted(async () => {
           </select>
         </label>
 
+        <label class="field">
+          <span class="field-label">配色方案</span>
+          <select v-model="theme" :disabled="generating">
+            <option value="default">清新绿（默认）</option>
+            <option value="blue">静谧蓝</option>
+            <option value="orange">暖阳橙</option>
+            <option value="purple">淡雅紫</option>
+          </select>
+        </label>
+
         <div class="field actions">
           <span class="field-label">操作</span>
           <div class="action-row">
@@ -340,7 +356,12 @@ onMounted(async () => {
     </footer>
 
     <!-- 批量生成的离屏渲染容器：移出视口，主预览区不跳页 -->
-    <div v-if="generating" ref="offscreenRef" class="offscreen-shell" aria-hidden="true">
+    <div
+      v-if="generating"
+      ref="offscreenRef"
+      class="offscreen-shell"
+      aria-hidden="true"
+    >
       <CardPage
         :grade-label="grade?.label ?? ''"
         :page-number="offscreenIndex + 1"
@@ -461,8 +482,8 @@ onMounted(async () => {
 }
 
 .btn:hover:not(:disabled) {
-  border-color: #c9c2b5;
-  background: #faf8f4;
+  border-color: var(--cb-trace);
+  background: var(--cb-hover);
 }
 
 .btn:disabled {
@@ -478,7 +499,7 @@ onMounted(async () => {
 }
 
 .btn.primary:hover:not(:disabled) {
-  background: #296e6a;
+  background: var(--brand-strong);
 }
 
 .btn.danger {
@@ -572,7 +593,7 @@ onMounted(async () => {
 
 @media (max-width: 1140px) {
   .preview {
-    justify-content: flex-start;
+    justify-content: center;
   }
 }
 </style>

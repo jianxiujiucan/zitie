@@ -97,7 +97,7 @@ const useStrokeSvg = computed(() => {
 <style scoped>
 /* 版式与配色 1:1 参照 design/html/index.html（--cb-line #7cab65 / --cb-line-soft #cde3c2） */
 .wrapper {
-  width: 720px;
+  width: 600px;
   margin: 0 auto 40px;
   font-family: var(--hz-font);
   color: var(--ink);
@@ -113,8 +113,8 @@ const useStrokeSvg = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 146px;
-  height: 146px;
+  width: 122px;
+  height: 122px;
   font-size: 88px;
   box-sizing: border-box;
   border: solid 2px var(--cb-line);
@@ -132,7 +132,7 @@ const useStrokeSvg = computed(() => {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 50px;
+  height: 38px;
   border-bottom: solid 2px var(--cb-line);
 }
 
@@ -141,7 +141,7 @@ const useStrokeSvg = computed(() => {
   align-items: center;
   padding: 10px 16px;
 
-  height: 46px;
+  height: 38px;
 }
 
 .detail ul {
@@ -187,7 +187,7 @@ const useStrokeSvg = computed(() => {
   position: relative;
   display: flex;
   justify-content: space-between;
-  height: 45px;
+  height: 42px;
   font-family: var(--py-font);
   border-top: var(--cb-line) solid 2px;
 }
@@ -195,18 +195,21 @@ const useStrokeSvg = computed(() => {
 .pinyin .demo {
   position: relative;
   z-index: 1;
-  width: 70px;
+  width: var(--grid-size);
   margin: 0;
   text-align: center;
-  line-height: 38px;
-  font-size: 24px;
-  letter-spacing: -2px;
+  line-height: 34px;
+  font-size: 20px;
+  letter-spacing: -1px;
   flex-shrink: 0;
+  border-right: 2px solid var(--cb-line);
 }
 
 .pinyin ul {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, var(--grid-size));
   flex: 1;
   margin: 0;
   padding: 0;
@@ -214,9 +217,9 @@ const useStrokeSvg = computed(() => {
 }
 
 .pinyin ul li {
-  width: 72px;
+  width: var(--grid-size);
   height: 45px;
-  border-left: 2px solid var(--cb-line);
+  border-right: 2px solid var(--cb-line);
   box-sizing: border-box;
 }
 
@@ -230,11 +233,11 @@ const useStrokeSvg = computed(() => {
 }
 
 .pinyin::before {
-  top: 15px;
+  top: 13px;
 }
 
 .pinyin::after {
-  top: 30px;
+  top: 27px;
 }
 
 /* 描红格：72×72 方框 + 十字 dotted 虚线（米字格再叠对角虚线 svg） */
@@ -251,12 +254,12 @@ const useStrokeSvg = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 72px;
-  height: 72px;
+  width: var(--grid-size);
+  height: var(--grid-size);
   border: solid 2px var(--cb-line);
   border-top: 0;
   border-right: 0;
-  font-size: 48px;
+  font-size: 40px;
   color: var(--cb-trace);
   box-sizing: border-box;
 }
@@ -268,7 +271,7 @@ const useStrokeSvg = computed(() => {
 }
 
 .grid li::before {
-  top: 34px;
+  top: 29px;
   left: 0;
   width: calc(100% - 2px);
   border-bottom: dotted 1.5px var(--cb-line-soft);
@@ -276,7 +279,7 @@ const useStrokeSvg = computed(() => {
 
 .grid li::after {
   top: 0;
-  left: 34px;
+  left: 29px;
   height: calc(100% - 1px);
   border-left: dotted 1.5px var(--cb-line-soft);
 }

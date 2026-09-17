@@ -5,21 +5,73 @@
 :root {
   --ink: #33312e;
   --ink-soft: #6d675f;
-  --line: #e3dcd0;
+  --line: #cde3c2;
   --paper: #fff;
   --card: #ffffff;
-  --brand: #2f7f7a;
+  --brand: #7cab65;
   --brand-soft: #e6f1f0;
+  --brand-strong: #296e6a; /* 主按钮悬停色（沿用原写死值） */
   --warn: #c8622f;
   --grid: #d96a6a;
   /* 字帖配色（参照 design/html/index.html）：鲜绿框线 / 浅绿虚线与描红字 / 当前笔红 */
   --cb-line: #7cab65;
   --cb-line-soft: #cde3c2;
   --cb-trace: #cde3c2;
+  --cb-hover: #f3f9f0;
   --cb-stroke-red: #ef4444;
-  --hz-font: 'KaiTi', 'STKaiti', 'Kaiti SC', '楷体', 'Kaiti TC', serif;
-  --py-font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
-  --ui-font: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --hz-font: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif;
+  --py-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --ui-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --grid-size: 60px;
+}
+
+/* ===== 配色主题 =====================================================
+ * 在对应主题块里修改色值即可；:root 是默认绿。
+ * --warn / --grid / --cb-stroke-red / --paper / --card 三套共用 :root
+ * 的值，需要单独调整时在块内补一行覆盖即可。
+ * ================================================================= */
+
+/* 静谧蓝 */
+[data-theme="blue"] {
+  --ink: #33312e;
+  --ink-soft: #6d675f;
+  --line: #c3d9ec;
+  --brand: #5b8fc7;
+  --brand-soft: #e8f1f9;
+  --brand-strong: #3d6d9e;
+  --cb-line: #5b8fc7;
+  --cb-line-soft: #c3d9ec;
+  --cb-trace: #c3d9ec;
+  --cb-hover: #f0f6fb;
+}
+
+/* 暖阳橙 */
+[data-theme="orange"] {
+  --ink: #33312e;
+  --ink-soft: #6d675f;
+  --line: #f0d3b3;
+  --brand: #d98e4a;
+  --brand-soft: #fbf0e2;
+  --brand-strong: #b06f2e;
+  --cb-line: #d98e4a;
+  --cb-line-soft: #f0d3b3;
+  --cb-trace: #f0d3b3;
+  --cb-hover: #fdf6ec;
+}
+
+/* 淡雅紫 */
+[data-theme="purple"] {
+  --ink: #33312e;
+  --ink-soft: #6d675f;
+  --line: #d8cbe6;
+  --brand: #9a7fc0;
+  --brand-soft: #f1ecf8;
+  --brand-strong: #775ca3;
+  --cb-line: #9a7fc0;
+  --cb-line-soft: #d8cbe6;
+  --cb-trace: #d8cbe6;
+  --cb-hover: #f6f2fb;
 }
 
 html,

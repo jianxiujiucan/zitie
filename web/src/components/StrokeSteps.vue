@@ -12,7 +12,7 @@ const props = defineProps({
   paths: { type: Array, required: true },
 });
 
-/** 字号按笔画数分档：笔画多的字缩小字号，保证一行（content 区约 570px）能放下 23 画 */
+/** 字号按笔画数分档：笔画多的字缩小字号，保证一行（content 区约 5var(--grid-size)）能放下 23 画 */
 const cellSize = computed(() => (props.paths.length <= 15 ? 24 : 18));
 const cellGap = computed(() => (props.paths.length <= 15 ? 2 : 1));
 </script>

@@ -1,0 +1,28 @@
+:root {
+  --text-default: #000;
+  --ink: #33312e;
+  --ink-soft: #6d675f;
+  --line: #cde3c2;
+  --paper: #fff;
+  --card: #ffffff;
+  --brand: #7cab65;
+  --brand-soft: #e6f1f0;
+  --warn: #c8622f;
+  --grid: #d96a6a;
+  /* 字帖配色（参照 design/html/index.html）：鲜绿框线 / 浅绿虚线与描红字 / 当前笔红 */
+  --cb-line: #7cab65;
+  --cb-line-soft: #cde3c2;
+  --cb-trace: #cde3c2;
+  --cb-hover: #f3f9f0;
+  --cb-stroke-red: #ef4444;
+  --hz-font: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif;
+  --py-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --ui-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+}
+
+.card-page {
+  width: 800px;
+  padding: 40px;
+  background: #ffffff;
+}
