@@ -27,7 +27,7 @@ const SOURCE = path.join(__dirname, 'sources', 'curriculum.json');
 const WORD_DICT = path.join(__dirname, 'sources', 'word-dict.txt.gz');
 const OVERRIDES = path.join(__dirname, 'sources', 'words-overrides.json');
 const OUT_DIR = path.join(ROOT, 'data');
-const WORDS_PER_CHAR = 4;
+const WORDS_PER_CHAR = 2;
 
 const CN_RE = /[\u4e00-\u9fa5]/;
 
@@ -171,6 +171,9 @@ function pickWords(ch) {
 /** 人工校订：words-overrides.json 里的词优先使用（用于修正机器排序的个别情况）。 */
 const wordOverrides = fs.existsSync(OVERRIDES) ? JSON.parse(fs.readFileSync(OVERRIDES, 'utf8')) : {};
 
+/** 人工校订主拼音：cnchar 多音字默认序不合课本读音时使用（如“头”取 tóu 而非轻声 tou）。 */
+const PINYIN_OVERRIDES = { 头: 'tóu' };
+
 /** 笔画名称可能是 “横撇|横钩”“点2” 这种写法，统一成规范名称 */
 function normalizeStrokeName(name) {
   const first = name.includes('|') ? name.split('|')[0] : name;
@@ -233,14 +236,15 @@ function buildChar(ch, meta) {
 
   return {
     char: ch,
-    pinyin: pinyinAll[0] || '',
+    pinyin: PINYIN_OVERRIDES[ch] ?? pinyinAll[0] ?? '',
     pinyinAll,
     strokeCount: shapes.length || cnchar.stroke(ch) || 0,
     strokes: shapes,
     strokeNames: strokeNames.length ? strokeNames : shapes.map(normalizeStrokeName),
     radical: info?.radical || fallback?.[0] || '',
     radicalCount: info?.radicalCount || fallback?.[1] || 0,
-    structure: info?.struct || fallback?.[2] || '',
+    // 结构统一去掉“结构”二字（独体结构 -> 独体），与既有数据保持一致
+    structure: (info?.struct || fallback?.[2] || '').replace(/结构$/, ''),
     words,
     volume: meta.volume,
     lesson: meta.lesson,
