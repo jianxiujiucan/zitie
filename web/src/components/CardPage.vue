@@ -3,12 +3,12 @@ import { computed } from "vue";
 import CharacterCard from "./CharacterCard.vue";
 
 const props = defineProps({
-  /** 年级名称，例如 “一年级” */
+  /** 年级册次名称，例如 “一年级上册”（数据已按册筛选，label 自带册次） */
   gradeLabel: { type: String, default: "" },
   /** 当前页序号，从 1 开始 */
   pageNumber: { type: Number, default: 1 },
   totalPages: { type: Number, default: 1 },
-  /** 固定三个汉字，不足补 null，保证每张图排版一致 */
+  /** 本页汉字，1~3 个；最后一页不足 3 个时不补空行 */
   items: { type: Array, default: () => [] },
   gridStyle: { type: String, default: "tian" },
   totalChars: { type: Number, default: 0 },
@@ -16,11 +16,8 @@ const props = defineProps({
   strokeMap: { type: Object, default: null },
 });
 
-/** 页头标题 = 年级 + 本页首字的册次（如“一年级下册”）；数据按册排序，极少跨页 */
-const pageTitle = computed(() => {
-  const volume = props.items.find(Boolean)?.volume ?? "";
-  return `${props.gradeLabel}${volume}`;
-});
+/** 页头标题 = 年级册次（如“一年级上册”）；数据已按册筛选，直接用 label */
+const pageTitle = computed(() => props.gradeLabel);
 </script>
 
 <template>
@@ -35,11 +32,11 @@ const pageTitle = computed(() => {
 
     <div class="row-list">
       <CharacterCard
-        v-for="(item, i) in items"
-        :key="item?.char ?? `slot-${i}`"
+        v-for="item in items"
+        :key="item.char"
         :item="item"
         :grid-style="gridStyle"
-        :stroke-paths="item ? strokeMap?.[item.char] ?? null : null"
+        :stroke-paths="strokeMap?.[item.char] ?? null"
       />
     </div>
 
@@ -50,8 +47,10 @@ const pageTitle = computed(() => {
 <style scoped>
 /* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
+  position: relative;
   width: 760px;
   padding: 80px;
+  height: 1032px;
 }
 
 .page-head {
@@ -82,6 +81,10 @@ const pageTitle = computed(() => {
 
 /* 页码：居中显示在页面底部，随卡片一起被截图导出 */
 .page-foot {
+  position: absolute;
+  width: 100%;
+  bottom: 30px;
+  left: 0;
   margin-top: 20px;
   text-align: center;
   font-size: 16px;

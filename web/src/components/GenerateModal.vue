@@ -3,6 +3,7 @@ import { computed } from 'vue';
 
 /** 批量生成时的进度弹窗：环形进度条 + 取消 */
 const props = defineProps({
+  title: { type: String, default: '正在生成图片' },
   done: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
 });
@@ -20,7 +21,7 @@ const dash = computed(() => `${(percent.value / 100) * CIRCUMFERENCE} ${CIRCUMFE
   <Teleport to="body">
     <div class="modal-mask">
       <div class="modal-card" role="dialog" aria-label="生成进度">
-        <h3 class="modal-title">正在生成图片</h3>
+        <h3 class="modal-title">{{ title }}</h3>
 
         <div class="ring-wrap">
           <svg class="ring" viewBox="0 0 120 120" width="140" height="140">

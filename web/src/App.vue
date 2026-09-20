@@ -13,13 +13,31 @@ import {
   captureElement,
   downloadBlob,
   exportAllPages,
+  exportAllPagesAsPdf,
 } from "./utils/export-images.js";
 
 const CHARS_PER_PAGE = 3;
 
+/** 册次：key 对应数据里的 volume 字段，short 用于下拉文案（一年级上 / 下） */
+const VOLUMES = [
+  { key: "上册", short: "上" },
+  { key: "下册", short: "下" },
+];
+
 const grades = ref([]);
-const level = ref(1);
+/** 下拉框选中项：`年级序号-册次`，如 "1-上册" */
+const selection = ref("1-上册");
 const grade = ref(null);
+
+/** 下拉选项：每个年级拆成上 / 下两册，文案如“一年级上” */
+const gradeOptions = computed(() =>
+  grades.value.flatMap((g) =>
+    VOLUMES.map((v) => ({
+      value: `${g.level}-${v.key}`,
+      text: `${g.label}${v.short}`,
+    }))
+  )
+);
 const strokeMap = ref(null);
 const loading = ref(false);
 const error = ref("");
@@ -48,6 +66,8 @@ watch(theme, (v) => {
 });
 
 const generating = ref(false);
+/** 当前批量任务类型：zip（打包图片）或 pdf（合成 PDF），决定导出函数与文案 */
+const generateMode = ref("zip");
 const progress = reactive({ done: 0, total: 0 });
 let stopFlag = false;
 
@@ -58,13 +78,14 @@ const pageNumber = computed(() => pageIndex.value + 1);
 const pageItems = computed(() => {
   const chars = grade.value?.chars ?? [];
   const start = pageIndex.value * CHARS_PER_PAGE;
-  return [0, 1, 2].map((offset) => chars[start + offset] ?? null);
+  // 最后一页不足 3 个字时不补空行，空格子不渲染
+  return chars.slice(start, start + CHARS_PER_PAGE);
 });
 /** 离屏容器当前渲染的页（跟随 offscreenIndex） */
 const offscreenItems = computed(() => {
   const chars = grade.value?.chars ?? [];
   const start = offscreenIndex.value * CHARS_PER_PAGE;
-  return [0, 1, 2].map((offset) => chars[start + offset] ?? null);
+  return chars.slice(start, start + CHARS_PER_PAGE);
 });
 
 async function loadGrades() {
@@ -72,19 +93,27 @@ async function loadGrades() {
   grades.value = data.grades;
 }
 
-async function loadGrade(nextLevel = level.value) {
+async function loadGrade(nextSelection = selection.value) {
+  const [nextLevel, volume] = nextSelection.split("-");
   loading.value = true;
   error.value = "";
   status.value = "";
   try {
     // 笔顺 SVG 数据与汉字数据并行加载；strokes 为 null 时前端按字回退文字笔画名称
     const [gradeData, strokesData] = await Promise.all([
-      fetchGrade(nextLevel),
-      fetchGradeStrokes(nextLevel),
+      fetchGrade(Number(nextLevel)),
+      fetchGradeStrokes(Number(nextLevel)),
     ]);
-    grade.value = gradeData;
+    // 接口返回整年级数据，前端按册次过滤；label 带上册次供标题与导出文件名使用
+    const chars = gradeData.chars.filter((c) => c.volume === volume);
+    grade.value = {
+      ...gradeData,
+      label: `${gradeData.label}${volume}`,
+      count: chars.length,
+      chars,
+    };
     strokeMap.value = strokesData.strokes ?? null;
-    level.value = nextLevel;
+    selection.value = nextSelection;
     pageIndex.value = 0;
     progress.done = 0;
     progress.total = 0;
@@ -106,9 +135,10 @@ function goToOffscreenPage(index) {
   return nextTick();
 }
 
-async function startGenerate() {
+async function startGenerate(mode = "zip") {
   if (!grade.value || generating.value) return;
   generating.value = true;
+  generateMode.value = mode;
   stopFlag = false;
   error.value = "";
   progress.done = 0;
@@ -120,7 +150,8 @@ async function startGenerate() {
   await nextTick();
 
   try {
-    const { blob, count } = await exportAllPages({
+    const exportFn = mode === "pdf" ? exportAllPagesAsPdf : exportAllPages;
+    const { blob, count } = await exportFn({
       totalPages: totalPages.value,
       getPageElement: () => offscreenRef.value,
       goToPage: goToOffscreenPage,
@@ -135,10 +166,16 @@ async function startGenerate() {
     });
 
     if (blob) {
-      downloadBlob(blob, `${grade.value.label}汉字卡片_共${count}张.zip`);
+      const filename =
+        mode === "pdf"
+          ? `${grade.value.label}汉字卡片_共${count}页.pdf`
+          : `${grade.value.label}汉字卡片_共${count}张.zip`;
+      downloadBlob(blob, filename);
       status.value = stopFlag
-        ? `已取消，已打包 ${count} 张图片为 zip 下载。`
-        : `完成！共生成 ${count} 张图片，已打包为 zip 开始下载。`;
+        ? `已取消，已将 ${count} 页${mode === "pdf" ? "合成 PDF" : "打包为 zip"}下载。`
+        : `完成！共生成 ${count} 页，${
+            mode === "pdf" ? "已合成 PDF" : "已打包为 zip"
+          }开始下载。`;
     } else {
       status.value = "已取消，未生成图片。";
     }
@@ -183,7 +220,7 @@ function openExport(format) {
 onMounted(async () => {
   try {
     await loadGrades();
-    await loadGrade(1);
+    await loadGrade();
   } catch (err) {
     error.value = `无法连接 Node.js 服务：${err.message}`;
   }
@@ -210,12 +247,12 @@ onMounted(async () => {
         <label class="field">
           <span class="field-label">选择年级</span>
           <select
-            :value="level"
+            :value="selection"
             :disabled="generating"
-            @change="loadGrade(Number($event.target.value))"
+            @change="loadGrade($event.target.value)"
           >
-            <option v-for="g in grades" :key="g.level" :value="g.level">
-              {{ g.label }}（{{ g.count }} 个生字）
+            <option v-for="o in gradeOptions" :key="o.value" :value="o.value">
+              {{ o.text }}
             </option>
           </select>
         </label>
@@ -261,9 +298,16 @@ onMounted(async () => {
             <button
               class="btn primary"
               :disabled="generating || !grade"
-              @click="startGenerate"
+              @click="startGenerate('zip')"
             >
               {{ generating ? "生成中…" : "一键生成全部图片" }}
+            </button>
+            <button
+              class="btn primary"
+              :disabled="generating || !grade"
+              @click="startGenerate('pdf')"
+            >
+              {{ generating ? "生成中…" : "一键生成 PDF" }}
             </button>
             <button
               class="btn"
@@ -351,7 +395,8 @@ onMounted(async () => {
     <footer class="foot">
       <p>
         生字表来源：统编版（人教版）小学语文 12 册；属性数据来源：cnchar
-        汉字库。 点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip 下载。
+        汉字库。 点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip
+        下载；点击“一键生成 PDF”则把各页合成一个 PDF 下载（每页一张卡片）。
       </p>
     </footer>
 
@@ -376,6 +421,7 @@ onMounted(async () => {
     <!-- 生成进度弹窗（环形进度条） -->
     <GenerateModal
       v-if="generating"
+      :title="generateMode === 'pdf' ? '正在生成 PDF' : '正在生成图片'"
       :done="progress.done"
       :total="progress.total"
       @cancel="cancelGenerate"

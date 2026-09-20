@@ -10,7 +10,7 @@
   --card: #ffffff;
   --brand: #7cab65;
   --brand-soft: #e6f1f0;
-  --brand-strong: #296e6a; /* 主按钮悬停色（沿用原写死值） */
+  --brand-strong: rgb(100, 139, 80); /* 主按钮悬停色（沿用原写死值） */
   --warn: #c8622f;
   --grid: #d96a6a;
   /* 字帖配色（参照 design/html/index.html）：鲜绿框线 / 浅绿虚线与描红字 / 当前笔红 */
