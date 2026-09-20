@@ -16,7 +16,20 @@ import {
   exportAllPagesAsPdf,
 } from "./utils/export-images.js";
 
-const CHARS_PER_PAGE = 3;
+/** 页面样式（版式）：perPage 每页字数跟随设计稿（版式2 每页 5 行、版式3 每页 6 行） */
+const LAYOUTS = [
+  { key: "v1", label: "版式1（默认）", perPage: 3 },
+  { key: "v2", label: "版式2", perPage: 5 },
+  { key: "v3", label: "版式3", perPage: 6 },
+];
+
+/** 当前页面样式 */
+const layout = ref("v1");
+
+/** 每页字数跟随版式 */
+const charsPerPage = computed(
+  () => LAYOUTS.find((l) => l.key === layout.value)?.perPage ?? 3
+);
 
 /** 册次：key 对应数据里的 volume 字段，short 用于下拉文案（一年级上 / 下） */
 const VOLUMES = [
@@ -46,6 +59,11 @@ const status = ref("");
 const pageIndex = ref(0);
 const pageRef = ref(null);
 
+/** 切换版式后页码归零，避免超出新版式总页数 */
+watch(layout, () => {
+  pageIndex.value = 0;
+});
+
 /**
  * 批量生成的离屏渲染：每页渲染到移出视口的容器里截图，
  * 主预览区始终停在用户当前页，不跳页（用户对生成过程无感知）。
@@ -72,20 +90,20 @@ const progress = reactive({ done: 0, total: 0 });
 let stopFlag = false;
 
 const totalPages = computed(() =>
-  Math.max(1, Math.ceil((grade.value?.chars.length ?? 0) / CHARS_PER_PAGE))
+  Math.max(1, Math.ceil((grade.value?.chars.length ?? 0) / charsPerPage.value))
 );
 const pageNumber = computed(() => pageIndex.value + 1);
 const pageItems = computed(() => {
   const chars = grade.value?.chars ?? [];
-  const start = pageIndex.value * CHARS_PER_PAGE;
-  // 最后一页不足 3 个字时不补空行，空格子不渲染
-  return chars.slice(start, start + CHARS_PER_PAGE);
+  const start = pageIndex.value * charsPerPage.value;
+  // 最后一页不足一页时不补空行，空格子不渲染
+  return chars.slice(start, start + charsPerPage.value);
 });
 /** 离屏容器当前渲染的页（跟随 offscreenIndex） */
 const offscreenItems = computed(() => {
   const chars = grade.value?.chars ?? [];
-  const start = offscreenIndex.value * CHARS_PER_PAGE;
-  return chars.slice(start, start + CHARS_PER_PAGE);
+  const start = offscreenIndex.value * charsPerPage.value;
+  return chars.slice(start, start + charsPerPage.value);
 });
 
 async function loadGrades() {
@@ -258,6 +276,15 @@ onMounted(async () => {
         </label>
 
         <label class="field">
+          <span class="field-label">页面样式</span>
+          <select v-model="layout" :disabled="generating">
+            <option v-for="l in LAYOUTS" :key="l.key" :value="l.key">
+              {{ l.label }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
           <span class="field-label">格子样式</span>
           <select v-model="options.gridStyle" :disabled="generating">
             <option value="mi">米字格</option>
@@ -338,8 +365,8 @@ onMounted(async () => {
         <p class="status-text">
           <template v-if="status">{{ status }}</template>
           <template v-else-if="grade">
-            {{ grade.label }}共 {{ grade.count }} 个生字，每页 3 个，共
-            {{ totalPages }} 张图片。
+            {{ grade.label }}共 {{ grade.count }} 个生字，每页
+            {{ charsPerPage }} 个，共 {{ totalPages }} 张图片。
           </template>
           <template v-else>正在加载数据……</template>
         </p>
@@ -358,6 +385,7 @@ onMounted(async () => {
           :grid-style="options.gridStyle"
           :total-chars="grade?.chars.length ?? 0"
           :stroke-map="strokeMap"
+          :layout="layout"
         />
       </div>
     </main>
@@ -415,6 +443,7 @@ onMounted(async () => {
         :grid-style="options.gridStyle"
         :total-chars="grade?.chars.length ?? 0"
         :stroke-map="strokeMap"
+        :layout="layout"
       />
     </div>
 

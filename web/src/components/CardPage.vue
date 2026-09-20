@@ -1,6 +1,15 @@
 <script setup>
 import { computed } from "vue";
 import CharacterCard from "./CharacterCard.vue";
+import CharacterCardV2 from "./CharacterCardV2.vue";
+import CharacterCardV3 from "./CharacterCardV3.vue";
+
+/** 页面样式（版式）对应的卡片行组件 */
+const CARD_COMPONENTS = {
+  v1: CharacterCard,
+  v2: CharacterCardV2,
+  v3: CharacterCardV3,
+};
 
 const props = defineProps({
   /** 年级册次名称，例如 “一年级上册”（数据已按册筛选，label 自带册次） */
@@ -8,20 +17,26 @@ const props = defineProps({
   /** 当前页序号，从 1 开始 */
   pageNumber: { type: Number, default: 1 },
   totalPages: { type: Number, default: 1 },
-  /** 本页汉字，1~3 个；最后一页不足 3 个时不补空行 */
+  /** 本页汉字，数量不超过当前版式每页上限；最后一页不足时不补空行 */
   items: { type: Array, default: () => [] },
   gridStyle: { type: String, default: "tian" },
   totalChars: { type: Number, default: 0 },
   /** 逐笔 SVG 路径表：{ 字: [path, …] }，未生成数据时为 null */
   strokeMap: { type: Object, default: null },
+  /** 页面样式（版式）：v1 默认 / v2 / v3，对应 design/versionN 设计稿 */
+  layout: { type: String, default: "v1" },
 });
 
 /** 页头标题 = 年级册次（如“一年级上册”）；数据已按册筛选，直接用 label */
 const pageTitle = computed(() => props.gradeLabel);
+
+const cardComponent = computed(
+  () => CARD_COMPONENTS[props.layout] ?? CharacterCard
+);
 </script>
 
 <template>
-  <section class="card-page">
+  <section class="card-page" :class="layout">
     <header class="page-head">
       <h2 class="page-title">{{ pageTitle }}</h2>
       <div class="head-fields">
@@ -31,7 +46,8 @@ const pageTitle = computed(() => props.gradeLabel);
     </header>
 
     <div class="row-list">
-      <CharacterCard
+      <component
+        :is="cardComponent"
         v-for="item in items"
         :key="item.char"
         :item="item"
@@ -89,5 +105,38 @@ const pageTitle = computed(() => props.gradeLabel);
   text-align: center;
   font-size: 16px;
   color: var(--text-default);
+}
+
+/* ===== 版式2 / 版式3 页级覆盖（页宽与留白取自 design/versionN/theme.css） =====
+ * 设计稿无固定页高：还原 height 与页脚绝对定位，页脚随内容流 */
+.card-page.v2 {
+  width: 1198px;
+  padding: 50px 80px;
+  height: auto;
+}
+
+.card-page.v3 {
+  width: 1055px;
+  padding: 50px 0;
+  height: auto;
+}
+
+.card-page.v2 .page-title,
+.card-page.v3 .page-title {
+  font-size: 40px;
+}
+
+.card-page.v3 .head-fields {
+  gap: 22px;
+  font-size: 22px;
+}
+
+.card-page.v2 .page-foot,
+.card-page.v3 .page-foot {
+  position: static;
+  width: auto;
+  height: 40px;
+  line-height: 40px;
+  font-size: 24px;
 }
 </style>
