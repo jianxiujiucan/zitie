@@ -116,8 +116,8 @@ const cardComponent = computed(
 }
 
 .card-page.v3 {
-  width: 1055px;
-  padding: 50px 0;
+  width: 1212px;
+  padding: 50px 80px;
   height: auto;
 }
 

@@ -182,7 +182,7 @@ const useStrokeSvg = computed(() => {
 .detail {
   width: 176px;
   flex-shrink: 0;
-  border-right: 1px solid var(--cb-line);
+  border-right: 2px solid var(--cb-line);
 }
 
 .detail ul {
@@ -255,11 +255,11 @@ const useStrokeSvg = computed(() => {
 }
 
 .pinyin::before {
-  top: 15px;
+  top: 14px;
 }
 
 .pinyin::after {
-  top: 30px;
+  top: 29px;
 }
 
 .pinyin ul {
@@ -287,8 +287,8 @@ const useStrokeSvg = computed(() => {
   width: 88px;
   height: 43px;
   margin: 0;
-  line-height: 42px;
-  font-size: 22px;
+  line-height: 37px;
+  font-size: 26px;
   text-align: center;
   opacity: var(--text-opacity);
 }
@@ -330,7 +330,7 @@ const useStrokeSvg = computed(() => {
   position: relative;
   z-index: 1;
   margin: 0;
-  font-size: 56px;
+  font-size: 60px;
   opacity: var(--text-opacity);
 }
 

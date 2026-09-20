@@ -160,7 +160,7 @@ const useStrokeSvg = computed(() => {
   align-items: center;
   height: 50px;
   line-height: 50px;
-  border-bottom: 1px solid var(--cb-line);
+  border-bottom: 2px solid var(--cb-line);
 }
 
 .order {
@@ -214,7 +214,7 @@ const useStrokeSvg = computed(() => {
   position: relative;
   z-index: 1;
   margin: 0;
-  font-size: 48px;
+  font-size: 58px;
 }
 
 .mi-lines {
