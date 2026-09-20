@@ -1,6 +1,13 @@
 * {
   box-sizing: border-box;
 }
+@font-face {
+  font-family: "TYZK";
+  src: url("./田英章硬笔楷书简体.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --ink: #33312e;
@@ -19,7 +26,8 @@
   --cb-trace: #cde3c2;
   --cb-hover: #f3f9f0;
   --cb-stroke-red: #ef4444;
-  --hz-font: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif;
+  --hz-font: "田英章硬笔楷书简", "方正楷体_GBK", "KaiTi", "STKaiti", "Kaiti SC",
+    "楷体", "Kaiti TC", serif;
   --py-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   --ui-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui,
     -apple-system, sans-serif;

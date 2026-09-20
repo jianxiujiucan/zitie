@@ -176,7 +176,7 @@ async function startGenerate(mode = "zip") {
       shouldStop: () => stopFlag,
       scale: options.scale,
       format: options.format,
-      fileBaseName: `${grade.value.label}汉字卡片`,
+      fileBaseName: `${grade.value.label}生字`,
       onProgress: (done, total) => {
         progress.done = done;
         progress.total = total;
@@ -186,11 +186,13 @@ async function startGenerate(mode = "zip") {
     if (blob) {
       const filename =
         mode === "pdf"
-          ? `${grade.value.label}汉字卡片_共${count}页.pdf`
-          : `${grade.value.label}汉字卡片_共${count}张.zip`;
+          ? `${grade.value.label}生字_共${count}页.pdf`
+          : `${grade.value.label}生字_共${count}张.zip`;
       downloadBlob(blob, filename);
       status.value = stopFlag
-        ? `已取消，已将 ${count} 页${mode === "pdf" ? "合成 PDF" : "打包为 zip"}下载。`
+        ? `已取消，已将 ${count} 页${
+            mode === "pdf" ? "合成 PDF" : "打包为 zip"
+          }下载。`
         : `完成！共生成 ${count} 页，${
             mode === "pdf" ? "已合成 PDF" : "已打包为 zip"
           }开始下载。`;

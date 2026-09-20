@@ -57,9 +57,20 @@ const useStrokeSvg = computed(() => {
 
         <div class="detail">
           <ul v-if="item">
-            <li>结构：{{ item.structure || "—" }}</li>
-            <li>部首：{{ item.radical || "—" }}</li>
-            <li>组词：{{ item.words.length ? item.words.join("、") : "—" }}</li>
+            <li>
+              笔画：<span>{{ item.strokeCount || "—" }}</span>
+            </li>
+            <li>
+              结构：<span>{{ item.structure || "—" }}</span>
+            </li>
+            <li>
+              部首：<span>{{ item.radical || "—" }}</span>
+            </li>
+            <li>
+              组词：<span>{{
+                item.words.length ? item.words.join("、") : "—"
+              }}</span>
+            </li>
           </ul>
         </div>
 
@@ -146,10 +157,15 @@ const useStrokeSvg = computed(() => {
 
 .detail ul {
   display: flex;
-  gap: 30px;
+  gap: 20px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.detail li span {
+  font-weight: 600;
+  color: var(--brand);
 }
 
 /* 回退用的文字笔画名称 chips */
