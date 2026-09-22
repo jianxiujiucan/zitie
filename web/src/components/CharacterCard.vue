@@ -44,7 +44,7 @@ const useStrokeSvg = computed(() => {
             <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
             <ol v-else class="stroke-list">
               <li
-                v-for="(name, i) in item.strokeNames"
+                v-for="(name, i) in item.strokeNames ?? []"
                 :key="i"
                 class="stroke-chip"
               >

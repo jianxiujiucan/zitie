@@ -78,7 +78,7 @@ const useStrokeSvg = computed(() => {
             <template v-if="item">
               <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
               <span v-else class="stroke-text">{{
-                item.strokeNames.join(" ")
+                (item.strokeNames ?? []).join(" ")
               }}</span>
             </template>
           </div>

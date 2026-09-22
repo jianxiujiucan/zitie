@@ -130,7 +130,7 @@ export function toCsv(chars) {
     c.char,
     c.pinyin,
     c.strokeCount,
-    c.strokeNames.join(' '),
+    (c.strokeNames ?? []).join(' '),
     c.radical,
     c.radicalCount,
     c.structure,
