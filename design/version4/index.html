@@ -38,11 +38,8 @@
               </div> -->
               <div class="content">
                 <div class="detail">
-                  <div class="order">拼音：wu</div>
-                  <div class="order">笔画数：（七）</div>
-                  <span class="divider"></span>
-                  <div class="order">部首：一</div>
-                  <span class="divider"></span>
+                  <div class="order">拼音：<span>wu</span></div>
+                  <div class="order">结构：<span>半包围</span></div>
                   <div class="order">
                     <p>笔顺：</p>
                     <ol
@@ -492,11 +489,12 @@
                         </svg>
                       </li>
                     </ol>
+                    <p>(7笔)</p>
                   </div>
                 </div>
                 <div class="text-list">
                   <ul class="chars">
-                    <li v-for="(item, index) in 16" :key="index">
+                    <li v-for="(item, index) in 14" :key="index">
                       <svg
                         class="mi-lines"
                         viewBox="0 0 72 72"
@@ -508,7 +506,7 @@
                         <line x1="0" y1="0" x2="72" y2="72"></line>
                         <line x1="72" y1="0" x2="0" y2="72"></line>
                       </svg>
-                      <p class="character" v-if="item < 9">五</p>
+                      <p class="character" v-if="item < 8">五</p>
                     </li>
                   </ul>
                   <ul class="words">

@@ -50,7 +50,7 @@ li {
 }
 
 .card-page {
-  width: 1142px;
+  width: 979px;
   padding: 40px 0;
   margin: 0 auto;
 
@@ -111,15 +111,20 @@ li {
 
   height: 50px;
   line-height: 50px;
-  border-bottom: 1px solid var(--cb-line);
+  border-bottom: 2px solid var(--cb-line);
 }
 
 .order {
   display: flex;
-  padding: 0 20px;
+  align-items: center;
+  padding: 0 14px;
   box-sizing: border-box;
   font-size: 22px;
   font-family: var(--hz-font);
+  min-width: 180px;
+}
+.order span {
+  font-weight: bold;
 }
 
 /* .order:not(:last-child) {
@@ -148,11 +153,13 @@ li {
 }
 
 .chars {
-  width: 710px;
+  width: 624px;
 }
 
 .words {
-  width: 355px;
+  width: 356px;
+  margin-left: -1px;
+  border-left: 1px solid var(--cb-line);
 }
 
 .text-list li {
@@ -188,6 +195,7 @@ li {
   z-index: 1;
   font-size: 48px;
   font-family: var(--hz-font);
+  opacity: 0.3;
 }
 
 .page-footer {
