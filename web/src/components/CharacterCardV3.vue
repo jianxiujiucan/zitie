@@ -237,7 +237,6 @@ const useStrokeSvg = computed(() => {
 /* 拼音练习条：3 格 + 两条横向虚线，首格叠加浅灰范音 */
 .pinyin {
   position: relative;
-  width: 264px;
   height: 43px;
   flex-shrink: 0;
   border-right: 1px solid var(--cb-line);

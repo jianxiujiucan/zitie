@@ -111,13 +111,13 @@ const cardComponent = computed(
  * 设计稿无固定页高：还原 height 与页脚绝对定位，页脚随内容流 */
 .card-page.v2 {
   width: 1198px;
-  padding: 50px 80px;
+  padding: 80px 80px;
   height: auto;
 }
 
 .card-page.v3 {
   width: 1212px;
-  padding: 50px 80px;
+  padding: 80px 80px;
   height: auto;
 }
 
