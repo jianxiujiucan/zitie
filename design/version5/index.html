@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>版式5</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="card-page">
+        <header class="page-head"></header>
+        <div class="row-list">
+          <article class="wrapper" v-for="(item, index) in 7" :key="index">
+            <div class="pinyin">
+              <svg
+                viewBox="0 0 656 52"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                class="mi-lines"
+              >
+                <line x1="0" y1="18" x2="999" y2="18"></line>
+                <line x1="0" y1="34" x2="999" y2="34"></line>
+              </svg>
+              <ul>
+                <li v-for="(item, index) in 8">
+                  <p class="char" v-if="item < 4">tiān</p>
+                </li>
+              </ul>
+            </div>
+            <div class="box">
+              <div class="content">
+                <div class="text-list">
+                  <ul class="chars">
+                    <li v-for="(item, index) in 4" :key="index">
+                      <svg
+                        class="mi-lines"
+                        viewBox="0 0 72 72"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <line x1="0" y1="36" x2="72" y2="36"></line>
+                        <line x1="36" y1="0" x2="36" y2="72"></line>
+                        <line x1="0" y1="0" x2="72" y2="72"></line>
+                        <line x1="72" y1="0" x2="0" y2="72"></line>
+                      </svg>
+                      <p class="character" v-if="item < 4">天</p>
+                    </li>
+                  </ul>
+                  <!-- 下面是组词，组两个词，一个格子放一个字 -->
+                  <ul class="words">
+                    <li>
+                      <svg
+                        class="mi-lines"
+                        viewBox="0 0 72 72"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <line x1="0" y1="36" x2="72" y2="36"></line>
+                        <line x1="36" y1="0" x2="36" y2="72"></line>
+                        <line x1="0" y1="0" x2="72" y2="72"></line>
+                        <line x1="72" y1="0" x2="0" y2="72"></line>
+                      </svg>
+                      <p class="character">天</p>
+                    </li>
+                    <li>
+                      <svg
+                        class="mi-lines"
+                        viewBox="0 0 72 72"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <line x1="0" y1="36" x2="72" y2="36"></line>
+                        <line x1="36" y1="0" x2="36" y2="72"></line>
+                        <line x1="0" y1="0" x2="72" y2="72"></line>
+                        <line x1="72" y1="0" x2="0" y2="72"></line>
+                      </svg>
+                      <p class="character">空</p>
+                    </li>
+                    <li>
+                      <svg
+                        class="mi-lines"
+                        viewBox="0 0 72 72"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <line x1="0" y1="36" x2="72" y2="36"></line>
+                        <line x1="36" y1="0" x2="36" y2="72"></line>
+                        <line x1="0" y1="0" x2="72" y2="72"></line>
+                        <line x1="72" y1="0" x2="0" y2="72"></line>
+                      </svg>
+                      <p class="character">天</p>
+                    </li>
+                    <li>
+                      <svg
+                        class="mi-lines"
+                        viewBox="0 0 72 72"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <line x1="0" y1="36" x2="72" y2="36"></line>
+                        <line x1="36" y1="0" x2="36" y2="72"></line>
+                        <line x1="0" y1="0" x2="72" y2="72"></line>
+                        <line x1="72" y1="0" x2="0" y2="72"></line>
+                      </svg>
+                      <p class="character">气</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <footer class="page-footer">第 <span>1</span> 页</footer>
+      </div>
+    </div>
+    <script>
+      const cdnUrls = [
+        "https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js",
+        "https://unpkg.com/vue@2.6.14/dist/vue.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/vue/2.6.14/vue.min.js",
+      ];
+
+      function loadVue() {
+        let urlIndex = 0;
+
+        function tryLoad() {
+          if (urlIndex >= cdnUrls.length) {
+            console.error("All CDN providers failed");
+            return;
+          }
+
+          const url = cdnUrls[urlIndex++];
+          loadScript(url)
+            .then(() => {
+              new Vue({
+                el: "#app",
+                data: {
+                  message: "Hello Vue!",
+                },
+              });
+            })
+            .catch(tryLoad);
+        }
+
+        tryLoad();
+      }
+
+      function loadScript(url) {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = url;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      loadVue();
+    </script>
+  </body>
+</html>
