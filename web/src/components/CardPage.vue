@@ -115,6 +115,10 @@ const cardComponent = computed(
   height: auto;
 }
 
+.card-page.v2 .head-fields {
+  font-size: 24px;
+}
+
 .card-page.v3 {
   width: 1212px;
   padding: 80px 80px;

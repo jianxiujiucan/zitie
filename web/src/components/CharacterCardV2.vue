@@ -65,8 +65,8 @@ const useStrokeSvg = computed(() => {
               <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
               <span v-else class="stroke-text">{{
                 (item.strokeNames ?? []).join(" ")
-              }}</span> </template
-            >Connection lost mid-response. The response above may be incomplete.
+              }}</span>
+            </template>
           </div>
         </div>
 
@@ -160,6 +160,7 @@ const useStrokeSvg = computed(() => {
   align-items: center;
   height: 50px;
   line-height: 50px;
+  font-size: 22px;
   border-bottom: 2px solid var(--cb-line);
 }
 
