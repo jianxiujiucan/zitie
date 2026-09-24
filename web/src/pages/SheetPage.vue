@@ -32,7 +32,7 @@ const LAYOUTS = [
   { key: "v1", label: "版式1（默认）", perPage: 3 },
   { key: "v2", label: "版式2", perPage: 5 },
   { key: "v3", label: "版式3", perPage: 6 },
-  { key: "v5", label: "版式5", perPage: 7 },
+  { key: "v5", label: "版式5", perPage: 8 },
 ];
 
 /** 当前页面样式；页面锁定版式时直接使用锁定值 */
@@ -237,10 +237,9 @@ async function downloadCurrentPage() {
     const ext = options.format === "jpg" ? "jpg" : "png";
     downloadBlob(
       blob,
-      `${grade.value.label}${props.fileTag}_第${String(pageNumber.value).padStart(
-        3,
-        "0"
-      )}张.${ext}`
+      `${grade.value.label}${props.fileTag}_第${String(
+        pageNumber.value
+      ).padStart(3, "0")}张.${ext}`
     );
     status.value = `已导出第 ${pageNumber.value} 张图片。`;
   } catch (err) {
