@@ -39,13 +39,16 @@ const cardComponent = computed(
 
 <template>
   <section class="card-page" :class="layout">
-    <header class="page-head">
-      <h2 class="page-title">{{ pageTitle }}</h2>
-      <div class="head-fields">
-        <span>姓名：______________</span>
-        <span>日期：______________</span>
-      </div>
-    </header>
+    <!-- 页头可通过 head 插槽整体替换（如写字表用 WriteTableHead），默认沿用字帖页头 -->
+    <slot name="head" :title="pageTitle">
+      <header class="page-head">
+        <h2 class="page-title">{{ pageTitle }}</h2>
+        <div class="head-fields">
+          <span>姓名：______________</span>
+          <span>日期：______________</span>
+        </div>
+      </header>
+    </slot>
 
     <div class="row-list">
       <!-- key 用索引：写字表页会用空白占位行补满整页，占位行的 char 都是空串 -->
@@ -58,8 +61,8 @@ const cardComponent = computed(
         :stroke-paths="strokeMap?.[item.char] ?? null"
       />
     </div>
-
-    <footer class="page-foot">第 {{ pageNumber }} 页</footer>
+    <!-- 
+    <footer class="page-foot">第 {{ pageNumber }} 页</footer> -->
   </section>
 </template>
 
@@ -84,6 +87,7 @@ const cardComponent = computed(
   font-size: 32px;
   font-family: "方正小标宋简体", "SimSun", "Songti SC", serif;
   color: var(--ink);
+  font-weight: normal;
 }
 
 .head-fields {
@@ -131,7 +135,7 @@ const cardComponent = computed(
 /* 版式5：行宽 8 列 × 80px + 边框 = 644px（design/version5/theme.css 的 --grid-size: 80px） */
 .card-page.v5 {
   width: 804px;
-  padding: 40px 80px;
+  padding: 30px 80px 50px;
   height: auto;
 }
 
@@ -144,6 +148,7 @@ const cardComponent = computed(
 .card-page.v5 .row-list {
   height: 1053px;
   border-bottom: solid 2px var(--cb-line);
+  overflow: hidden;
 }
 
 .card-page.v3 .head-fields {

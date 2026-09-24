@@ -78,6 +78,17 @@ const wordChars = computed(() => {
           <!-- 4 列组词格：组两个词，一个格子放一个字 -->
           <ul class="words">
             <li v-for="(w, i) in wordChars" :key="i">
+              <span
+                class="bracket1"
+                v-show="item?.char"
+                v-if="i === 0 || i === 2"
+                >(</span
+              ><span
+                class="bracket2"
+                v-show="item?.char"
+                v-if="i === 1 || i === 3"
+                >)</span
+              >
               <svg
                 v-if="hasGrid"
                 class="mi-lines"
@@ -195,6 +206,25 @@ const wordChars = computed(() => {
 /* 设计稿仅 words 末格去右边框；chars 末格边框作为范字区与组词区的分隔线 */
 .words li:last-child {
   border-right: 0;
+}
+
+.words li {
+  position: relative;
+}
+
+.bracket1 {
+  left: -3px;
+}
+
+.bracket1,
+.bracket2 {
+  position: absolute;
+  z-index: 1;
+  font-size: 28px;
+}
+
+.bracket2 {
+  right: -3px;
 }
 
 .mi-lines {

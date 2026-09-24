@@ -13,6 +13,7 @@
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { fetchWriteTable, fetchWriteVolumes } from "../api.js";
 import CardPage from "../components/CardPage.vue";
+import WriteTableHead from "../components/WriteTableHead.vue";
 import GenerateModal from "../components/GenerateModal.vue";
 import {
   canvasToBlob,
@@ -355,7 +356,11 @@ onMounted(async () => {
           :grid-style="options.gridStyle"
           :total-chars="table?.charCount ?? 0"
           layout="v5"
-        />
+        >
+          <template #head="{ title }">
+            <WriteTableHead :title="title" />
+          </template>
+        </CardPage>
       </div>
     </main>
 
@@ -389,14 +394,6 @@ onMounted(async () => {
       </button>
     </nav>
 
-    <footer class="foot">
-      <p>
-        写字表按课编排：每课从新的一页开始，每页 8 个字格，不足 8
-        字时以空白格补满整页。点击“一键生成全部图片”会按页依次截图，最后打包成一个
-        zip 下载；点击“一键生成 PDF”则把各页合成一个 PDF 下载。
-      </p>
-    </footer>
-
     <!-- 批量生成的离屏渲染容器：移出视口，主预览区不跳页 -->
     <div
       v-if="generating"
@@ -413,7 +410,11 @@ onMounted(async () => {
         :grid-style="options.gridStyle"
         :total-chars="table?.charCount ?? 0"
         layout="v5"
-      />
+      >
+        <template #head="{ title }">
+          <WriteTableHead :title="title" />
+        </template>
+      </CardPage>
     </div>
 
     <!-- 生成进度弹窗（环形进度条） -->
@@ -435,6 +436,10 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   gap: 18px;
+}
+
+.page-title {
+  font-weight: normal;
 }
 
 .topbar {
