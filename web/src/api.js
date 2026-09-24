@@ -20,3 +20,10 @@ export const fetchGradeStrokes = (level) => request(`/api/grades/${level}/stroke
 
 /** 导出地址（JSON / CSV） */
 export const exportUrl = (level, format) => `${BASE}/api/grades/${level}/export?format=${format}`;
+
+/** 写字表：可用的年级册次列表 */
+export const fetchWriteVolumes = () => request('/api/write');
+
+/** 某一册的写字表（按课组织，字带拼音 / 笔画数 / 组词） */
+export const fetchWriteTable = (level, volume) =>
+  request(`/api/write/${level}/${encodeURIComponent(volume)}`);

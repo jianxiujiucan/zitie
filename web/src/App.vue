@@ -2,6 +2,7 @@
 import { ref, watch } from "vue";
 import MenuPage from "./pages/MenuPage.vue";
 import SheetPage from "./pages/SheetPage.vue";
+import WritingTablePage from "./pages/WritingTablePage.vue";
 
 const APP_TITLE = "小学汉字练习";
 
@@ -23,13 +24,8 @@ const PAGES = {
   },
   xiezibiao: {
     title: "写字表",
-    component: SheetPage,
-    props: {
-      pageTitle: "小学汉字写字表生成器",
-      pageSubtitle: "一至六年级生字写字表（每页 7 字大字格）",
-      fileTag: "写字表",
-      fixedLayout: "v5",
-    },
+    component: WritingTablePage,
+    props: {},
   },
 };
 

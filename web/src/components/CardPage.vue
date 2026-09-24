@@ -48,10 +48,11 @@ const cardComponent = computed(
     </header>
 
     <div class="row-list">
+      <!-- key 用索引：写字表页会用空白占位行补满整页，占位行的 char 都是空串 -->
       <component
         :is="cardComponent"
-        v-for="item in items"
-        :key="item.char"
+        v-for="(item, i) in items"
+        :key="i"
         :item="item"
         :grid-style="gridStyle"
         :stroke-paths="strokeMap?.[item.char] ?? null"
@@ -138,6 +139,11 @@ const cardComponent = computed(
 .card-page.v3 .page-title,
 .card-page.v5 .page-title {
   font-size: 40px;
+}
+
+.card-page.v5 .row-list {
+  height: 1053px;
+  border-bottom: solid 2px var(--cb-line);
 }
 
 .card-page.v3 .head-fields {

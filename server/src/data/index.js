@@ -61,6 +61,90 @@ export async function findChar(ch) {
   return charIndex.get(ch) ?? [];
 }
 
+/* ------------------------------------------------------------------ *
+ * 写字表：data/write/×年级×册.json，结构 { 课名: [字, …] }
+ * 与年级字表相互独立：按课编排，字属性（拼音 / 笔画数 / 组词）从字表索引补齐。
+ * ------------------------------------------------------------------ */
+const WRITE_DIR = path.join(DATA_DIR, 'write');
+const WRITE_FILE_RE = /^([一二三四五六])年级([上下])册\.json$/;
+
+/** 缓存：`${level}-${volume}` -> { level, volume, label, lessonCount, charCount, lessons } */
+let writeTables = null;
+/** 上次加载时各 JSON 文件的修改时间指纹，用于判断文件是否被改/增/删 */
+let writeTablesStamp = null;
+
+/** 列出 write 目录里的数据文件及修改时间（排序保证指纹稳定） */
+function listWriteFiles() {
+  if (!fs.existsSync(WRITE_DIR)) return [];
+  return fs.readdirSync(WRITE_DIR)
+    .filter((file) => WRITE_FILE_RE.test(file))
+    .sort()
+    .map((file) => ({ file, mtimeMs: fs.statSync(path.join(WRITE_DIR, file)).mtimeMs }));
+}
+
+/** 字表索引里挑该字的数据，优先同年级；没收录时保底只给字形（前端留空拼音 / 笔画） */
+function pickCharForLevel(ch, level) {
+  const items = charIndex.get(ch) ?? [];
+  const hit = items.find((it) => it.level === level) ?? items[0];
+  if (!hit) return { char: ch, pinyin: '', pinyinAll: [], strokeCount: 0, words: [] };
+  const { level: _level, label: _label, ...rest } = hit;
+  return rest;
+}
+
+/**
+ * 写字表按需加载：每次请求先比对 write 目录的 mtime 指纹，变了才重读。
+ * 这样直接改 data/write 下的 JSON（比如改课名）后刷新页面即可生效，
+ * 不用重启服务；文件没动时一直走内存缓存，每次请求只多几次 stat。
+ */
+async function loadWriteTables() {
+  const files = listWriteFiles();
+  const stamp = files.map((f) => `${f.file}:${f.mtimeMs}`).join('|');
+  if (writeTables && stamp === writeTablesStamp) return writeTables;
+
+  await loadGrades(); // 依赖 charIndex 补齐字属性
+  const next = new Map();
+  for (const { file } of files) {
+    const m = WRITE_FILE_RE.exec(file);
+    const level = GRADE_LABELS.indexOf(`${m[1]}年级`) + 1;
+    if (!level) continue;
+    const volume = `${m[2]}册`;
+    const label = `${m[1]}年级${volume}`;
+    const raw = JSON.parse(fs.readFileSync(path.join(WRITE_DIR, file), 'utf8'));
+    const lessons = Object.entries(raw)
+      .map(([name, chars]) => ({
+        name,
+        chars: chars.map((ch) => pickCharForLevel(ch, level)),
+      }))
+      .filter((lesson) => lesson.chars.length);
+    next.set(`${level}-${volume}`, {
+      level,
+      volume,
+      label,
+      lessonCount: lessons.length,
+      charCount: lessons.reduce((sum, l) => sum + l.chars.length, 0),
+      lessons,
+    });
+  }
+  // 全部解析成功才替换缓存：JSON 写坏时本次请求报 500，旧缓存不受影响，下次请求自动重试
+  writeTables = next;
+  writeTablesStamp = stamp;
+  return writeTables;
+}
+
+/** 写字表可用的年级册次列表（不含 lessons 明细，按年级、册次排序） */
+export async function getWriteVolumes() {
+  const map = await loadWriteTables();
+  return [...map.values()]
+    .sort((a, b) => a.level - b.level || a.volume.localeCompare(b.volume))
+    .map(({ lessons, ...meta }) => meta);
+}
+
+/** 某一册的写字表：按课组织，每课的字带完整属性 */
+export async function getWriteTable(level, volume) {
+  const map = await loadWriteTables();
+  return map.get(`${Number(level)}-${volume}`) ?? null;
+}
+
 /** 年级 -> { 字: [path, …] }，逐笔 SVG 路径（由 scripts/build-strokes.js 生成） */
 const strokesCache = new Map();
 

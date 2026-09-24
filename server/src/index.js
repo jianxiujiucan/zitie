@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
-import { findChar, getGrade, getGrades, getGradeStrokes, GRADE_LABELS, searchChars, summary, toCsv } from './data/index.js';
+import { findChar, getGrade, getGrades, getGradeStrokes, getWriteTable, getWriteVolumes, GRADE_LABELS, searchChars, summary, toCsv } from './data/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /**
@@ -56,6 +56,18 @@ app.get('/api/chars/:char', route(async (req, res) => {
   const items = await findChar(req.params.char);
   if (!items.length) return res.status(404).json({ error: '未收录该汉字' });
   return res.json({ char: req.params.char, items });
+}));
+
+/** 写字表：可用的年级册次列表（data/write 下有哪些 JSON 文件就有哪些册） */
+app.get('/api/write', route(async (req, res) => {
+  res.json({ volumes: await getWriteVolumes() });
+}));
+
+/** 某一册的写字表：按课组织（{ label, lessons: [{ name, chars: [...] }] }） */
+app.get('/api/write/:level/:volume', route(async (req, res) => {
+  const table = await getWriteTable(req.params.level, req.params.volume);
+  if (!table) return res.status(404).json({ error: '写字表不存在，请确认 data/write 下有对应文件' });
+  return res.json(table);
 }));
 
 /** 搜索：支持汉字、拼音前缀、组词、部首 */
