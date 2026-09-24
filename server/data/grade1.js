@@ -21,6 +21,7 @@ const grade1 = [
     words: ["一起", "一半"],
     volume: "上册",
     lesson: "识字2",
+    title: "金木水火土",
   },
   {
     char: "二",
@@ -33,6 +34,7 @@ const grade1 = [
     words: ["二月", "第二"],
     volume: "上册",
     lesson: "识字2",
+    title: "口耳目手足",
   },
   {
     char: "三",

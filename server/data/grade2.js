@@ -21,7 +21,8 @@ const grade2 = [
     structure: "独体",
     words: ["两半", "两级"],
     volume: "上册",
-    lesson: "第01课",
+    lesson: "01",
+    title: "小蝌蚪找妈妈",
   },
   {
     char: "条",
@@ -33,7 +34,8 @@ const grade2 = [
     structure: "上下",
     words: ["条件", "条纹"],
     volume: "上册",
-    lesson: "",
+    lesson: "01",
+    title: "小蝌蚪找妈妈",
   },
   {
     char: "哪",
@@ -45,7 +47,8 @@ const grade2 = [
     structure: "左右",
     words: ["哪里", "哪儿"],
     volume: "上册",
-    lesson: "第01课",
+    lesson: "01",
+    title: "小蝌蚪找妈妈",
   },
   {
     char: "宽",
@@ -57,7 +60,8 @@ const grade2 = [
     structure: "上下",
     words: ["加宽", "宽阔"],
     volume: "上册",
-    lesson: "第01课",
+    lesson: "01",
+    title: "小蝌蚪找妈妈",
   },
   {
     char: "那",
@@ -69,7 +73,8 @@ const grade2 = [
     structure: "左右",
     words: ["那么", "那些"],
     volume: "上册",
-    lesson: "",
+    lesson: "01",
+    title: "小蝌蚪找妈妈",
   },
   {
     char: "短",
@@ -81,7 +86,8 @@ const grade2 = [
     structure: "左右",
     words: ["短期", "短缺"],
     volume: "上册",
-    lesson: "",
+    lesson: "01",
+    title: "小蝌蚪找妈妈",
   },
   {
     char: "孩",
@@ -93,7 +99,7 @@ const grade2 = [
     structure: "左右",
     words: ["孩子", "女孩"],
     volume: "上册",
-    lesson: "第24课",
+    lesson: "01",
   },
   {
     char: "成",
@@ -105,7 +111,7 @@ const grade2 = [
     structure: "独体",
     words: ["形成", "成功"],
     volume: "上册",
-    lesson: "",
+    lesson: "01",
   },
   {
     char: "升",
@@ -117,7 +123,7 @@ const grade2 = [
     structure: "独体",
     words: ["升起", "升高"],
     volume: "上册",
-    lesson: "第13课",
+    lesson: "02",
   },
   {
     char: "连",
@@ -129,7 +135,7 @@ const grade2 = [
     structure: "半包围",
     words: ["连接", "连忙"],
     volume: "上册",
-    lesson: "",
+    lesson: "02",
   },
   {
     char: "起",
@@ -141,7 +147,7 @@ const grade2 = [
     structure: "半包围",
     words: ["起来", "起立"],
     volume: "上册",
-    lesson: "",
+    lesson: "02",
   },
   {
     char: "海",
@@ -153,7 +159,7 @@ const grade2 = [
     structure: "左右",
     words: ["海洋", "海外"],
     volume: "上册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "洋",
@@ -165,7 +171,7 @@ const grade2 = [
     structure: "左右",
     words: ["海洋", "洋溢"],
     volume: "上册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "许",
@@ -177,7 +183,7 @@ const grade2 = [
     structure: "左右",
     words: ["许多", "许可"],
     volume: "上册",
-    lesson: "",
+    lesson: "02",
   },
   {
     char: "作",
@@ -189,7 +195,7 @@ const grade2 = [
     structure: "左右",
     words: ["作用", "作出"],
     volume: "上册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "法",
@@ -201,7 +207,7 @@ const grade2 = [
     structure: "左右",
     words: ["方法", "法律"],
     volume: "上册",
-    lesson: "第03课",
+    lesson: "02",
   },
   {
     char: "如",
@@ -213,7 +219,7 @@ const grade2 = [
     structure: "左右",
     words: ["如果", "如何"],
     volume: "上册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "果",
@@ -225,7 +231,7 @@ const grade2 = [
     structure: "上下",
     words: ["水果", "果树"],
     volume: "上册",
-    lesson: "",
+    lesson: "03",
   },
   {
     char: "已",
@@ -237,7 +243,7 @@ const grade2 = [
     structure: "独体",
     words: ["已经", "已知"],
     volume: "上册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "经",
@@ -249,7 +255,7 @@ const grade2 = [
     structure: "左右",
     words: ["经过", "经验"],
     volume: "上册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "别",
@@ -261,7 +267,7 @@ const grade2 = [
     structure: "左右",
     words: ["别人", "特别"],
     volume: "上册",
-    lesson: "",
+    lesson: "03",
   },
   {
     char: "轻",
@@ -273,7 +279,7 @@ const grade2 = [
     structure: "左右",
     words: ["年轻", "轻快"],
     volume: "上册",
-    lesson: "第19课",
+    lesson: "03",
   },
   {
     char: "发",
@@ -285,7 +291,7 @@ const grade2 = [
     structure: "独体",
     words: ["发生", "发现"],
     volume: "上册",
-    lesson: "第11课",
+    lesson: "03",
   },
   {
     char: "胆",
@@ -297,7 +303,7 @@ const grade2 = [
     structure: "左右",
     words: ["胆子", "大胆"],
     volume: "上册",
-    lesson: "",
+    lesson: "03",
   },
   {
     char: "肚",
@@ -309,7 +315,7 @@ const grade2 = [
     structure: "左右",
     words: ["肚子", "肚皮"],
     volume: "上册",
-    lesson: "第01课",
+    lesson: "03",
   },
   {
     char: "识",
@@ -321,7 +327,7 @@ const grade2 = [
     structure: "左右",
     words: ["认识", "知识"],
     volume: "上册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "转",
@@ -333,7 +339,7 @@ const grade2 = [
     structure: "左右",
     words: ["转眼", "转告"],
     volume: "上册",
-    lesson: "",
+    lesson: "044",
   },
   {
     char: "夹",
@@ -345,7 +351,7 @@ const grade2 = [
     structure: "独体",
     words: ["夹杂", "夹击"],
     volume: "上册",
-    lesson: "",
+    lesson: "04",
   },
   {
     char: "处",
@@ -357,7 +363,7 @@ const grade2 = [
     structure: "半包围",
     words: ["处理", "到处"],
     volume: "上册",
-    lesson: "第04课",
+    lesson: "05",
   },
   {
     char: "块",
@@ -369,7 +375,7 @@ const grade2 = [
     structure: "左右",
     words: ["石块", "方块"],
     volume: "上册",
-    lesson: "",
+    lesson: "05",
   },
   {
     char: "座",
@@ -381,7 +387,7 @@ const grade2 = [
     structure: "半包围",
     words: ["座谈", "座位"],
     volume: "上册",
-    lesson: "",
+    lesson: "05",
   },
   {
     char: "园",
@@ -393,7 +399,7 @@ const grade2 = [
     structure: "全包围",
     words: ["公园", "校园"],
     volume: "上册",
-    lesson: "第04课",
+    lesson: "05",
   },
   {
     char: "群",
@@ -405,7 +411,7 @@ const grade2 = [
     structure: "左右",
     words: ["群众", "群英"],
     volume: "上册",
-    lesson: "第04课",
+    lesson: "05",
   },
   {
     char: "队",
@@ -417,7 +423,7 @@ const grade2 = [
     structure: "左右",
     words: ["队伍", "队长"],
     volume: "上册",
-    lesson: "第04课",
+    lesson: "05",
   },
   {
     char: "领",
@@ -429,7 +435,7 @@ const grade2 = [
     structure: "左右",
     words: ["领导", "领奖"],
     volume: "上册",
-    lesson: "第04课",
+    lesson: "05",
   },
   {
     char: "树",
@@ -441,7 +447,7 @@ const grade2 = [
     structure: "左中右",
     words: ["树立", "树木"],
     volume: "上册",
-    lesson: "",
+    lesson: "06",
   },
   {
     char: "之",
@@ -453,7 +459,7 @@ const grade2 = [
     structure: "独体",
     words: ["之间", "之类"],
     volume: "上册",
-    lesson: "",
+    lesson: "06",
   },
   {
     char: "杨",
@@ -465,7 +471,7 @@ const grade2 = [
     structure: "左右",
     words: ["杨柳", "杨树"],
     volume: "上册",
-    lesson: "第05课",
+    lesson: "06",
   },
   {
     char: "松",
@@ -477,7 +483,7 @@ const grade2 = [
     structure: "左右",
     words: ["松开", "松树"],
     volume: "上册",
-    lesson: "第05课",
+    lesson: "06",
   },
   {
     char: "柏",
@@ -489,7 +495,7 @@ const grade2 = [
     structure: "左右",
     words: ["柏树", "柏枝"],
     volume: "上册",
-    lesson: "第05课",
+    lesson: "06",
   },
   {
     char: "化",
@@ -501,7 +507,7 @@ const grade2 = [
     structure: "左右",
     words: ["化成", "化为"],
     volume: "上册",
-    lesson: "第05课",
+    lesson: "06",
   },
   {
     char: "金",
@@ -513,7 +519,7 @@ const grade2 = [
     structure: "上下",
     words: ["金子", "金色"],
     volume: "上册",
-    lesson: "",
+    lesson: "06",
   },
   {
     char: "桂",
@@ -525,7 +531,7 @@ const grade2 = [
     structure: "左右",
     words: ["桂树", "桂枝"],
     volume: "上册",
-    lesson: "第05课",
+    lesson: "06",
   },
   {
     char: "拍",
@@ -537,7 +543,7 @@ const grade2 = [
     structure: "左右",
     words: ["拍手", "拍打"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "世",
@@ -549,7 +555,7 @@ const grade2 = [
     structure: "独体",
     words: ["世纪", "世界"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "界",
@@ -561,7 +567,7 @@ const grade2 = [
     structure: "上下",
     words: ["边界", "交界"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "彩",
@@ -573,7 +579,7 @@ const grade2 = [
     structure: "左右",
     words: ["色彩", "彩电"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "丛",
@@ -585,7 +591,7 @@ const grade2 = [
     structure: "上下",
     words: ["花丛", "丛林"],
     volume: "上册",
-    lesson: "第06课",
+    lesson: "07",
   },
   {
     char: "休",
@@ -597,7 +603,7 @@ const grade2 = [
     structure: "左右",
     words: ["休息", "休闲"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "朋",
@@ -609,7 +615,7 @@ const grade2 = [
     structure: "左右",
     words: ["朋友", "友情"],
     volume: "上册",
-    lesson: "第06课",
+    lesson: "07",
   },
   {
     char: "友",
@@ -621,7 +627,7 @@ const grade2 = [
     structure: "半包围",
     words: ["友好", "友谊"],
     volume: "上册",
-    lesson: "第06课",
+    lesson: "07",
   },
   {
     char: "保",
@@ -633,7 +639,7 @@ const grade2 = [
     structure: "左右",
     words: ["保住", "保持"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "护",
@@ -645,7 +651,7 @@ const grade2 = [
     structure: "左右",
     words: ["护士", "保护"],
     volume: "上册",
-    lesson: "",
+    lesson: "07",
   },
   {
     char: "季",
@@ -657,7 +663,7 @@ const grade2 = [
     structure: "上下",
     words: ["季节", "季度"],
     volume: "上册",
-    lesson: "第07课",
+    lesson: "08",
   },
   {
     char: "肥",
@@ -669,7 +675,7 @@ const grade2 = [
     structure: "左右",
     words: ["肥料", "化肥"],
     volume: "上册",
-    lesson: "第07课",
+    lesson: "08",
   },
   {
     char: "家",
@@ -681,7 +687,7 @@ const grade2 = [
     structure: "上下",
     words: ["回家", "家庭"],
     volume: "上册",
-    lesson: "",
+    lesson: "08",
   },
   {
     char: "事",
@@ -693,7 +699,7 @@ const grade2 = [
     structure: "上下",
     words: ["事情", "事业"],
     volume: "上册",
-    lesson: "第07课",
+    lesson: "08",
   },
   {
     char: "谷",
@@ -705,7 +711,7 @@ const grade2 = [
     structure: "上下",
     words: ["稻谷", "山谷"],
     volume: "上册",
-    lesson: "",
+    lesson: "08",
   },
   {
     char: "体",
@@ -717,7 +723,7 @@ const grade2 = [
     structure: "左右",
     words: ["身体", "体育"],
     volume: "上册",
-    lesson: "",
+    lesson: "08",
   },
   {
     char: "辛",
@@ -729,7 +735,7 @@ const grade2 = [
     structure: "独体",
     words: ["辛苦", "辛勤"],
     volume: "上册",
-    lesson: "第07课",
+    lesson: "08",
   },
   {
     char: "苦",
@@ -741,7 +747,7 @@ const grade2 = [
     structure: "上下",
     words: ["痛苦", "苦瓜"],
     volume: "上册",
-    lesson: "第07课",
+    lesson: "08",
   },
   {
     char: "初",
@@ -753,7 +759,7 @@ const grade2 = [
     structure: "左右",
     words: ["初中", "初次"],
     volume: "上册",
-    lesson: "",
+    lesson: "08",
   },
   {
     char: "年",
@@ -765,7 +771,8 @@ const grade2 = [
     structure: "上下",
     words: ["过年", "年青"],
     volume: "上册",
-    lesson: "第19课",
+    lesson: "08",
+    title: "语文园地二",
   },
   {
     char: "丑",
@@ -777,7 +784,7 @@ const grade2 = [
     structure: "独体",
     words: ["丑恶", "丑闻"],
     volume: "上册",
-    lesson: "",
+    lesson: "09",
   },
   {
     char: "诚",
@@ -789,7 +796,7 @@ const grade2 = [
     structure: "左右",
     words: ["诚实", "诚意"],
     volume: "上册",
-    lesson: "",
+    lesson: "09",
   },
   {
     char: "丽",
@@ -801,7 +808,7 @@ const grade2 = [
     structure: "上下",
     words: ["丽江", "丽水"],
     volume: "上册",
-    lesson: "第14课",
+    lesson: "09",
   },
   {
     char: "提",
@@ -813,7 +820,7 @@ const grade2 = [
     structure: "左右",
     words: ["提出", "提高"],
     volume: "上册",
-    lesson: "",
+    lesson: "09",
   },
   {
     char: "吗",
@@ -957,7 +964,7 @@ const grade2 = [
     structure: "左右",
     words: ["给出", "给定"],
     volume: "上册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "诉",
@@ -1089,7 +1096,7 @@ const grade2 = [
     structure: "上下",
     words: ["变化", "变得"],
     volume: "上册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "勺",
@@ -1317,7 +1324,7 @@ const grade2 = [
     structure: "左右",
     words: ["顶部", "顶住"],
     volume: "上册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "巨",
@@ -2745,7 +2752,7 @@ const grade2 = [
     structure: "左右",
     words: ["极大", "极坏"],
     volume: "上册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "送",
@@ -2973,7 +2980,7 @@ const grade2 = [
     structure: "左右",
     words: ["跳进", "跳入"],
     volume: "上册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "咱",
@@ -3021,7 +3028,7 @@ const grade2 = [
     structure: "左右",
     words: ["诗人", "诗歌"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "碧",
@@ -3033,7 +3040,7 @@ const grade2 = [
     structure: "上下",
     words: ["碧绿", "碧波"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "妆",
@@ -3045,7 +3052,7 @@ const grade2 = [
     structure: "左右",
     words: ["化妆", "梳妆"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "绿",
@@ -3057,7 +3064,7 @@ const grade2 = [
     structure: "左右",
     words: ["绿树", "绿茵"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "丝",
@@ -3069,7 +3076,7 @@ const grade2 = [
     structure: "上下",
     words: ["丝毫", "丝绸"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "剪",
@@ -3081,7 +3088,7 @@ const grade2 = [
     structure: "上下",
     words: ["剪刀", "剪彩"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "童",
@@ -3093,7 +3100,7 @@ const grade2 = [
     structure: "上下",
     words: ["儿童", "童年"],
     volume: "下册",
-    lesson: "第01课",
+    lesson: "01",
   },
   {
     char: "归",
@@ -3117,7 +3124,7 @@ const grade2 = [
     structure: "左右",
     words: ["冲出", "冲破"],
     volume: "下册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "寻",
@@ -3129,7 +3136,7 @@ const grade2 = [
     structure: "上下",
     words: ["寻找", "寻求"],
     volume: "下册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "眉",
@@ -3153,7 +3160,7 @@ const grade2 = [
     structure: "左右",
     words: ["吐露", "倾吐"],
     volume: "下册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "闻",
@@ -3177,7 +3184,7 @@ const grade2 = [
     structure: "左右",
     words: ["柳州", "柳叶"],
     volume: "下册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "荡",
@@ -3189,7 +3196,7 @@ const grade2 = [
     structure: "上下",
     words: ["动荡", "荡漾"],
     volume: "下册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "桃",
@@ -3201,7 +3208,7 @@ const grade2 = [
     structure: "左右",
     words: ["桃园", "桃核"],
     volume: "下册",
-    lesson: "第02课",
+    lesson: "02",
   },
   {
     char: "鲜",
@@ -3213,7 +3220,7 @@ const grade2 = [
     structure: "左右",
     words: ["鲜花", "朝鲜"],
     volume: "下册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "原",
@@ -3225,7 +3232,7 @@ const grade2 = [
     structure: "半包围",
     words: ["原因", "原来"],
     volume: "下册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "叔",
@@ -3237,7 +3244,7 @@ const grade2 = [
     structure: "左右",
     words: ["叔叔", "叔侄"],
     volume: "下册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "通",
@@ -3285,7 +3292,7 @@ const grade2 = [
     structure: "左右",
     words: ["礼物", "礼貌"],
     volume: "下册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "邓",
@@ -3693,7 +3700,7 @@ const grade2 = [
     structure: "半包围",
     words: ["传递", "递增"],
     volume: "下册",
-    lesson: "第03课",
+    lesson: "03",
   },
   {
     char: "勇",
