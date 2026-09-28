@@ -18,7 +18,7 @@ const grade1 = [
     radical: "一",
     radicalCount: 1,
     structure: "独体",
-    words: ["一起", "一半"],
+    words: ["一共", "一半"],
     volume: "上册",
     lesson: "识字2",
     title: "金木水火土",
@@ -31,7 +31,7 @@ const grade1 = [
     radical: "二",
     radicalCount: 2,
     structure: "独体",
-    words: ["二月", "第二"],
+    words: ["二月", "二手"],
     volume: "上册",
     lesson: "识字2",
     title: "口耳目手足",
@@ -118,7 +118,7 @@ const grade1 = [
     structure: "独体",
     words: ["节日", "今日"],
     volume: "上册",
-    lesson: "识字4",
+    lesson: "日月山川",
   },
   {
     char: "火",
@@ -130,7 +130,7 @@ const grade1 = [
     structure: "独体",
     words: ["火车", "大火"],
     volume: "上册",
-    lesson: "识字4",
+    lesson: "日月山川",
   },
   {
     char: "田",
@@ -142,7 +142,7 @@ const grade1 = [
     structure: "独体",
     words: ["田里", "麦田"],
     volume: "上册",
-    lesson: "识字4",
+    lesson: "日月山川",
   },
   {
     char: "禾",
@@ -154,7 +154,7 @@ const grade1 = [
     structure: "独体",
     words: ["禾苗", "禾草"],
     volume: "上册",
-    lesson: "识字4",
+    lesson: "日月山川",
   },
   {
     char: "六",
@@ -166,7 +166,7 @@ const grade1 = [
     structure: "上下",
     words: ["六月", "六个"],
     volume: "上册",
-    lesson: "语文园地1",
+    lesson: "语文园地一",
   },
   {
     char: "七",
@@ -178,7 +178,7 @@ const grade1 = [
     structure: "独体",
     words: ["七月", "七天"],
     volume: "上册",
-    lesson: "语文园地1",
+    lesson: "语文园地一",
   },
   {
     char: "八",
@@ -190,7 +190,7 @@ const grade1 = [
     structure: "独体",
     words: ["八月", "八个"],
     volume: "上册",
-    lesson: "语文园地1",
+    lesson: "语文园地一",
   },
   {
     char: "十",
@@ -202,7 +202,7 @@ const grade1 = [
     structure: "独体",
     words: ["十分", "十年"],
     volume: "上册",
-    lesson: "语文园地1",
+    lesson: "语文园地一",
   },
   {
     char: "九",
@@ -214,7 +214,7 @@ const grade1 = [
     structure: "独体",
     words: ["九月", "九个"],
     volume: "上册",
-    lesson: "语文园地2",
+    lesson: "语文园地二",
   },
   {
     char: "王",
@@ -226,7 +226,7 @@ const grade1 = [
     structure: "独体",
     words: ["大王", "王子"],
     volume: "上册",
-    lesson: "语文园地2",
+    lesson: "语文园地二",
   },
   {
     char: "午",
@@ -238,7 +238,7 @@ const grade1 = [
     structure: "独体",
     words: ["下午", "上午"],
     volume: "上册",
-    lesson: "语文园地3",
+    lesson: "语文园地三",
   },
   {
     char: "下",
@@ -250,7 +250,19 @@ const grade1 = [
     structure: "独体",
     words: ["下来", "下车"],
     volume: "上册",
-    lesson: "语文园地3",
+    lesson: "语文园地三",
+  },
+  {
+    char: "个",
+    pinyin: "gè",
+    pinyinAll: ["gè"],
+    strokeCount: 3,
+    radical: "一",
+    radicalCount: 1,
+    structure: "独体",
+    words: ["个人", "个子"],
+    volume: "上册",
+    lesson: "语文园地四",
   },
   {
     char: "去",

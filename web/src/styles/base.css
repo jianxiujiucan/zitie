@@ -26,8 +26,8 @@
   --cb-trace: #cde3c2;
   --cb-hover: #f3f9f0;
   --cb-stroke-red: #ef4444;
-  --hz-font: "田英章硬笔楷书简", "方正楷体_GBK", "KaiTi", "STKaiti", "Kaiti SC",
-    "楷体", "Kaiti TC", serif;
+  --hz-font: "方正楷体_GBK", "KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC",
+    serif;
   --py-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   --ui-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui,
     -apple-system, sans-serif;
@@ -35,7 +35,7 @@
 }
 
 /* ===== 配色主题 =====================================================
- * 在对应主题块里修改色值即可；:root 是默认绿。
+ * 在对应主题块里修改色值即可；:root 是默认绿。"田英章硬笔楷书简",
  * --warn / --grid / --cb-stroke-red / --paper / --card 三套共用 :root
  * 的值，需要单独调整时在块内补一行覆盖即可。
  * ================================================================= */
