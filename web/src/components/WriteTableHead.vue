@@ -30,6 +30,7 @@ defineProps({
   font-size: 40px;
   font-family: var(--hz-font);
   color: var(--ink);
+  font-weight: normal;
 }
 
 .head-fields {

@@ -1028,7 +1028,7 @@ const grade2 = [
   },
   {
     char: "数",
-    pinyin: "shù",
+    pinyin: "shǔ",
     pinyinAll: ["shǔ", "shù"],
     strokeCount: 13,
     radical: "攵",
@@ -1058,7 +1058,7 @@ const grade2 = [
     radical: "女",
     radicalCount: 3,
     structure: "左右",
-    words: ["奶奶", "奶粉"],
+    words: ["牛奶", "奶粉"],
     volume: "上册",
     lesson: "",
   },
