@@ -112,7 +112,7 @@ const wordChars = computed(() => {
   </article>
 </template>
 
-<style scoped>
+<style>
 /* 版式与配色参照 design/version5/theme.css；色值走 var()，配色方案切换对新版式同样生效 */
 .wrapper {
   --grid-size: 80px;
@@ -253,6 +253,6 @@ const wordChars = computed(() => {
   position: relative;
   z-index: 1;
   margin: 0;
-  font-size: 48px;
+  font-size: 50px;
 }
 </style>
