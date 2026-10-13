@@ -241,17 +241,6 @@ onMounted(async () => {
 
 <template>
   <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <h1>小学汉字写字表生成器</h1>
-        <p>一至三年级写字表 · 按课编排，每页 8 字大字格</p>
-      </div>
-      <div class="brand-side">
-        <a class="back-link" href="#/">← 返回菜单</a>
-        <span class="version-tag">v1.0</span>
-      </div>
-    </header>
-
     <section class="panel">
       <div class="controls">
         <label class="field">
@@ -342,57 +331,71 @@ onMounted(async () => {
         </p>
         <p v-if="error" class="status-text error">{{ error }}</p>
       </div>
+      <div class="brand-side">
+        <a class="back-link" href="#/">← 返回菜单</a>
+        <span class="version-tag">v1.0</span>
+      </div>
     </section>
 
-    <main class="preview">
-      <div v-if="loading" class="loading">正在加载写字表数据……</div>
-      <div v-else ref="pageRef" class="page-shell">
-        <CardPage
-          v-if="currentPage"
-          :grade-label="currentPage.title"
-          :page-number="pageNumber"
-          :total-pages="totalPages"
-          :items="currentPage.items"
-          :grid-style="options.gridStyle"
-          :total-chars="table?.charCount ?? 0"
-          layout="v5"
-        >
-          <template #head="{ title }">
-            <WriteTableHead :title="title" />
-          </template>
-        </CardPage>
-      </div>
-    </main>
+    <div class="main-container">
+      <!-- <header class="topbar">
+        <div class="brand">
+          <h1>小学汉字写字表生成器</h1>
+          <p>一至三年级写字表 · 按课编排，每页 8 字大字格</p>
+        </div>
+       
+      </header> -->
 
-    <nav class="pager">
-      <button
-        class="btn"
-        :disabled="pageNumber <= 1 || generating"
-        @click="goToPage(pageIndex - 1)"
-      >
-        ← 上一页
-      </button>
-      <div class="pager-info">
-        <select
-          class="pager-select"
-          :value="pageIndex"
-          :disabled="generating"
-          @change="goToPage(Number($event.target.value))"
+      <main class="preview">
+        <div v-if="loading" class="loading">正在加载写字表数据……</div>
+        <div v-else ref="pageRef" class="page-shell">
+          <CardPage
+            v-if="currentPage"
+            :grade-label="currentPage.title"
+            :page-number="pageNumber"
+            :total-pages="totalPages"
+            :items="currentPage.items"
+            :grid-style="options.gridStyle"
+            :total-chars="table?.charCount ?? 0"
+            layout="v5"
+          >
+            <template #head="{ title }">
+              <WriteTableHead :title="title" />
+            </template>
+          </CardPage>
+        </div>
+      </main>
+
+      <nav class="pager">
+        <button
+          class="btn"
+          :disabled="pageNumber <= 1 || generating"
+          @click="goToPage(pageIndex - 1)"
         >
-          <option v-for="(p, n) in pages" :key="n" :value="n">
-            {{ p.title }}（第 {{ n + 1 }} 页）
-          </option>
-        </select>
-        <span class="page-total">共 {{ totalPages }} 页</span>
-      </div>
-      <button
-        class="btn"
-        :disabled="pageNumber >= totalPages || generating"
-        @click="goToPage(pageIndex + 1)"
-      >
-        下一页 →
-      </button>
-    </nav>
+          ← 上一页
+        </button>
+        <div class="pager-info">
+          <select
+            class="pager-select"
+            :value="pageIndex"
+            :disabled="generating"
+            @change="goToPage(Number($event.target.value))"
+          >
+            <option v-for="(p, n) in pages" :key="n" :value="n">
+              {{ p.title }}（第 {{ n + 1 }} 页）
+            </option>
+          </select>
+          <span class="page-total">共 {{ totalPages }} 页</span>
+        </div>
+        <button
+          class="btn"
+          :disabled="pageNumber >= totalPages || generating"
+          @click="goToPage(pageIndex + 1)"
+        >
+          下一页 →
+        </button>
+      </nav>
+    </div>
 
     <!-- 批量生成的离屏渲染容器：移出视口，主预览区不跳页 -->
     <div
@@ -429,17 +432,12 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.app {
-  min-height: 100vh;
-  padding: 24px 20px 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
 .page-title {
   font-weight: normal;
+}
+
+.main-container {
+  display: flex;
 }
 
 .topbar {
@@ -495,14 +493,14 @@ onMounted(async () => {
   font-size: 12px;
 }
 
-.panel {
+/* .panel {
   width: 100%;
   max-width: 1140px;
   padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--card);
-}
+} */
 
 .controls {
   display: flex;
@@ -610,36 +608,6 @@ onMounted(async () => {
 
 .loading {
   padding: 60px 0;
-  color: var(--ink-soft);
-}
-
-.pager {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.pager-info {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.pager-select {
-  max-width: 220px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.page-total {
-  margin-left: 6px;
-  font-size: 13px;
   color: var(--ink-soft);
 }
 

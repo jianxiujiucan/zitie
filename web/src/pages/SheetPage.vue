@@ -265,17 +265,6 @@ onMounted(async () => {
 
 <template>
   <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <h1>{{ pageTitle }}</h1>
-        <p>{{ pageSubtitle }}</p>
-      </div>
-      <div class="brand-side">
-        <a class="back-link" href="#/">← 返回菜单</a>
-        <span class="version-tag">v1.0</span>
-      </div>
-    </header>
-
     <section class="panel">
       <div class="controls">
         <label class="field">
@@ -388,61 +377,72 @@ onMounted(async () => {
         </p>
         <p v-if="error" class="status-text error">{{ error }}</p>
       </div>
+      <div class="brand-side">
+        <a class="back-link" href="#/">← 返回菜单</a>
+        <span class="version-tag">v1.0</span>
+      </div>
     </section>
+    <div class="main-container">
+      <header class="topbar">
+        <!-- <div class="brand">
+          <h1>{{ pageTitle }}</h1>
+          <p>{{ pageSubtitle }}</p>
+        </div> -->
+      </header>
+      <main class="preview">
+        <div v-if="loading" class="loading">正在加载汉字数据……</div>
+        <div v-else ref="pageRef" class="page-shell">
+          <CardPage
+            :grade-label="grade?.label ?? ''"
+            :page-number="pageNumber"
+            :total-pages="totalPages"
+            :items="pageItems"
+            :grid-style="options.gridStyle"
+            :total-chars="grade?.chars.length ?? 0"
+            :stroke-map="strokeMap"
+            :layout="layout"
+          />
+        </div>
+      </main>
 
-    <main class="preview">
-      <div v-if="loading" class="loading">正在加载汉字数据……</div>
-      <div v-else ref="pageRef" class="page-shell">
-        <CardPage
-          :grade-label="grade?.label ?? ''"
-          :page-number="pageNumber"
-          :total-pages="totalPages"
-          :items="pageItems"
-          :grid-style="options.gridStyle"
-          :total-chars="grade?.chars.length ?? 0"
-          :stroke-map="strokeMap"
-          :layout="layout"
-        />
-      </div>
-    </main>
-
-    <nav class="pager">
-      <button
-        class="btn"
-        :disabled="pageNumber <= 1 || generating"
-        @click="goToPage(pageIndex - 1)"
-      >
-        ← 上一页
-      </button>
-      <div class="pager-info">
-        <select
-          class="pager-select"
-          :value="pageIndex"
-          :disabled="generating"
-          @change="goToPage(Number($event.target.value))"
+      <nav class="pager">
+        <button
+          class="btn"
+          :disabled="pageNumber <= 1 || generating"
+          @click="goToPage(pageIndex - 1)"
         >
-          <option v-for="n in totalPages" :key="n" :value="n - 1">
-            第 {{ n }} 页
-          </option>
-        </select>
-        <span class="page-total">共 {{ totalPages }} 页</span>
-      </div>
-      <button
-        class="btn"
-        :disabled="pageNumber >= totalPages || generating"
-        @click="goToPage(pageIndex + 1)"
-      >
-        下一页 →
-      </button>
-    </nav>
+          ← 上一页
+        </button>
+        <div class="pager-info">
+          <select
+            class="pager-select"
+            :value="pageIndex"
+            :disabled="generating"
+            @change="goToPage(Number($event.target.value))"
+          >
+            <option v-for="n in totalPages" :key="n" :value="n - 1">
+              第 {{ n }} 页
+            </option>
+          </select>
+          <span class="page-total">共 {{ totalPages }} 页</span>
+        </div>
+        <button
+          class="btn"
+          :disabled="pageNumber >= totalPages || generating"
+          @click="goToPage(pageIndex + 1)"
+        >
+          下一页 →
+        </button>
+      </nav>
 
-    <footer class="foot">
-      <p>
-        生字表来源：统编版（人教版）小学语文 12 册；属性数据来源：cnchar
-        汉字库。 点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip
-        下载；点击“一键生成 PDF”则把各页合成一个 PDF 下载（每页一张卡片）。
-      </p>
-    </footer>
+      <footer class="foot">
+        <p>
+          生字表来源：统编版（人教版）小学语文 12 册；属性数据来源：cnchar
+          汉字库。 点击“一键生成全部图片”会按页依次截图，最后打包成一个 zip
+          下载；点击“一键生成 PDF”则把各页合成一个 PDF 下载（每页一张卡片）。
+        </p>
+      </footer>
+    </div>
 
     <!-- 批量生成的离屏渲染容器：移出视口，主预览区不跳页 -->
     <div
@@ -475,15 +475,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.app {
-  min-height: 100vh;
-  padding: 24px 20px 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
-
 .topbar {
   width: 100%;
   max-width: 1140px;
@@ -537,15 +528,6 @@ onMounted(async () => {
   font-size: 12px;
 }
 
-.panel {
-  width: 100%;
-  max-width: 1140px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
-}
-
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -561,7 +543,7 @@ onMounted(async () => {
 
 .field-label {
   font-size: 12px;
-  color: var(--ink-soft);
+  color: #fff;
 }
 
 .field select {
@@ -606,7 +588,7 @@ onMounted(async () => {
 }
 
 .btn.primary {
-  border-color: var(--brand);
+  border-color: #fff;
   background: var(--brand);
   color: #fff;
   font-weight: 600;
@@ -662,35 +644,6 @@ onMounted(async () => {
 
 .loading {
   padding: 60px 0;
-  color: var(--ink-soft);
-}
-
-.pager {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.pager-info {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.pager-select {
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.page-total {
-  margin-left: 6px;
-  font-size: 13px;
   color: var(--ink-soft);
 }
 

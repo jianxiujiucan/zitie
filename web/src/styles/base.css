@@ -1,13 +1,6 @@
 * {
   box-sizing: border-box;
 }
-@font-face {
-  font-family: "TYZK";
-  src: url("./田英章硬笔楷书简体.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
 
 :root {
   --ink: #33312e;
@@ -26,8 +19,8 @@
   --cb-trace: #cde3c2;
   --cb-hover: #f3f9f0;
   --cb-stroke-red: #ef4444;
-  --hz-font: "田英章硬笔楷书简", "方正楷体_GBK", "KaiTi", "STKaiti", "Kaiti SC",
-    "楷体", "Kaiti TC", serif;
+  --hz-font: "荆霄鹏楷书", "田英章硬笔楷书简", "方正楷体_GBK", "KaiTi",
+    "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif;
   --py-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   --ui-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui,
     -apple-system, sans-serif;
@@ -95,4 +88,59 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
+}
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.panel {
+  height: 100vh;
+  width: 260px;
+  padding: 18px 20px;
+  color: #fff;
+  border: 1px solid var(--line);
+
+  background: var(--brand);
+}
+
+.app {
+  height: 100vh;
+
+  display: flex;
+  overflow: hidden;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 18px;
+}
+
+.pager-info {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.pager-select {
+  max-width: 220px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.page-total {
+  font-size: 13px;
+  color: var(--ink-soft);
 }

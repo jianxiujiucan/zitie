@@ -185,6 +185,10 @@ const useStrokeSvg = computed(() => {
   font-size: 14px;
 }
 
+.text-list {
+  flex-wrap: wrap;
+}
+
 .text-list ul {
   display: flex;
   margin: 0;

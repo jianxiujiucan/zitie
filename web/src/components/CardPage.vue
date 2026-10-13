@@ -145,12 +145,6 @@ const cardComponent = computed(
   font-size: 40px;
 }
 
-.card-page.v5 .row-list {
-  height: 1053px;
-  border-bottom: solid 2px var(--cb-line);
-  overflow: hidden;
-}
-
 .card-page.v3 .head-fields {
   gap: 22px;
   font-size: 22px;

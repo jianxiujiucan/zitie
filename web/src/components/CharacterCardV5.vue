@@ -123,7 +123,6 @@ const wordChars = computed(() => {
 }
 
 .row-list {
-  height: 1053px;
   border-bottom: solid 2px var(--cb-line);
 }
 

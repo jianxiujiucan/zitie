@@ -108,7 +108,8 @@ const useStrokeSvg = computed(() => {
 <style scoped>
 /* 版式与配色 1:1 参照 design/html/index.html（--cb-line #7cab65 / --cb-line-soft #cde3c2） */
 .wrapper {
-  width: 600px;
+  --grid-size: 72px;
+  width: 720px;
   margin: 0 auto 40px;
   font-family: var(--hz-font);
   color: var(--ink);
@@ -124,8 +125,8 @@ const useStrokeSvg = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 122px;
-  height: 122px;
+  width: 146px;
+  height: 146px;
   font-size: 88px;
   box-sizing: border-box;
   border: solid 2px var(--cb-line);
@@ -133,7 +134,7 @@ const useStrokeSvg = computed(() => {
 
 .content {
   flex: 1;
-  border: solid 2px var(--cb-line);
+
   border-left: 0;
   overflow: hidden;
   font-size: 16px;
@@ -143,7 +144,7 @@ const useStrokeSvg = computed(() => {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 38px;
+  height: 51px;
   border-bottom: solid 2px var(--cb-line);
 }
 
