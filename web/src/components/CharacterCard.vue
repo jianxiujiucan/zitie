@@ -293,7 +293,7 @@ const useStrokeSvg = computed(() => {
 }
 
 .grid li::before {
-  top: 29px;
+  top: 50%;
   left: 0;
   width: calc(100% - 2px);
   border-bottom: dotted 1.5px var(--cb-line-soft);
@@ -301,7 +301,7 @@ const useStrokeSvg = computed(() => {
 
 .grid li::after {
   top: 0;
-  left: 29px;
+  left: 50%;
   height: calc(100% - 1px);
   border-left: dotted 1.5px var(--cb-line-soft);
 }

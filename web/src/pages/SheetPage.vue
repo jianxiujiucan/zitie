@@ -100,6 +100,31 @@ watch(
   { immediate: true }
 );
 
+/** 汉字字体选项：family 为选中字体的首选字体名（空串表示直接用系统楷体） */
+const FONT_OPTIONS = [
+  { key: "tyz", family: '"田英章硬笔楷书简"', label: "田英章硬笔楷书简" },
+  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书（默认）" },
+  { key: "fzgbk", family: '"方正楷体_GBK"', label: "方正楷体_GBK" },
+  { key: "kaiti", family: "", label: "楷体" },
+];
+
+/** 汉字字体：在 <html> 上内联覆盖 --hz-font（优先级高于 base.css 的 :root），
+ *  首选字体缺失时依次回退到系统楷体；
+ *  immediate 保证进入页面时字体与下拉框初值一致（不受上一页面残留影响） */
+const hzFont = ref("jxp");
+watch(
+  hzFont,
+  (v) => {
+    const o = FONT_OPTIONS.find((f) => f.key === v);
+    const fallback = '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
+    document.documentElement.style.setProperty(
+      "--hz-font",
+      o?.family ? `${o.family}, ${fallback}` : fallback
+    );
+  },
+  { immediate: true }
+);
+
 const generating = ref(false);
 /** 当前批量任务类型：zip（打包图片）或 pdf（合成 PDF），决定导出函数与文案 */
 const generateMode = ref("zip");
@@ -321,6 +346,15 @@ onMounted(async () => {
             <option value="blue">静谧蓝</option>
             <option value="orange">暖阳橙</option>
             <option value="purple">淡雅紫</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">汉字字体</span>
+          <select v-model="hzFont" :disabled="generating">
+            <option v-for="f in FONT_OPTIONS" :key="f.key" :value="f.key">
+              {{ f.label }}
+            </option>
           </select>
         </label>
 

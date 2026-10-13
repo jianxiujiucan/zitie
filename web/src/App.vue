@@ -3,6 +3,7 @@ import { ref, watch } from "vue";
 import MenuPage from "./pages/MenuPage.vue";
 import SheetPage from "./pages/SheetPage.vue";
 import WritingTablePage from "./pages/WritingTablePage.vue";
+import StrokeTablePage from "./pages/StrokeTablePage.vue";
 
 const APP_TITLE = "小学汉字练习";
 
@@ -25,6 +26,11 @@ const PAGES = {
   xiezibiao: {
     title: "写字表",
     component: WritingTablePage,
+    props: {},
+  },
+  bishunbiao: {
+    title: "笔顺表",
+    component: StrokeTablePage,
     props: {},
   },
 };

@@ -44,10 +44,6 @@ const wordChars = computed(() => {
       <ul>
         <li v-for="n in 8" :key="n">
           <p class="char" v-if="n <= 3">{{ item?.pinyin ?? "" }}</p>
-          <!-- 字表未收录的字 strokeCount 为 0，留空不显示 -->
-          <p v-if="n === 4 && item?.strokeCount" class="stroke-count">
-            {{ item.strokeCount }}笔
-          </p>
         </li>
       </ul>
     </div>

@@ -16,6 +16,12 @@ const MENU_ITEMS = [
     icon: "写",
     desc: "生字写字表：版式大字格，每页 7 字，适合课堂书写练习",
   },
+  {
+    key: "bishunbiao",
+    title: "笔顺表",
+    icon: "顺",
+    desc: "生字笔顺表：每个字占两行田字格，上行逐笔笔顺、下行临摹练习，每页 4 字",
+  },
 ];
 </script>
 

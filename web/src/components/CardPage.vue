@@ -4,6 +4,7 @@ import CharacterCard from "./CharacterCard.vue";
 import CharacterCardV2 from "./CharacterCardV2.vue";
 import CharacterCardV3 from "./CharacterCardV3.vue";
 import CharacterCardV5 from "./CharacterCardV5.vue";
+import StrokeOrderCard from "./StrokeOrderCard.vue";
 
 /** 页面样式（版式）对应的卡片行组件 */
 const CARD_COMPONENTS = {
@@ -11,6 +12,7 @@ const CARD_COMPONENTS = {
   v2: CharacterCardV2,
   v3: CharacterCardV3,
   v5: CharacterCardV5,
+  v6: StrokeOrderCard,
 };
 
 const props = defineProps({
@@ -25,7 +27,7 @@ const props = defineProps({
   totalChars: { type: Number, default: 0 },
   /** 逐笔 SVG 路径表：{ 字: [path, …] }，未生成数据时为 null */
   strokeMap: { type: Object, default: null },
-  /** 页面样式（版式）：v1 默认 / v2 / v3 / v5，对应 design/versionN 设计稿 */
+  /** 页面样式（版式）：v1 默认 / v2 / v3 / v5 / v6 笔顺表，对应 design/versionN 设计稿 */
   layout: { type: String, default: "v1" },
 });
 
@@ -131,8 +133,9 @@ const cardComponent = computed(
   height: auto;
 }
 
-/* 版式5：行宽 8 列 × 80px + 边框 = 644px（design/version5/theme.css 的 --grid-size: 80px） */
-.card-page.v5 {
+/* 版式5 / 版式6（笔顺表）：行宽 8 列 × 80px + 边框 = 644px（design/version5/theme.css 的 --grid-size: 80px） */
+.card-page.v5,
+.card-page.v6 {
   width: 804px;
   padding: 30px 80px 50px;
   height: auto;
@@ -140,7 +143,8 @@ const cardComponent = computed(
 
 .card-page.v2 .page-title,
 .card-page.v3 .page-title,
-.card-page.v5 .page-title {
+.card-page.v5 .page-title,
+.card-page.v6 .page-title {
   font-size: 40px;
 }
 
@@ -151,7 +155,8 @@ const cardComponent = computed(
 
 .card-page.v2 .page-foot,
 .card-page.v3 .page-foot,
-.card-page.v5 .page-foot {
+.card-page.v5 .page-foot,
+.card-page.v6 .page-foot {
   position: static;
   width: auto;
   height: 40px;
