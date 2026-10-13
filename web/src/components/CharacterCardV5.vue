@@ -122,10 +122,6 @@ const wordChars = computed(() => {
   color: var(--ink);
 }
 
-.row-list {
-  border-bottom: solid 2px var(--cb-line);
-}
-
 /* ===== 上排拼音格：四线三格 ===== */
 .pinyin {
   position: relative;

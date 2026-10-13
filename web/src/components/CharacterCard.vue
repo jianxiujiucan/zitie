@@ -75,9 +75,10 @@ const useStrokeSvg = computed(() => {
         </div>
 
         <div class="pinyin">
-          <p class="demo">{{ item?.pinyin ?? "" }}</p>
           <ul>
-            <li v-for="n in 7" :key="n"></li>
+            <li v-for="n in 7" :key="n">
+              <span v-if="n === 1">{{ item?.pinyin ?? "" }}</span>
+            </li>
           </ul>
         </div>
       </div>
@@ -113,6 +114,7 @@ const useStrokeSvg = computed(() => {
   margin: 0 auto 40px;
   font-family: var(--hz-font);
   color: var(--ink);
+  border: 0;
 }
 
 .box {
@@ -134,10 +136,10 @@ const useStrokeSvg = computed(() => {
 
 .content {
   flex: 1;
-
+  border: solid 2px var(--cb-line);
   border-left: 0;
   overflow: hidden;
-  font-size: 16px;
+  font-size: 20px;
 }
 
 .order {
@@ -153,7 +155,7 @@ const useStrokeSvg = computed(() => {
   align-items: center;
   padding: 10px 16px;
 
-  height: 38px;
+  height: 48px;
 }
 
 .detail ul {
@@ -216,8 +218,7 @@ const useStrokeSvg = computed(() => {
   margin: 0;
   text-align: center;
   line-height: 34px;
-  font-size: 20px;
-  letter-spacing: -1px;
+
   flex-shrink: 0;
   border-right: 2px solid var(--cb-line);
 }
@@ -238,6 +239,10 @@ const useStrokeSvg = computed(() => {
   height: 45px;
   border-right: 2px solid var(--cb-line);
   box-sizing: border-box;
+  font-size: 21px;
+  letter-spacing: -1px;
+  text-align: center;
+  line-height: 34px;
 }
 
 .pinyin::before,

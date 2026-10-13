@@ -70,7 +70,6 @@ const cardComponent = computed(
 /* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
   position: relative;
-  width: 760px;
   padding: 80px;
   height: 1032px;
 }
