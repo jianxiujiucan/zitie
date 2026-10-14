@@ -101,6 +101,7 @@ const cardComponent = computed(
 /* 最后一行不需要底部间距 */
 .row-list :deep(.wrapper:last-child) {
   margin-bottom: 0;
+  border-bottom: solid 2px var(--cb-line);
 }
 
 /* 页码：居中显示在页面底部，随卡片一起被截图导出 */
