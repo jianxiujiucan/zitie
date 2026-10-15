@@ -175,9 +175,6 @@ li {
   width: 88px;
   border-right: 1px solid var(--cb-line);
 }
-.pinyin li:last-child {
-  border-right: none;
-}
 
 .pinyin-text {
   position: absolute;

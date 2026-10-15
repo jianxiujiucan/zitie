@@ -239,7 +239,6 @@ const useStrokeSvg = computed(() => {
   position: relative;
   height: 43px;
   flex-shrink: 0;
-  border-right: 1px solid var(--cb-line);
   font-family: var(--py-font);
 }
 
@@ -271,11 +270,7 @@ const useStrokeSvg = computed(() => {
 
 .pinyin li {
   width: 88px;
-  border-right: 1px solid var(--cb-line);
-}
-
-.pinyin li:last-child {
-  border-right: none;
+  border-right: 1px solid var(--cb-line) !important;
 }
 
 .pinyin-text {

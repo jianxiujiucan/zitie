@@ -84,7 +84,9 @@ function namesOfCell(cell) {
       </svg>
       <ul>
         <li v-for="n in 8" :key="n">
-          <p class="char" v-if="n <= 1">{{ item?.pinyin ?? "" }}</p>
+          <p style="color: #000" class="char" v-if="n <= 1">
+            {{ item?.pinyin ?? "" }}
+          </p>
           <!-- 字表未收录的字 strokeCount 为 0，留空不显示 -->
           <p v-if="n === 2 && item?.strokeCount" class="stroke-count">
             共{{ item.strokeCount }}笔
@@ -141,7 +143,7 @@ function namesOfCell(cell) {
               v-for="(d, j) in strokePaths.slice(0, s + 1)"
               :key="j"
               :d="d"
-              :fill="j === s ? 'var(--cb-stroke-red)' : '#999'"
+              :fill="j === s ? '#ccc' : '#ccc'"
             />
           </svg>
         </template>
@@ -219,4 +221,8 @@ function namesOfCell(cell) {
   text-align: center;
   line-height: 1.4;
 }
+
+/* .text-list {
+  color: #ccc;
+} */
 </style>

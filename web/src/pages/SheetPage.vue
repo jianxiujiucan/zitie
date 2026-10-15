@@ -103,7 +103,7 @@ watch(
 /** 汉字字体选项：family 为选中字体的首选字体名（空串表示直接用系统楷体） */
 const FONT_OPTIONS = [
   { key: "tyz", family: '"田英章硬笔楷书简"', label: "田英章硬笔楷书简" },
-  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书（默认）" },
+  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书" },
   { key: "fzgbk", family: '"方正楷体_GBK"', label: "方正楷体_GBK" },
   { key: "kaiti", family: "", label: "楷体" },
 ];
@@ -111,12 +111,13 @@ const FONT_OPTIONS = [
 /** 汉字字体：在 <html> 上内联覆盖 --hz-font（优先级高于 base.css 的 :root），
  *  首选字体缺失时依次回退到系统楷体；
  *  immediate 保证进入页面时字体与下拉框初值一致（不受上一页面残留影响） */
-const hzFont = ref("jxp");
+const hzFont = ref("fzgbk");
 watch(
   hzFont,
   (v) => {
     const o = FONT_OPTIONS.find((f) => f.key === v);
-    const fallback = '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
+    const fallback =
+      '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
     document.documentElement.style.setProperty(
       "--hz-font",
       o?.family ? `${o.family}, ${fallback}` : fallback

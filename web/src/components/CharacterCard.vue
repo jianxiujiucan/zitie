@@ -336,4 +336,8 @@ const useStrokeSvg = computed(() => {
   stroke-width: 1.5;
   stroke-dasharray: 3 2;
 }
+
+.row-list .wrapper:last-child {
+  border: 0 !important;
+}
 </style>

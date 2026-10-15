@@ -212,6 +212,7 @@ const wordChars = computed(() => {
   position: absolute;
   z-index: 1;
   font-size: 28px;
+  font-family: "KaiTi";
 }
 
 .bracket2 {
@@ -245,5 +246,13 @@ const wordChars = computed(() => {
   z-index: 1;
   margin: 0;
   font-size: 50px;
+}
+
+/* .wrapper {
+  color: #ccc;
+} */
+
+.stroke-count {
+  color: #000;
 }
 </style>
