@@ -75,12 +75,13 @@ const FONT_OPTIONS = [
 /** 汉字字体：在 <html> 上内联覆盖 --hz-font（优先级高于 base.css 的 :root），
  *  首选字体缺失时依次回退到系统楷体；
  *  immediate 保证进入页面时字体与下拉框初值一致（不受上一页面残留影响） */
-const hzFont = ref("jxp");
+const hzFont = ref("kaiti");
 watch(
   hzFont,
   (v) => {
     const o = FONT_OPTIONS.find((f) => f.key === v);
-    const fallback = '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
+    const fallback =
+      '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
     document.documentElement.style.setProperty(
       "--hz-font",
       o?.family ? `${o.family}, ${fallback}` : fallback

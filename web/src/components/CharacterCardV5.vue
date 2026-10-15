@@ -204,7 +204,7 @@ const wordChars = computed(() => {
 }
 
 .bracket1 {
-  left: -3px;
+  left: -6px;
 }
 
 .bracket1,
@@ -215,7 +215,7 @@ const wordChars = computed(() => {
 }
 
 .bracket2 {
-  right: -3px;
+  right: -7px;
 }
 
 .mi-lines {
