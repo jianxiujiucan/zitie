@@ -1,7 +1,7 @@
 <script setup>
 /**
- * 笔顺表页：页面样式与写字表一致，内容改为每个字占两行田字格——
- * 第一行逐笔笔顺（前 N-1 笔黑、第 N 笔红），第二行与写字表相同
+ * 笔顺表页：页面样式与写字表一致，内容由逐笔笔顺与临摹练习组成——
+ * 笔顺首行逐笔展示，放不下时自动增加“空拼音行 + 笔顺行”，最后为写字表样式行
  * （拼音格 + 范字 + 组词格，版式6 = StrokeOrderCard）。
  *
  * 数据来源与写字表相同：server data/write/×年级×册.json（{ 课名: [字, …] }），
@@ -10,9 +10,9 @@
  *
  * 渲染模式（与写字表一致）：
  * - 按课分页：每课从新的一页开始，课名作为页标题；
- * - 每页最多 4 个字（每字两行田字格，高度约为写字表单行的两倍，
- *   整页高度与写字表每页 8 行相近），一课超过 4 字时拆成多页；
- * - 一页不足 4 字时用空白占位行补满，保证每页版式高度一致。
+ * - 一行拼音 + 一行田字格计为 1 组，每页最多 8 组；
+ *   放入下一个字会超过 8 组时，该字移到下一页；
+ * - 一页不足 8 组时用空白占位行补满，保证每页版式高度一致。
  */
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import {
@@ -30,9 +30,10 @@ import {
   exportAllPages,
   exportAllPagesAsPdf,
 } from "../utils/export-images.js";
+import { getCharRowUnits } from "../utils/stroke-layout.js";
 
-/** 每页字数：每个字占两行田字格 */
-const CHARS_PER_PAGE = 4;
+/** 每页行组数：一行拼音 + 一行田字格为 1 组 */
+const ROW_UNITS_PER_PAGE = 8;
 /** 导出文件名中的业务名 */
 const FILE_TAG = "笔顺表";
 
@@ -77,20 +78,21 @@ watch(
 /** 汉字字体选项：family 为选中字体的首选字体名（空串表示直接用系统楷体） */
 const FONT_OPTIONS = [
   { key: "tyz", family: '"田英章硬笔楷书简"', label: "田英章硬笔楷书简" },
-  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书（默认）" },
-  { key: "fzgbk", family: '"方正楷体_GBK"', label: "方正楷体_GBK" },
+  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书" },
+  { key: "fzgbk", family: '"方正楷体_GBK"', label: "方正楷体_GBK（默认）" },
   { key: "kaiti", family: "", label: "楷体" },
 ];
 
 /** 汉字字体：在 <html> 上内联覆盖 --hz-font（优先级高于 base.css 的 :root），
  *  首选字体缺失时依次回退到系统楷体；
  *  immediate 保证进入页面时字体与下拉框初值一致（不受上一页面残留影响） */
-const hzFont = ref("jxp");
+const hzFont = ref("fzgbk");
 watch(
   hzFont,
   (v) => {
     const o = FONT_OPTIONS.find((f) => f.key === v);
-    const fallback = '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
+    const fallback =
+      '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
     document.documentElement.style.setProperty(
       "--hz-font",
       o?.family ? `${o.family}, ${fallback}` : fallback
@@ -114,32 +116,70 @@ const volumeOptions = computed(() =>
 );
 
 /**
- * 按课摊平成页：每课从新页开始，每页最多 CHARS_PER_PAGE 字；
- * 一课 N 字 → ceil(N/4) 页。每页不足 4 字时用空白占位行补满
- * （只画格子不显示文字），保证每页版式高度一致。
+ * 按课摊平成页：每课从新页开始；一个字实际占多少行组由
+ * stroke-layout 统一计算，放入下一个字会超过 8 组时移到下一页。
+ * 每页不足 8 组时用空白占位行补满（可补 1 组或 2 组），保证版式高度一致。
  */
 const pages = computed(() => {
   const out = [];
-  for (const lesson of table.value?.lessons ?? []) {
-    for (let i = 0; i < lesson.chars.length; i += CHARS_PER_PAGE) {
-      const slice = lesson.chars.slice(i, i + CHARS_PER_PAGE);
-      out.push({
-        title: lesson.name,
-        items: [
-          ...slice,
-          ...Array.from({ length: CHARS_PER_PAGE - slice.length }, () =>
-            makeBlankChar()
-          ),
-        ],
-      });
+
+  const pushPage = (title, items, usedRowUnits) => {
+    const placeholders = [];
+    let remaining = ROW_UNITS_PER_PAGE - usedRowUnits;
+    while (remaining > 0) {
+      const placeholderRowUnits = remaining >= 2 ? 2 : 1;
+      placeholders.push(makeBlankChar(placeholderRowUnits));
+      remaining -= placeholderRowUnits;
     }
+    out.push({ title, items: [...items, ...placeholders] });
+  };
+
+  for (const lesson of table.value?.lessons ?? []) {
+    let items = [];
+    let usedRowUnits = 0;
+
+    for (const item of lesson.chars) {
+      const rowUnits = getCharRowUnits(
+        item,
+        strokeMap.value?.[item.char] ?? null
+      );
+      if (rowUnits > ROW_UNITS_PER_PAGE) {
+        console.warn(
+          `[笔顺表]「${item.char}」占 ${rowUnits} 组，超过单页 ${ROW_UNITS_PER_PAGE} 组容量`
+        );
+      }
+
+      if (
+        usedRowUnits > 0 &&
+        usedRowUnits + rowUnits > ROW_UNITS_PER_PAGE
+      ) {
+        pushPage(lesson.name, items, usedRowUnits);
+        items = [];
+        usedRowUnits = 0;
+      }
+
+      items.push(item);
+      usedRowUnits += rowUnits;
+    }
+
+    if (items.length) pushPage(lesson.name, items, usedRowUnits);
   }
   return out;
 });
 
-/** 空白占位行：StrokeOrderCard 收到空字对象时只渲染格子、不渲染文字 */
-function makeBlankChar() {
-  return { char: "", pinyin: "", pinyinAll: [], strokeCount: 0, words: [] };
+/**
+ * 空白占位行：StrokeOrderCard 收到空字对象时只渲染格子、不渲染文字。
+ * placeholderRowUnits 为 1 时只补一组“拼音行 + 田字格行”。
+ */
+function makeBlankChar(placeholderRowUnits = 2) {
+  return {
+    char: "",
+    pinyin: "",
+    pinyinAll: [],
+    strokeCount: 0,
+    words: [],
+    placeholderRowUnits,
+  };
 }
 
 const totalPages = computed(() => Math.max(1, pages.value.length));
@@ -374,8 +414,8 @@ onMounted(async () => {
           <template v-if="status">{{ status }}</template>
           <template v-else-if="table">
             {{ table.label }}共 {{ table.lessonCount }} 课
-            {{ table.charCount }} 个生字，每页 {{ CHARS_PER_PAGE }} 个，共
-            {{ totalPages }} 张图片。
+            {{ table.charCount }} 个生字，每页最多 {{ ROW_UNITS_PER_PAGE }} 行拼音、
+            {{ ROW_UNITS_PER_PAGE }} 行田字格，共 {{ totalPages }} 张图片。
           </template>
           <template v-else>正在加载数据……</template>
         </p>

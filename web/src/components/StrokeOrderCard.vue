@@ -1,16 +1,21 @@
 <script setup>
 import { computed } from "vue";
 import CharacterCardV5 from "./CharacterCardV5.vue";
+import {
+  buildStrokeRows,
+  CELLS_PER_ROW,
+  getDisplayedStrokeTotal,
+} from "../utils/stroke-layout.js";
 
 /**
- * 笔顺表卡片（版式6）：每个字占两行田字格。
- * 第一行 8 格放逐笔笔顺（前 N-1 笔黑、第 N 笔红，与版式1 的 StrokeSteps 同一套数据）；
- * 笔画数超过 8 时每个格子并排放多步，保证每个字固定只占两行。
- * 第二行直接复用写字表的 CharacterCardV5（拼音格 + 4 范字 + 4 组词格），
+ * 笔顺表卡片（版式6）：每个字至少占两行田字格。
+ * 笔顺首行第 1 格为范字，其余 7 格放逐笔笔顺；放不下的笔画转到后续行，
+ * 每个续行上方都有一行空白拼音格，且 8 格均可继续放笔画。
+ * 最后一行复用写字表的 CharacterCardV5（拼音格 + 4 范字 + 4 组词格），
  * 两个根节点的边框拼接沿用版式5 的规则（各自上/左/右 2px 实线，底边由下一行顶边补齐）。
  */
 const props = defineProps({
-  /** 汉字数据对象；空字（占位行）时两行都只渲染格子 */
+  /** 汉字数据对象；空字（占位行）时只渲染格子，placeholderRowUnits 为 1 时只补一组空行 */
   item: { type: Object, default: null },
   /** 描红格线样式：米字格 mi（加对角虚线）/ 田字格 tian（只留十字线）/ 无格 none */
   gridStyle: { type: String, default: "tian" },
@@ -18,8 +23,8 @@ const props = defineProps({
   strokePaths: { type: Array, default: null },
 });
 
-/** 每行格数：与写字表版式5 的列数一致 */
-const CELLS_PER_ROW = 8;
+/** 格内步图尺寸 */
+const STEP_SIZE = 56;
 
 const hasGrid = computed(() => props.gridStyle !== "none");
 const showDiagonal = computed(() => props.gridStyle === "mi");
@@ -36,107 +41,92 @@ const useStrokeSvg = computed(() => {
   return true;
 });
 
-/** 每格步数：笔画数超过一行格数时每格并排多步（如 12 画 → 每格 2 步） */
-const stepsPerCell = computed(() =>
-  Math.max(1, Math.ceil((props.strokePaths?.length ?? 0) / CELLS_PER_ROW))
+/** 当前展示方式下需要排入格子的笔画总数 */
+const strokeTotal = computed(() =>
+  getDisplayedStrokeTotal(props.item, props.strokePaths)
 );
 
-/** 格内步图尺寸：1 步时放大（与范字视觉大小相当），多步时按每格步数均分格宽 */
-const stepSize = computed(() =>
-  stepsPerCell.value === 1 ? 56 : Math.floor(70 / stepsPerCell.value)
-);
+/** 按真实格宽拆分后的笔顺行；无笔画时仍保留一行空格 */
+const strokeRows = computed(() => buildStrokeRows(strokeTotal.value));
 
-/** 第 cell 格（0 起）内的步序号数组：每格 2 步时第 1 格为 [0, 1]、第 2 格为 [2, 3] */
-function stepsOfCell(cell) {
-  const total = props.strokePaths?.length ?? 0;
-  const start = cell * stepsPerCell.value;
-  const end = Math.min(start + stepsPerCell.value, total);
-  return Array.from({ length: Math.max(0, end - start) }, (_, i) => start + i);
-}
-
-/** 文字回退时每格的笔画名称数（同样按 8 格均摊） */
-const namesPerCell = computed(() =>
-  Math.max(1, Math.ceil((props.item?.strokeNames?.length ?? 0) / CELLS_PER_ROW))
-);
-
-/** 第 cell 格（0 起）内的笔画名称 */
-function namesOfCell(cell) {
-  const names = props.item?.strokeNames ?? [];
-  return names.slice(
-    cell * namesPerCell.value,
-    (cell + 1) * namesPerCell.value
-  );
-}
+/** 一页剩余 1 组时，占位卡片只补一组空行，不再渲染临摹练习行 */
+const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
 </script>
 
 <template>
-  <!-- 第一行田字格：逐笔笔顺 -->
-  <article class="wrapper">
-    <div class="pinyin">
-      <svg
-        viewBox="0 0 640 52"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        class="py-lines"
-      >
-        <line x1="0" y1="18" x2="640" y2="18"></line>
-        <line x1="0" y1="34" x2="640" y2="34"></line>
-      </svg>
+  <!-- 笔顺可占多行；首行显示拼音、笔画数和范字，续行只保留空白拼音格与剩余笔顺 -->
+  <template v-for="(row, rowIndex) in strokeRows" :key="rowIndex">
+    <article class="wrapper">
+      <div class="pinyin">
+        <svg
+          viewBox="0 0 640 52"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          class="py-lines"
+        >
+          <line x1="0" y1="18" x2="640" y2="18"></line>
+          <line x1="0" y1="34" x2="640" y2="34"></line>
+        </svg>
+        <ul>
+          <li v-for="n in CELLS_PER_ROW" :key="n">
+            <p
+              v-if="rowIndex === 0 && n <= 1"
+              style="color: #000"
+              class="char"
+            >
+              {{ item?.pinyin ?? "" }}
+            </p>
+            <!-- 字表未收录的字 strokeCount 为 0，留空不显示 -->
+            <p
+              v-if="rowIndex === 0 && n === 2 && item?.strokeCount"
+              class="stroke-count"
+            >
+              共{{ item.strokeCount }}笔
+            </p>
+          </li>
+        </ul>
+      </div>
+    </article>
+    <div class="stroke-row" :class="{ standalone: !showPracticeRow }">
       <ul>
-        <li v-for="n in 8" :key="n">
-          <p style="color: #000" class="char" v-if="n <= 1">
-            {{ item?.pinyin ?? "" }}
-          </p>
-          <!-- 字表未收录的字 strokeCount 为 0，留空不显示 -->
-          <p v-if="n === 2 && item?.strokeCount" class="stroke-count">
-            共{{ item.strokeCount }}笔
-          </p>
-        </li>
-      </ul>
-    </div>
-  </article>
-  <div class="stroke-row">
-    <ul>
-      <li>
-        <svg
-          v-if="hasGrid"
-          class="grid-lines"
-          viewBox="0 0 72 72"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <line x1="0" y1="36" x2="72" y2="36" />
-          <line x1="36" y1="0" x2="36" y2="72" />
-          <template v-if="showDiagonal">
-            <line x1="0" y1="0" x2="72" y2="72" />
-            <line x1="72" y1="0" x2="0" y2="72" />
-          </template>
-        </svg>
-        <p class="character">{{ item?.char }}</p>
-      </li>
-      <li v-for="i in 7" :key="i">
-        <svg
-          v-if="hasGrid"
-          class="grid-lines"
-          viewBox="0 0 72 72"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <line x1="0" y1="36" x2="72" y2="36" />
-          <line x1="36" y1="0" x2="36" y2="72" />
-          <template v-if="showDiagonal">
-            <line x1="0" y1="0" x2="72" y2="72" />
-            <line x1="72" y1="0" x2="0" y2="72" />
-          </template>
-        </svg>
-        <template v-if="useStrokeSvg">
+        <li v-if="rowIndex === 0">
           <svg
-            v-for="s in stepsOfCell(i - 1)"
-            :key="s"
+            v-if="hasGrid"
+            class="grid-lines"
+            viewBox="0 0 72 72"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line x1="0" y1="36" x2="72" y2="36" />
+            <line x1="36" y1="0" x2="36" y2="72" />
+            <template v-if="showDiagonal">
+              <line x1="0" y1="0" x2="72" y2="72" />
+              <line x1="72" y1="0" x2="0" y2="72" />
+            </template>
+          </svg>
+          <p class="character">{{ item?.char }}</p>
+        </li>
+        <li v-for="(s, cellIndex) in row" :key="cellIndex">
+          <svg
+            v-if="hasGrid"
+            class="grid-lines"
+            viewBox="0 0 72 72"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line x1="0" y1="36" x2="72" y2="36" />
+            <line x1="36" y1="0" x2="36" y2="72" />
+            <template v-if="showDiagonal">
+              <line x1="0" y1="0" x2="72" y2="72" />
+              <line x1="72" y1="0" x2="0" y2="72" />
+            </template>
+          </svg>
+          <svg
+            v-if="useStrokeSvg && s !== null"
             class="step"
             viewBox="0 0 1024 1024"
-            :width="stepSize"
-            :height="stepSize"
+            :width="STEP_SIZE"
+            :height="STEP_SIZE"
             aria-hidden="true"
           >
             <path
@@ -146,16 +136,20 @@ function namesOfCell(cell) {
               :fill="j === s ? '#ccc' : '#ccc'"
             />
           </svg>
-        </template>
-        <span v-else-if="item?.strokeNames?.length" class="stroke-names">
-          {{ namesOfCell(i - 1).join(" ") }}
-        </span>
-      </li>
-    </ul>
-  </div>
+          <span v-else-if="s !== null" class="stroke-names">
+            {{ item?.strokeNames?.[s] }}
+          </span>
+        </li>
+      </ul>
+    </div>
+  </template>
 
-  <!-- 第二行田字格：与写字表一致（拼音格 + 4 范字 + 4 组词） -->
-  <CharacterCardV5 :item="item" :grid-style="gridStyle" />
+  <!-- 最后一行田字格：与写字表一致（拼音格 + 4 范字 + 4 组词） -->
+  <CharacterCardV5
+    v-if="showPracticeRow"
+    :item="item"
+    :grid-style="gridStyle"
+  />
 </template>
 
 <style scoped>
@@ -165,6 +159,11 @@ function namesOfCell(cell) {
   border-bottom: 0;
   font-family: var(--hz-font);
   color: var(--ink);
+}
+
+/* 只补一组空行时它是卡片的最后一行，需要自行补齐底边 */
+.stroke-row.standalone {
+  border-bottom: 2px solid var(--cb-line);
 }
 
 .stroke-row ul {
