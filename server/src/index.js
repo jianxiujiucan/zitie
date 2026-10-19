@@ -12,11 +12,11 @@ import { findChar, getGrade, getGrades, getGradeStrokes, getWriteTable, getWrite
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /**
- * 接口端口默认 5274：
- * 之前用 5174 会和 Vite 的端口回退撞车（5173 被占用时 Vite 会退到 5174），
+ * 接口端口默认 8001。
+ * 注意：不要改用 5174，它会和 Vite 的端口回退撞车（5173 被占用时 Vite 会退到 5174），
  * 导致 `npm run dev` 里 Node 服务启动失败。两个端口分开就不会互相抢了。
  */
-const PORT = Number(process.env.PORT || 5274);
+const PORT = Number(process.env.PORT || 8001);
 const WEB_DIST = path.join(__dirname, '..', '..', 'web', 'dist');
 
 const app = express();
