@@ -1105,6 +1105,18 @@ const grade1 = [
     lesson: "阅读9",
   },
   {
+    char: "办",
+    pinyin: "bàn",
+    pinyinAll: ["bàn"],
+    strokeCount: 6,
+    radical: "力",
+    radicalCount: 3,
+    structure: "独体",
+    words: ["办法", "办公"],
+    volume: "上册",
+    lesson: "阅读9",
+  },
+  {
     char: "石",
     pinyin: "shí",
     pinyinAll: ["shí", "dàn"],
