@@ -239,10 +239,10 @@ const useStrokeSvg = computed(() => {
   height: 45px;
   border-right: 2px solid var(--cb-line);
   box-sizing: border-box;
-  font-size: 21px;
+  font-size: 22px;
   letter-spacing: -1px;
   text-align: center;
-  line-height: 34px;
+  line-height: 35px;
 }
 
 .pinyin::before,
@@ -281,7 +281,7 @@ const useStrokeSvg = computed(() => {
   border: solid 2px var(--cb-line);
   border-top: 0;
   border-right: 0;
-  font-size: 40px;
+  font-size: 50px;
   color: var(--cb-trace);
   box-sizing: border-box;
 }

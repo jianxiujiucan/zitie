@@ -13,8 +13,9 @@ import { findChar, getGrade, getGrades, getGradeStrokes, getWriteTable, getWrite
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /**
  * 接口端口默认 8001。
- * 注意：不要改用 5174，它会和 Vite 的端口回退撞车（5173 被占用时 Vite 会退到 5174），
- * 导致 `npm run dev` 里 Node 服务启动失败。两个端口分开就不会互相抢了。
+ * 注意端口回退撞车问题：前端 Vite（8000）被占用时会自动往后找（8001、8002…），
+ * 可能正好抢到本端口，导致 `npm run dev` 里 Node 服务启动失败
+ * （早期 5173/5174 也是这样撞的）。真撞上用 PORT 环境变量给接口换个端口即可。
  */
 const PORT = Number(process.env.PORT || 8001);
 const WEB_DIST = path.join(__dirname, '..', '..', 'web', 'dist');

@@ -63,8 +63,6 @@ const cardComponent = computed(
         :stroke-paths="strokeMap?.[item.char] ?? null"
       />
     </div>
-    <!-- 
-    <footer class="page-foot">第 {{ pageNumber }} 页</footer> -->
   </section>
 </template>
 
@@ -72,8 +70,8 @@ const cardComponent = computed(
 /* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
   position: relative;
-  padding: 80px;
-  height: 1032px;
+  padding: 50px 60px;
+  height: 1100px;
 }
 
 .page-head {

@@ -47,19 +47,19 @@ Node.js 提供汉字数据接口，Vue 3 负责预览排版，点击一次按钮
 
 ```bash
 npm install          # 安装依赖（工作区会同时装 server 与 web）
-npm run dev          # 开发模式：Node 接口 http://localhost:5274，Vite 页面 http://localhost:5173
+npm run dev          # 开发模式：Node 接口 http://localhost:8001，Vite 页面 http://localhost:8000
 ```
 
-打开 <http://localhost:5173> 即可看到预览页。开发模式下 Vite 会把 `/api` 代理到 Node 接口（默认 5274）。
+打开 <http://localhost:8000> 即可看到预览页。开发模式下 Vite 会把 `/api` 代理到 Node 接口（默认 8001）。
 
-> 端口说明：前端 5173（被别的程序占用时 Vite 会自动往后找，以终端打印的地址为准）；
-> 接口固定 5274，不和前端抢端口。若要改接口端口，见文末「常见问题」。
+> 端口说明：前端 8000（被别的程序占用时 Vite 会自动往后找，以终端打印的地址为准）；
+> 接口固定 8001，不和前端抢端口。若要改接口端口，见文末「常见问题」。
 
 生产模式（Node 同时托管前端产物）：
 
 ```bash
 npm run build        # 打包前端到 web/dist
-npm start            # 打开 http://localhost:5274
+npm start            # 打开 http://localhost:8001
 ```
 
 ## 汉字数据格式
@@ -160,12 +160,12 @@ node tools/verify-export.mjs --full # 再验证整年级批量出图 + 检查 zi
 
 **1）`npm run dev` 时出现 `[server] Failed running 'src/index.js'`**
 
-99% 是**端口被占用**：终端往上翻能看到 `Error: listen EADDRINUSE: address already in use :::5274`。
+99% 是**端口被占用**：终端往上翻能看到 `Error: listen EADDRINUSE: address already in use :::8001`。
 多数情况是已经有一个实例在跑（比如之前 `npm start` 的窗口没关，或另一个终端在跑 `npm run dev`）。
 
 ```powershell
-# 查看谁占用了 5274
-netstat -ano | findstr :5274
+# 查看谁占用了 8001
+netstat -ano | findstr :8001
 # 结束该进程（把 <PID> 换成上面查到的数字）
 taskkill /PID <PID> /F
 ```
@@ -173,13 +173,14 @@ taskkill /PID <PID> /F
 也可以直接换端口启动（前端代理跟着一起换）：
 
 ```powershell
-$env:PORT=5275; $env:API_PORT=5275; npm run dev
+$env:PORT=8002; $env:API_PORT=8002; npm run dev
 ```
 
-**2）为什么前端跑到 5174/5175 去了？**
+**2）为什么前端跑到 8001/8002 去了？**
 
-Vite 默认端口 5173 被其它程序占用时会自动往后找。以前接口也用 5174，两者会撞车，
-所以接口端口已经调整为 5274；前端无论在哪个端口，都以终端打印的地址为准。
+Vite 默认端口 8000 被其它程序占用时会自动往后找。注意 8001 正好是接口端口：
+若 Vite 抢在 Node 服务之前占了 8001，接口会启动失败（报 EADDRINUSE）。
+这种情况先腾出 8000，或按上一条给接口换个端口；前端无论在哪个端口，都以终端打印的地址为准。
 
 **3）批量出图会不会卡住？**
 
