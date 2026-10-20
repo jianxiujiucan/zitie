@@ -69,11 +69,7 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
         </svg>
         <ul>
           <li v-for="n in CELLS_PER_ROW" :key="n">
-            <p
-              v-if="rowIndex === 0 && n <= 1"
-              style="color: #000"
-              class="char"
-            >
+            <p v-if="rowIndex === 0 && n <= 1" class="char">
               {{ item?.pinyin ?? "" }}
             </p>
             <!-- 字表未收录的字 strokeCount 为 0，留空不显示 -->
@@ -219,6 +215,11 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
   font-family: var(--ui-font);
   text-align: center;
   line-height: 1.4;
+}
+
+.wrapper .pinyin,
+.stroke-count {
+  color: #000;
 }
 
 /* .text-list {

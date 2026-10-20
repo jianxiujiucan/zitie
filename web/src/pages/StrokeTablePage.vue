@@ -149,10 +149,7 @@ const pages = computed(() => {
         );
       }
 
-      if (
-        usedRowUnits > 0 &&
-        usedRowUnits + rowUnits > ROW_UNITS_PER_PAGE
-      ) {
+      if (usedRowUnits > 0 && usedRowUnits + rowUnits > ROW_UNITS_PER_PAGE) {
         pushPage(lesson.name, items, usedRowUnits);
         items = [];
         usedRowUnits = 0;
@@ -414,7 +411,8 @@ onMounted(async () => {
           <template v-if="status">{{ status }}</template>
           <template v-else-if="table">
             {{ table.label }}共 {{ table.lessonCount }} 课
-            {{ table.charCount }} 个生字，每页最多 {{ ROW_UNITS_PER_PAGE }} 行拼音、
+            {{ table.charCount }} 个生字，每页最多
+            {{ ROW_UNITS_PER_PAGE }} 行拼音、
             {{ ROW_UNITS_PER_PAGE }} 行田字格，共 {{ totalPages }} 张图片。
           </template>
           <template v-else>正在加载数据……</template>
@@ -680,6 +678,16 @@ onMounted(async () => {
 .page-shell {
   flex: 0 0 auto;
 }
+
+/* 笔顺表专用：.wrapper 容器内的文字统一为描红灰 #ccc（拼音、范字、组词、括号）。
+   CharacterCardV5 与写字表共用，规则限定在本页容器内（预览 .page-shell + 导出 .offscreen-shell），
+   写字表页面不受影响 */
+.page-shell :deep(.wrapper),
+.offscreen-shell :deep(.wrapper) {
+  color: #ccc;
+}
+
+/* 「共X笔」在 CharacterCardV5 里有全局黑色规则（.stroke-count），这里用更高优先级压掉 */
 
 .loading {
   padding: 60px 0;
