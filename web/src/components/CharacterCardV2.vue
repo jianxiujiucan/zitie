@@ -4,7 +4,8 @@ import StrokeSteps from "./StrokeSteps.vue";
 
 /**
  * 单个字帖行（版式2，参照 design/version2/index.html）：
- * 左列「拼音 + 米字格大字 + 结构」+ 右上「笔画数 | 部首 | 笔顺」+ 两行 10 列描红格（每格带范字）。
+ * 左列「拼音 + 米字格大字 + 结构」+ 右上「笔画数 | 部首 | 笔顺」+ 两行 10 列描红格
+ * （首行 1-6 格范字、7-10 格组词拆字，次行隐形范字纯练习）。
  */
 const props = defineProps({
   /** 汉字数据对象 */
@@ -29,6 +30,22 @@ const useStrokeSvg = computed(() => {
   }
   return true;
 });
+
+/**
+ * 描红格首行 10 格内容：1-6 格为当前汉字，7-10 格为组词拆字
+ * （2 个词 × 2 字，与版式1/写字表同一取法；无字或词不足时留空）
+ */
+const firstRowTexts = computed(() => {
+  if (!props.item) return Array(10).fill("");
+  const words = props.item.words ?? [];
+  return [
+    ...Array(6).fill(props.item.char),
+    words[0]?.[0] ?? "",
+    words[0]?.[1] ?? "",
+    words[1]?.[0] ?? "",
+    words[1]?.[1] ?? "",
+  ];
+});
 </script>
 
 <template>
@@ -36,7 +53,7 @@ const useStrokeSvg = computed(() => {
     <div class="box">
       <!-- 左列：拼音 + 米字格大字 + 结构 -->
       <div class="text">
-        <p class="pinyin">{{ item?.pinyin ?? "" }}</p>
+        <p class="pinyinText">{{ item?.pinyin ?? "" }}</p>
         <div class="text-main">
           <p>{{ item?.char ?? "" }}</p>
           <svg
@@ -70,7 +87,7 @@ const useStrokeSvg = computed(() => {
           </div>
         </div>
 
-        <!-- 2 行 × 10 列描红格：每格带范字（按设计稿）；田字格去掉对角线，无格不渲染内部虚线 -->
+        <!-- 2 行 × 10 列描红格：首行 1-6 格范字（opacity 0.3）、7-10 格组词拆字，次行隐形范字（opacity 0 纯练习行）；田字格去掉对角线，无格不渲染内部虚线 -->
         <div class="text-list">
           <ul v-for="row in 2" :key="row">
             <li v-for="n in 10" :key="n">
@@ -88,7 +105,9 @@ const useStrokeSvg = computed(() => {
                   <line x1="72" y1="0" x2="0" y2="72" />
                 </template>
               </svg>
-              <p class="character">{{ item?.char ?? "" }}</p>
+              <p class="character">
+                {{ row === 1 ? firstRowTexts[n - 1] : item?.char ?? "" }}
+              </p>
             </li>
           </ul>
         </div>
@@ -103,7 +122,7 @@ const useStrokeSvg = computed(() => {
   --grid-size: 88px;
   display: flex;
   width: 100%;
-  margin-bottom: 40px;
+  margin-bottom: 60px;
   border: 2px solid var(--cb-line);
   font-family: var(--hz-font);
   color: var(--ink);
@@ -125,7 +144,7 @@ const useStrokeSvg = computed(() => {
   border-right: 2px solid var(--cb-line);
 }
 
-.pinyin {
+.pinyinText {
   margin: 0 0 8px;
   font-family: var(--py-font);
 }
@@ -208,7 +227,6 @@ const useStrokeSvg = computed(() => {
 }
 
 .text-list ul:nth-child(1) .character {
-  opacity: 0.3;
 }
 
 .text-list ul:nth-child(2) .character {
@@ -220,6 +238,7 @@ const useStrokeSvg = computed(() => {
   z-index: 1;
   margin: 0;
   font-size: 58px;
+  color: var(--trace-text);
 }
 
 .mi-lines {

@@ -45,7 +45,13 @@ const wordChars = computed(() => {
       </svg>
       <ul>
         <li v-for="n in 8" :key="n">
-          <p class="char" v-if="n <= 3">{{ item?.pinyin ?? "" }}</p>
+          <p
+            class="char"
+            :class="{ 'is-long': item?.pinyin?.length > 5 }"
+            v-if="n <= 3"
+          >
+            {{ item?.pinyin ?? "" }}
+          </p>
           <p
             v-if="n === 4 && item?.strokeCount && showCount"
             class="stroke-count"
@@ -147,8 +153,8 @@ const wordChars = computed(() => {
   width: var(--grid-size);
   letter-spacing: -1px;
   text-align: center;
-  line-height: 42px;
-  &.is-small {
+  line-height: 44px;
+  &.is-long {
     font-size: 24px;
   }
 }

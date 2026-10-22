@@ -120,8 +120,8 @@ const cardComponent = computed(
 /* ===== 版式2 / 版式3 页级覆盖（页宽与留白取自 design/versionN/theme.css） =====
  * 设计稿无固定页高：还原 height 与页脚绝对定位，页脚随内容流 */
 .card-page.v2 {
-  width: 1198px;
-  padding: 80px 80px;
+  width: 1138px;
+  padding: 80px 50px;
   height: auto;
 }
 
@@ -138,8 +138,8 @@ const cardComponent = computed(
 /* 版式5 / 版式6（笔顺表）：行宽 8 列 × 80px + 边框 = 644px（design/version5/theme.css 的 --grid-size: 80px） */
 .card-page.v5,
 .card-page.v6 {
-  width: 804px;
-  padding: 30px 80px 50px;
+  width: 724px;
+  padding: 30px 40px 20px;
   height: auto;
 }
 
@@ -173,7 +173,8 @@ const cardComponent = computed(
   padding: 10px 0;
   font-size: 14px;
   text-align: center;
-  color: #999;
+  color: var(--trace-text);
+  opacity: 0.6;
   .logo {
     font-size: 16px;
     font-family: "经典繁古印";

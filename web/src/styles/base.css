@@ -13,6 +13,7 @@
   --brand-strong: rgb(100, 139, 80); /* 主按钮悬停色（沿用原写死值） */
   --warn: #c8622f;
   --grid: #d96a6a;
+  --trace-text: #ddd; /* 描红字的描边色 */
   /* 字帖配色（参照 design/html/index.html）：鲜绿框线 / 浅绿虚线与描红字 / 当前笔红 */
   --cb-line: #7cab65;
   --cb-line-soft: #cde3c2;

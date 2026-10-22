@@ -111,7 +111,7 @@ const useStrokeSvg = computed(() => {
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
-                  <line x1="0" y1="36" x2="72" y2="36" />
+                  <line x1="0" y1="35" x2="72" y2="35" />
                   <line x1="36" y1="0" x2="36" y2="72" />
                   <template v-if="showDiagonal">
                     <line x1="0" y1="0" x2="72" y2="72" />
@@ -133,6 +133,7 @@ const useStrokeSvg = computed(() => {
 .wrapper {
   --grid-size: 88px;
   --text-opacity: 0.26;
+  --row-height: 43px;
   display: flex;
   width: 100%;
   margin-bottom: 40px;
@@ -193,8 +194,8 @@ const useStrokeSvg = computed(() => {
 
 .detail li {
   padding-left: 12px;
-  height: 43px;
-  line-height: 43px;
+  height: var(--row-height);
+  line-height: var(--row-height);
   border-bottom: 1px solid var(--cb-line);
 }
 
@@ -215,7 +216,7 @@ const useStrokeSvg = computed(() => {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 43px;
+  height: var(--row-height);
   font-size: 20px;
   border-bottom: 1px solid var(--cb-line);
 }
@@ -232,12 +233,14 @@ const useStrokeSvg = computed(() => {
 .detail-header {
   display: flex;
   align-items: center;
+  height: var(--row-height);
+  border-bottom: 1px solid var(--cb-line);
 }
 
 /* 拼音练习条：3 格 + 两条横向虚线，首格叠加浅灰范音 */
 .pinyin {
   position: relative;
-  height: 43px;
+  height: var(--row-height);
   flex-shrink: 0;
   font-family: var(--py-font);
 }
@@ -284,7 +287,6 @@ const useStrokeSvg = computed(() => {
   line-height: 37px;
   font-size: 26px;
   text-align: center;
-  opacity: var(--text-opacity);
 }
 
 .words {
@@ -311,7 +313,7 @@ const useStrokeSvg = computed(() => {
   align-items: center;
   width: var(--grid-size);
   height: var(--grid-size);
-  border-top: 1px solid var(--cb-line);
+  border-top: 0;
   border-right: 1px solid var(--cb-line);
 }
 
@@ -325,7 +327,7 @@ const useStrokeSvg = computed(() => {
   z-index: 1;
   margin: 0;
   font-size: 60px;
-  opacity: var(--text-opacity);
+  color: var(--trace-text);
 }
 
 .text-list li:nth-child(n + 2) .character {
@@ -333,7 +335,7 @@ const useStrokeSvg = computed(() => {
 }
 
 .text-list li:nth-child(4) .character {
-  opacity: var(--text-opacity);
+  color: var(--trace-text);
 }
 
 .mi-lines {

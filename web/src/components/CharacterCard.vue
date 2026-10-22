@@ -4,7 +4,8 @@ import StrokeSteps from "./StrokeSteps.vue";
 
 /**
  * 单个字帖行（版式参照 design/html/index.html）：
- * 左大字方框 + 右侧「笔顺 / 结构·部首·组词 / 拼音练习格」+ 两行 10 列田字格（首行浅绿范字、次行空白）。
+ * 左大字方框 + 右侧「笔顺 / 结构·部首·组词 / 拼音练习格」+ 两行 10 列田字格
+ * （首行 1-6 格浅绿范字、7-10 格组词拆字，次行空白）。
  */
 const props = defineProps({
   /** 汉字数据对象；为空时渲染无字空行（格线完整），保证每页排版一致 */
@@ -28,6 +29,22 @@ const useStrokeSvg = computed(() => {
     return false;
   }
   return true;
+});
+
+/**
+ * 描红格首行 10 格内容：1-6 格为当前汉字，7-10 格为组词拆字
+ * （2 个词 × 2 字，与写字表组词格同一取法；无字或词不足时留空）
+ */
+const firstRowTexts = computed(() => {
+  if (!props.item) return Array(10).fill("");
+  const words = props.item.words ?? [];
+  return [
+    ...Array(6).fill(props.item.char),
+    words[0]?.[0] ?? "",
+    words[0]?.[1] ?? "",
+    words[1]?.[0] ?? "",
+    words[1]?.[1] ?? "",
+  ];
 });
 </script>
 
@@ -66,11 +83,11 @@ const useStrokeSvg = computed(() => {
             <li>
               部首：<span>{{ item.radical || "—" }}</span>
             </li>
-            <li>
+            <!-- <li>
               组词：<span>{{
                 item.words.length ? item.words.join("、") : "—"
               }}</span>
-            </li>
+            </li> -->
           </ul>
         </div>
 
@@ -84,7 +101,7 @@ const useStrokeSvg = computed(() => {
       </div>
     </div>
 
-    <!-- 2 行 × 10 列描红格：首行浅绿范字，次行空白 -->
+    <!-- 2 行 × 10 列描红格：首行 1-6 格浅绿范字、7-10 格组词拆字，次行空白 -->
     <ul class="grid" :class="`grid-${gridStyle}`">
       <li v-for="i in 20" :key="i">
         <!-- 米字格：横竖中线 + 对角线全部由 SVG 虚线绘制（不用 li 伪元素） -->
@@ -100,7 +117,7 @@ const useStrokeSvg = computed(() => {
           <line x1="0" y1="0" x2="72" y2="72" />
           <line x1="72" y1="0" x2="0" y2="72" />
         </svg>
-        {{ item && i <= 10 ? item.char : "" }}
+        {{ i <= 10 ? firstRowTexts[i - 1] : "" }}
       </li>
     </ul>
   </article>

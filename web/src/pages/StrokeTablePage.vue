@@ -23,6 +23,7 @@ import {
 import CardPage from "../components/CardPage.vue";
 import WriteTableHead from "../components/WriteTableHead.vue";
 import GenerateModal from "../components/GenerateModal.vue";
+import PreviewModal from "../components/PreviewModal.vue";
 import {
   canvasToBlob,
   captureElement,
@@ -307,6 +308,33 @@ async function downloadCurrentPage() {
   }
 }
 
+/** 预览当前页：先打开 A4 弹窗（显示「正在生成」），截图完成后填入图片 */
+const showPreview = ref(false);
+const previewUrl = ref("");
+
+async function previewCurrentPage() {
+  if (!pageRef.value || !table.value || !currentPage.value) return;
+  showPreview.value = true;
+  try {
+    const canvas = await captureElement(pageRef.value, options.scale);
+    const blob = await canvasToBlob(canvas, "png");
+    if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
+    previewUrl.value = URL.createObjectURL(blob);
+  } catch (err) {
+    showPreview.value = false;
+    error.value = `预览失败：${err.message}`;
+  }
+}
+
+/** 关闭预览并释放截图占用的内存 */
+function closePreview() {
+  showPreview.value = false;
+  if (previewUrl.value) {
+    URL.revokeObjectURL(previewUrl.value);
+    previewUrl.value = "";
+  }
+}
+
 onMounted(async () => {
   try {
     await loadVolumes();
@@ -401,6 +429,13 @@ onMounted(async () => {
               @click="downloadCurrentPage"
             >
               导出当前页图片
+            </button>
+            <button
+              class="btn"
+              :disabled="generating || !table"
+              @click="previewCurrentPage"
+            >
+              预览当前页
             </button>
           </div>
         </div>
@@ -509,6 +544,13 @@ onMounted(async () => {
       :done="progress.done"
       :total="progress.total"
       @cancel="cancelGenerate"
+    />
+
+    <!-- 当前页 A4 预览弹窗 -->
+    <PreviewModal
+      v-if="showPreview"
+      :image-url="previewUrl"
+      @close="closePreview"
     />
   </div>
 </template>
