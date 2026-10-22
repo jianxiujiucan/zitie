@@ -23,8 +23,8 @@ const props = defineProps({
   strokePaths: { type: Array, default: null },
 });
 
-/** 格内步图尺寸 */
-const STEP_SIZE = 56;
+/** 笔画顺序SVG尺寸 */
+const STEP_SIZE = 52;
 
 const hasGrid = computed(() => props.gridStyle !== "none");
 const showDiagonal = computed(() => props.gridStyle === "mi");
@@ -69,7 +69,11 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
         </svg>
         <ul>
           <li v-for="n in CELLS_PER_ROW" :key="n">
-            <p v-if="rowIndex === 0 && n <= 1" class="char">
+            <p
+              v-if="rowIndex === 0 && n <= 1"
+              class="char"
+              :class="{ 'is-small': item?.pinyin?.length > 5 }"
+            >
               {{ item?.pinyin ?? "" }}
             </p>
             <!-- 字表未收录的字 strokeCount 为 0，留空不显示 -->
@@ -148,7 +152,7 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
   />
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 /* 外框与版式5 的 .wrapper 一致：上/左/右 2px 实线，底边由下一行（CharacterCardV5）顶边补齐 */
 .stroke-row {
   border: 2px solid var(--cb-line);
@@ -220,6 +224,10 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
 .wrapper .pinyin,
 .stroke-count {
   color: #000;
+}
+
+.char.is-small {
+  font-size: 24px;
 }
 
 /* .text-list {

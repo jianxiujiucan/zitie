@@ -63,10 +63,13 @@ const cardComponent = computed(
         :stroke-paths="strokeMap?.[item.char] ?? null"
       />
     </div>
+    <footer class="footer">
+      <span class="logo">青柠书谱</span> &copy;版权所有，翻版必究
+    </footer>
   </section>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 /* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
   position: relative;
@@ -161,5 +164,19 @@ const cardComponent = computed(
   height: 40px;
   line-height: 40px;
   font-size: 24px;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+  text-align: center;
+  color: #999;
+  .logo {
+    font-size: 16px;
+    font-family: "经典繁古印";
+  }
 }
 </style>

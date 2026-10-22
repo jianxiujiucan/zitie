@@ -635,7 +635,6 @@ onMounted(async () => {
 }
 
 .btn.primary {
-  border-color: var(--brand);
   background: var(--brand);
   color: #fff;
   font-weight: 600;

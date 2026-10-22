@@ -44,6 +44,9 @@ const wordChars = computed(() => {
       <ul>
         <li v-for="n in 8" :key="n">
           <p class="char" v-if="n <= 3">{{ item?.pinyin ?? "" }}</p>
+          <p v-if="n === 4 && item?.strokeCount" class="stroke-count">
+            共{{ item.strokeCount }}笔
+          </p>
         </li>
       </ul>
     </div>
@@ -68,7 +71,13 @@ const wordChars = computed(() => {
                   <line x1="72" y1="0" x2="0" y2="72" />
                 </template>
               </svg>
-              <p class="character" v-if="n < 4">{{ item?.char ?? "" }}</p>
+              <p
+                class="character"
+                v-if="n < 4"
+                :class="{ 'is-small': item?.pinyin?.length > 5 }"
+              >
+                {{ item?.char ?? "" }}
+              </p>
             </li>
           </ul>
           <!-- 4 列组词格：组两个词，一个格子放一个字 -->
@@ -134,6 +143,9 @@ const wordChars = computed(() => {
   letter-spacing: -1px;
   text-align: center;
   line-height: 42px;
+  &.is-small {
+    font-size: 24px;
+  }
 }
 
 .pinyin ul {
@@ -237,8 +249,8 @@ const wordChars = computed(() => {
   z-index: 1;
   font-size: 22px;
   line-height: 44px;
-  padding: 0 0 0 15px;
   margin: 0;
+  text-align: center;
 }
 
 .character {
