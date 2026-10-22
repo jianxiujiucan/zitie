@@ -3,7 +3,7 @@ import { computed } from "vue";
 import CharacterCard from "./CharacterCard.vue";
 import CharacterCardV2 from "./CharacterCardV2.vue";
 import CharacterCardV3 from "./CharacterCardV3.vue";
-import CharacterCardV5 from "./CharacterCardV5.vue";
+import PinyinChart from "./PinyinChart.vue";
 import StrokeOrderCard from "./StrokeOrderCard.vue";
 
 /** 页面样式（版式）对应的卡片行组件 */
@@ -11,7 +11,7 @@ const CARD_COMPONENTS = {
   v1: CharacterCard,
   v2: CharacterCardV2,
   v3: CharacterCardV3,
-  v5: CharacterCardV5,
+  v5: PinyinChart,
   v6: StrokeOrderCard,
 };
 

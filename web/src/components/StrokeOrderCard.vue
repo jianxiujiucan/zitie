@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from "vue";
-import CharacterCardV5 from "./CharacterCardV5.vue";
+import PinyinChart from "./PinyinChart.vue";
 import {
   buildStrokeRows,
   CELLS_PER_ROW,
@@ -8,11 +8,10 @@ import {
 } from "../utils/stroke-layout.js";
 
 /**
- * 笔顺表卡片（版式6）：每个字至少占两行田字格。
+ * 笔顺表卡片
  * 笔顺首行第 1 格为范字，其余 7 格放逐笔笔顺；放不下的笔画转到后续行，
  * 每个续行上方都有一行空白拼音格，且 8 格均可继续放笔画。
- * 最后一行复用写字表的 CharacterCardV5（拼音格 + 4 范字 + 4 组词格），
- * 两个根节点的边框拼接沿用版式5 的规则（各自上/左/右 2px 实线，底边由下一行顶边补齐）。
+ * 最后一行复用写字表的 PinyinChart（拼音格 + 4 范字 + 4 组词格），
  */
 const props = defineProps({
   /** 汉字数据对象；空字（占位行）时只渲染格子，placeholderRowUnits 为 1 时只补一组空行 */
@@ -145,15 +144,16 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
   </template>
 
   <!-- 最后一行田字格：与写字表一致（拼音格 + 4 范字 + 4 组词） -->
-  <CharacterCardV5
+  <PinyinChart
     v-if="showPracticeRow"
+    :showCount="false"
     :item="item"
     :grid-style="gridStyle"
   />
 </template>
 
 <style lang="scss" scoped>
-/* 外框与版式5 的 .wrapper 一致：上/左/右 2px 实线，底边由下一行（CharacterCardV5）顶边补齐 */
+/* 外框与版式5 的 .wrapper 一致：上/左/右 2px 实线，底边由下一行（PinyinChart）顶边补齐 */
 .stroke-row {
   border: 2px solid var(--cb-line);
   border-bottom: 0;

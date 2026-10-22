@@ -128,7 +128,7 @@ const pages = computed(() => {
   return out;
 });
 
-/** 空白占位行：CharacterCardV5 收到空字对象时只渲染格子、不渲染文字 */
+/** 空白占位行：PinyinChart 收到空字对象时只渲染格子、不渲染文字 */
 function makeBlankChar() {
   return { char: "", pinyin: "", pinyinAll: [], strokeCount: 0, words: [] };
 }

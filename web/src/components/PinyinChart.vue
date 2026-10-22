@@ -2,7 +2,7 @@
 import { computed } from "vue";
 
 /**
- * 单个字帖行（版式5，参照 design/version5/index.html）：
+ * 拼音+汉字+组词：
  * 上排 1 行 × 8 列拼音格（四线三格，前 3 格示范拼音），
  * 下排 4 列米字格范字 + 4 列组词格（2 个词，一词一格一字）。
  */
@@ -11,6 +11,8 @@ const props = defineProps({
   item: { type: Object, default: null },
   /** 描红格线样式：米字格 mi（加对角虚线）/ 田字格 tian（只留十字线）/ 无格 none */
   gridStyle: { type: String, default: "tian" },
+  /** 是否显示该字的笔画数 */
+  showCount: { type: Boolean, default: true },
 });
 
 const hasGrid = computed(() => props.gridStyle !== "none");
@@ -44,7 +46,10 @@ const wordChars = computed(() => {
       <ul>
         <li v-for="n in 8" :key="n">
           <p class="char" v-if="n <= 3">{{ item?.pinyin ?? "" }}</p>
-          <p v-if="n === 4 && item?.strokeCount" class="stroke-count">
+          <p
+            v-if="n === 4 && item?.strokeCount && showCount"
+            class="stroke-count"
+          >
             共{{ item.strokeCount }}笔
           </p>
         </li>

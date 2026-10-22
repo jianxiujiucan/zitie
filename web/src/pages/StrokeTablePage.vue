@@ -679,14 +679,14 @@ onMounted(async () => {
 }
 
 /* 笔顺表专用：.wrapper 容器内的文字统一为描红灰 #ccc（拼音、范字、组词、括号）。
-   CharacterCardV5 与写字表共用，规则限定在本页容器内（预览 .page-shell + 导出 .offscreen-shell），
+   PinyinChart 与写字表共用，规则限定在本页容器内（预览 .page-shell + 导出 .offscreen-shell），
    写字表页面不受影响 */
 .page-shell :deep(.wrapper),
 .offscreen-shell :deep(.wrapper) {
   color: #ccc;
 }
 
-/* 「共X笔」在 CharacterCardV5 里有全局黑色规则（.stroke-count），这里用更高优先级压掉 */
+/* 「共X笔」在 PinyinChart 里有全局黑色规则（.stroke-count），这里用更高优先级压掉 */
 
 .loading {
   padding: 60px 0;
