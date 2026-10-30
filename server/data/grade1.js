@@ -140,7 +140,7 @@ const grade1 = [
     radical: "田",
     radicalCount: 5,
     structure: "独体",
-    words: ["田里", "麦田"],
+    words: ["水田", "心田"],
     volume: "上册",
     lesson: "日月山川",
   },
