@@ -45,16 +45,30 @@ const strokeTotal = computed(() =>
   getDisplayedStrokeTotal(props.item, props.strokePaths)
 );
 
-/** 按真实格宽拆分后的笔顺行；无笔画时仍保留一行空格 */
-const strokeRows = computed(() => buildStrokeRows(strokeTotal.value));
+/** 按真实格宽拆分后的笔顺行；跨页片段只渲染本页分到的行，并保留原始行号 */
+const strokeRows = computed(() => {
+  const rows = buildStrokeRows(strokeTotal.value);
+  const start = props.item?.strokeRowStart ?? 0;
+  const end = props.item?.strokeRowEnd ?? rows.length;
+  return rows.slice(start, end).map((row, index) => ({
+    row,
+    rowIndex: start + index,
+  }));
+});
 
-/** 一页剩余 1 组时，占位卡片只补一组空行，不再渲染临摹练习行 */
-const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
+/** 跨页时只有最后一个片段渲染临摹行；一组空白占位卡片也不渲染临摹行 */
+const showPracticeRow = computed(
+  () =>
+    props.item?.showPracticeRow ?? props.item?.placeholderRowUnits !== 1
+);
 </script>
 
 <template>
   <!-- 笔顺可占多行；首行显示拼音、笔画数和范字，续行只保留空白拼音格与剩余笔顺 -->
-  <template v-for="(row, rowIndex) in strokeRows" :key="rowIndex">
+  <template
+    v-for="({ row, rowIndex }, rowPosition) in strokeRows"
+    :key="rowIndex"
+  >
     <article class="wrapper">
       <div class="pinyin">
         <svg
@@ -86,7 +100,12 @@ const showPracticeRow = computed(() => props.item?.placeholderRowUnits !== 1);
         </ul>
       </div>
     </article>
-    <div class="stroke-row" :class="{ standalone: !showPracticeRow }">
+    <div
+      class="stroke-row"
+      :class="{
+        standalone: !showPracticeRow && rowPosition === strokeRows.length - 1,
+      }"
+    >
       <ul>
         <li v-if="rowIndex === 0">
           <svg

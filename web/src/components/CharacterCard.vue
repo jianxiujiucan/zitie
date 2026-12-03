@@ -93,7 +93,13 @@ const firstRowTexts = computed(() => {
 
         <div class="pinyin">
           <ul>
-            <li v-for="n in 7" :key="n">
+            <li
+              v-for="n in 7"
+              :key="n"
+              :style="{
+                'font-size': item?.pinyin.length > 5 ? '19px' : '21px',
+              }"
+            >
               <span v-if="n === 1">{{ item?.pinyin ?? "" }}</span>
             </li>
           </ul>
@@ -126,9 +132,9 @@ const firstRowTexts = computed(() => {
 <style scoped>
 /* 版式与配色 1:1 参照 design/html/index.html（--cb-line #7cab65 / --cb-line-soft #cde3c2） */
 .wrapper {
-  --grid-size: 72px;
-  width: 720px;
-  margin: 0 auto 40px;
+  --grid-size: 62px;
+  width: 620px;
+  margin: 0 auto 50px;
   font-family: var(--hz-font);
   color: var(--ink);
   border: 0;
@@ -144,8 +150,8 @@ const firstRowTexts = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 146px;
-  height: 146px;
+  width: 126px;
+  height: 126px;
   font-size: 88px;
   box-sizing: border-box;
   border: solid 2px var(--cb-line);
@@ -156,14 +162,14 @@ const firstRowTexts = computed(() => {
   border: solid 2px var(--cb-line);
   border-left: 0;
   overflow: hidden;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .order {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 51px;
+  height: 41px;
   border-bottom: solid 2px var(--cb-line);
 }
 
@@ -172,7 +178,7 @@ const firstRowTexts = computed(() => {
   align-items: center;
   padding: 10px 16px;
 
-  height: 48px;
+  height: 41px;
 }
 
 .detail ul {
@@ -223,7 +229,7 @@ const firstRowTexts = computed(() => {
   position: relative;
   display: flex;
   justify-content: space-between;
-  height: 42px;
+  height: 40px;
   font-family: var(--py-font);
   border-top: var(--cb-line) solid 2px;
 }
@@ -253,10 +259,10 @@ const firstRowTexts = computed(() => {
 
 .pinyin ul li {
   width: var(--grid-size);
-  height: 45px;
+  /* height: 45px; */
   border-right: 2px solid var(--cb-line);
   box-sizing: border-box;
-  font-size: 22px;
+  font-size: 21px;
   letter-spacing: -1px;
   text-align: center;
   line-height: 35px;
@@ -272,11 +278,11 @@ const firstRowTexts = computed(() => {
 }
 
 .pinyin::before {
-  top: 13px;
+  top: 12px;
 }
 
 .pinyin::after {
-  top: 27px;
+  top: 25px;
 }
 
 /* 描红格：72×72 方框 + 十字 dotted 虚线（米字格再叠对角虚线 svg） */
@@ -298,9 +304,10 @@ const firstRowTexts = computed(() => {
   border: solid 2px var(--cb-line);
   border-top: 0;
   border-right: 0;
-  font-size: 50px;
+  font-size: 42px;
   color: var(--cb-trace);
   box-sizing: border-box;
+  text-indent: 2px;
 }
 
 .grid li::before,

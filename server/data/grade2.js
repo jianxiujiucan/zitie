@@ -1754,7 +1754,7 @@ const grade2 = [
     radical: "竹",
     radicalCount: 6,
     structure: "上下",
-    words: ["门第", "次第"],
+    words: ["门第", "及第"],
     volume: "上册",
     lesson: "第17课",
   },

@@ -36,10 +36,10 @@ const useStrokeSvg = computed(() => {
  * （2 个词 × 2 字，与版式1/写字表同一取法；无字或词不足时留空）
  */
 const firstRowTexts = computed(() => {
-  if (!props.item) return Array(10).fill("");
+  if (!props.item) return Array(9).fill("");
   const words = props.item.words ?? [];
   return [
-    ...Array(6).fill(props.item.char),
+    ...Array(5).fill(props.item.char),
     words[0]?.[0] ?? "",
     words[0]?.[1] ?? "",
     words[1]?.[0] ?? "",
@@ -75,7 +75,7 @@ const firstRowTexts = computed(() => {
         <!-- 笔画数 | 部首 | 笔顺 -->
         <div class="detail">
           <div class="order">笔画数：{{ item?.strokeCount ?? "—" }}</div>
-          <div class="order">部首：{{ item?.radical || "—" }}</div>
+
           <div class="order">
             <p>笔顺：</p>
             <template v-if="item">
@@ -90,7 +90,7 @@ const firstRowTexts = computed(() => {
         <!-- 2 行 × 10 列描红格：首行 1-6 格范字（opacity 0.3）、7-10 格组词拆字，次行隐形范字（opacity 0 纯练习行）；田字格去掉对角线，无格不渲染内部虚线 -->
         <div class="text-list">
           <ul v-for="row in 2" :key="row">
-            <li v-for="n in 10" :key="n">
+            <li v-for="n in 9" :key="n">
               <svg
                 v-if="hasGrid"
                 class="mi-lines"
@@ -119,10 +119,10 @@ const firstRowTexts = computed(() => {
 <style scoped>
 /* 版式与配色参照 design/version2/theme.css；色值走 var()，配色方案切换对新版式同样生效 */
 .wrapper {
-  --grid-size: 88px;
+  --grid-size: 60px;
   display: flex;
   width: 100%;
-  margin-bottom: 60px;
+  margin-bottom: 30px;
   border: 2px solid var(--cb-line);
   font-family: var(--hz-font);
   color: var(--ink);
@@ -138,7 +138,7 @@ const firstRowTexts = computed(() => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 156px;
+  width: 114px;
   flex-shrink: 0;
   font-size: 18px;
   border-right: 2px solid var(--cb-line);
@@ -154,8 +154,8 @@ const firstRowTexts = computed(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 120px;
-  height: 120px;
+  width: 80px;
+  height: 80px;
   border: 1px solid var(--cb-line);
   font-size: 80px;
 }
@@ -177,20 +177,20 @@ const firstRowTexts = computed(() => {
 .detail {
   display: flex;
   align-items: center;
-  height: 50px;
-  line-height: 50px;
-  font-size: 22px;
-  border-bottom: 2px solid var(--cb-line);
+  height: 36px;
+  line-height: 36px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--cb-line);
 }
 
 .order {
   display: flex;
   align-items: center;
-  padding: 0 20px;
+  padding: 0 10px;
 }
 
 .order:not(:last-child) {
-  width: 176px;
+  width: 120px;
   flex-shrink: 0;
   border-right: 1px solid var(--cb-line);
 }
@@ -237,7 +237,7 @@ const firstRowTexts = computed(() => {
   position: relative;
   z-index: 1;
   margin: 0;
-  font-size: 58px;
+  font-size: 42px;
   color: var(--trace-text);
 }
 

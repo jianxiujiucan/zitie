@@ -11,8 +11,8 @@
  * 渲染模式（与写字表一致）：
  * - 按课分页：每课从新的一页开始，课名作为页标题；
  * - 一行拼音 + 一行田字格计为 1 组，每页最多 8 组；
- *   放入下一个字会超过 8 组时，该字移到下一页；
- * - 一页不足 8 组时用空白占位行补满，保证每页版式高度一致。
+ *   优先用后续汉字的笔顺行填满当前页，放不下的笔顺或临摹行接到下一页；
+ * - 一课最后一页不足 8 组时用空白占位行补满，保证每页版式高度一致。
  */
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import {
@@ -118,8 +118,8 @@ const volumeOptions = computed(() =>
 
 /**
  * 按课摊平成页：每课从新页开始；一个字实际占多少行组由
- * stroke-layout 统一计算，放入下一个字会超过 8 组时移到下一页。
- * 每页不足 8 组时用空白占位行补满（可补 1 组或 2 组），保证版式高度一致。
+ * stroke-layout 统一计算。空间不足时按行拆分字卡片，后续页接着排列，
+ * 使一课内除最后一页外均排满 8 组；最后一页用空白占位行补齐。
  */
 const pages = computed(() => {
   const out = [];
@@ -150,14 +150,38 @@ const pages = computed(() => {
         );
       }
 
-      if (usedRowUnits > 0 && usedRowUnits + rowUnits > ROW_UNITS_PER_PAGE) {
-        pushPage(lesson.name, items, usedRowUnits);
-        items = [];
-        usedRowUnits = 0;
-      }
+      // 逐行组装字卡片；页尾空间不足时允许一个字跨页，避免留下可用空行。
+      const strokeRowCount = rowUnits - 1;
+      let strokeRowStart = 0;
+      let practiceRowPending = true;
 
-      items.push(item);
-      usedRowUnits += rowUnits;
+      while (strokeRowStart < strokeRowCount || practiceRowPending) {
+        if (usedRowUnits === ROW_UNITS_PER_PAGE) {
+          pushPage(lesson.name, items, usedRowUnits);
+          items = [];
+          usedRowUnits = 0;
+        }
+
+        const availableRowUnits = ROW_UNITS_PER_PAGE - usedRowUnits;
+        const strokeRowEnd = Math.min(
+          strokeRowCount,
+          strokeRowStart + availableRowUnits
+        );
+        const fragmentStrokeRows = strokeRowEnd - strokeRowStart;
+        const includePracticeRow =
+          strokeRowEnd === strokeRowCount &&
+          fragmentStrokeRows < availableRowUnits;
+
+        items.push({
+          ...item,
+          strokeRowStart,
+          strokeRowEnd,
+          showPracticeRow: includePracticeRow,
+        });
+        usedRowUnits += fragmentStrokeRows + (includePracticeRow ? 1 : 0);
+        strokeRowStart = strokeRowEnd;
+        if (includePracticeRow) practiceRowPending = false;
+      }
     }
 
     if (items.length) pushPage(lesson.name, items, usedRowUnits);

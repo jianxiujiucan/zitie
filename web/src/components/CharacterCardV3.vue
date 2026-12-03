@@ -54,7 +54,7 @@ const useStrokeSvg = computed(() => {
 
       <div class="content">
         <!-- 中列：拼音 / 笔画 / 部首 / 结构 -->
-        <div class="detail">
+        <div class="detail" v-if="false">
           <ul>
             <li>
               拼音：<span class="py">{{ item?.pinyin ?? "—" }}</span>
@@ -103,7 +103,7 @@ const useStrokeSvg = computed(() => {
           <!-- 1 行 × 8 列描红格：第 1、4 格浅范字，其余空白（按设计稿透明度规则） -->
           <div class="text-list">
             <ul>
-              <li v-for="n in 8" :key="n">
+              <li v-for="n in 9" :key="n">
                 <svg
                   v-if="hasGrid"
                   class="mi-lines"
@@ -131,12 +131,12 @@ const useStrokeSvg = computed(() => {
 <style scoped>
 /* 版式与配色参照 design/version3/theme.css；色值走 var()，配色方案切换对新版式同样生效 */
 .wrapper {
-  --grid-size: 88px;
+  --grid-size: 62px;
   --text-opacity: 0.26;
-  --row-height: 43px;
+  --row-height: 31px;
   display: flex;
   width: 100%;
-  margin-bottom: 40px;
+  margin-bottom: 24px;
   border: 2px solid var(--cb-line);
   font-family: var(--hz-font);
   color: var(--ink);
@@ -152,9 +152,9 @@ const useStrokeSvg = computed(() => {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 168px;
+  width: 124px;
   flex-shrink: 0;
-  font-size: 18px;
+  font-size: 14px;
   border-right: 2px solid var(--cb-line);
 }
 
@@ -166,7 +166,7 @@ const useStrokeSvg = computed(() => {
   width: 96px;
   height: 96px;
   border: 2px solid var(--cb-line);
-  font-size: 80px;
+  font-size: 72px;
 }
 
 .text-main p {
@@ -177,11 +177,11 @@ const useStrokeSvg = computed(() => {
 
 .content {
   display: flex;
-  font-size: 22px;
+  font-size: 16px;
 }
 
 .detail {
-  width: 176px;
+  width: 106px;
   flex-shrink: 0;
   border-right: 2px solid var(--cb-line);
 }
@@ -209,7 +209,7 @@ const useStrokeSvg = computed(() => {
 
 .detail li .py {
   font-family: var(--py-font);
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .stroke {
@@ -233,14 +233,14 @@ const useStrokeSvg = computed(() => {
 .detail-header {
   display: flex;
   align-items: center;
-  height: var(--row-height);
+
   border-bottom: 1px solid var(--cb-line);
 }
 
 /* 拼音练习条：3 格 + 两条横向虚线，首格叠加浅灰范音 */
 .pinyin {
   position: relative;
-  height: var(--row-height);
+  height: 34px;
   flex-shrink: 0;
   font-family: var(--py-font);
 }
@@ -256,11 +256,11 @@ const useStrokeSvg = computed(() => {
 }
 
 .pinyin::before {
-  top: 14px;
+  top: 11px;
 }
 
 .pinyin::after {
-  top: 29px;
+  top: 22px;
 }
 
 .pinyin ul {
@@ -272,7 +272,7 @@ const useStrokeSvg = computed(() => {
 }
 
 .pinyin li {
-  width: 88px;
+  width: var(--grid-size);
   border-right: 1px solid var(--cb-line) !important;
 }
 
@@ -281,12 +281,13 @@ const useStrokeSvg = computed(() => {
   top: 0;
   left: 0;
   z-index: 1;
-  width: 88px;
+  width: var(--grid-size);
   height: 43px;
   margin: 0;
-  line-height: 37px;
-  font-size: 26px;
+  line-height: 30px;
+  font-size: 19px;
   text-align: center;
+  letter-spacing: -1px;
 }
 
 .words {
@@ -326,7 +327,7 @@ const useStrokeSvg = computed(() => {
   position: relative;
   z-index: 1;
   margin: 0;
-  font-size: 60px;
+  font-size: 48px;
   color: var(--trace-text);
 }
 

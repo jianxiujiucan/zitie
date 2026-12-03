@@ -73,8 +73,12 @@ const cardComponent = computed(
 /* 版式参照 design/html/index.html：720 宽、白底、行间 40px */
 .card-page {
   position: relative;
-  padding: 50px 60px;
-  height: 1100px;
+  padding: 50px 80px;
+  width: 772px;
+  height: 1092px;
+  border: solid 1px var(--cb-line);
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .page-head {
@@ -120,19 +124,12 @@ const cardComponent = computed(
 /* ===== 版式2 / 版式3 页级覆盖（页宽与留白取自 design/versionN/theme.css） =====
  * 设计稿无固定页高：还原 height 与页脚绝对定位，页脚随内容流 */
 .card-page.v2 {
-  width: 1138px;
-  padding: 80px 50px;
-  height: auto;
-}
-
-.card-page.v2 .head-fields {
-  font-size: 24px;
+  padding: 20px 57px;
 }
 
 .card-page.v3 {
-  width: 1212px;
-  padding: 80px 80px;
-  height: auto;
+  // width: 800px;
+  padding: 40px 42px;
 }
 
 /* 版式5 / 版式6（笔顺表）：行宽 8 列 × 80px + 边框 = 644px（design/version5/theme.css 的 --grid-size: 80px） */
@@ -141,13 +138,6 @@ const cardComponent = computed(
   width: 724px;
   padding: 30px 40px 20px;
   height: auto;
-}
-
-.card-page.v2 .page-title,
-.card-page.v3 .page-title,
-.card-page.v5 .page-title,
-.card-page.v6 .page-title {
-  font-size: 40px;
 }
 
 .card-page.v3 .head-fields {
