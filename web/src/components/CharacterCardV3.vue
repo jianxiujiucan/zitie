@@ -91,13 +91,25 @@ const useStrokeSvg = computed(() => {
               </ul>
               <p class="pinyin-text">{{ item?.pinyin ?? "" }}</p>
             </div>
-            <p class="words">
-              组词：
-              <template v-if="item?.words?.length">
-                <span v-for="w in item.words" :key="w">{{ w }}</span>
-              </template>
-              <span v-else>—</span>
-            </p>
+            <div class="detail">
+              <ul>
+                <li>
+                  笔画：<span>{{ item?.strokeCount ?? "—" }}</span>
+                </li>
+                <li>
+                  结构：<span>{{ item?.structure || "—" }}</span>
+                </li>
+                <li>
+                  组词：
+                  <template v-if="item?.words?.length">
+                    <span v-for="w in item.words" :key="w">{{ w }}</span>
+                  </template>
+                  <span v-else>—</span>
+                </li>
+              </ul>
+
+              <div class="words"></div>
+            </div>
           </div>
 
           <!-- 1 行 × 8 列描红格：第 1、4 格浅范字，其余空白（按设计稿透明度规则） -->
@@ -181,22 +193,20 @@ const useStrokeSvg = computed(() => {
 }
 
 .detail {
-  width: 106px;
-  flex-shrink: 0;
-  border-right: 2px solid var(--cb-line);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
 }
 
 .detail ul {
+  display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .detail li {
-  padding-left: 12px;
-  height: var(--row-height);
-  line-height: var(--row-height);
-  border-bottom: 1px solid var(--cb-line);
+  margin: 0 8px;
 }
 
 .detail li:last-child {
@@ -297,7 +307,6 @@ const useStrokeSvg = computed(() => {
 
 .words span {
   margin: 0 5px;
-  padding: 3px 8px;
 }
 
 .text-list ul {
