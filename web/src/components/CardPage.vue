@@ -76,7 +76,7 @@ const cardComponent = computed(
   padding: 50px 80px;
   width: 772px;
   height: 1092px;
-  border: solid 1px var(--cb-line);
+
   overflow: hidden;
   box-sizing: border-box;
 }

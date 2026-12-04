@@ -32,6 +32,17 @@ const useStrokeSvg = computed(() => {
 });
 
 /**
+ * 笔顺格子尺寸：笔画越多格子越小，避免行内溢出
+ * strokePaths.length ≤ 14 → 18px；15–17 → 16px；≥ 18 → 15px
+ */
+const strokeCellSize = computed(() => {
+  const count = props.strokePaths?.length ?? 0;
+  if (count <= 14) return 18;
+  if (count <= 17) return 16;
+  return 14;
+});
+
+/**
  * 描红格首行 10 格内容：1-6 格为当前汉字，7-10 格为组词拆字
  * （2 个词 × 2 字，与版式1/写字表同一取法；无字或词不足时留空）
  */
@@ -79,7 +90,12 @@ const firstRowTexts = computed(() => {
           <div class="order">
             <p>笔顺：</p>
             <template v-if="item">
-              <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
+              <StrokeSteps
+                v-if="useStrokeSvg"
+                :paths="strokePaths"
+                :cell-gap="4"
+                :cell-size="strokeCellSize"
+              />
               <span v-else class="stroke-text">{{
                 (item.strokeNames ?? []).join(" ")
               }}</span>
@@ -157,7 +173,8 @@ const firstRowTexts = computed(() => {
   width: 80px;
   height: 80px;
   border: 1px solid var(--cb-line);
-  font-size: 80px;
+  font-size: 58px;
+  text-indent: 1px;
 }
 
 .text-main p {
@@ -224,6 +241,9 @@ const firstRowTexts = computed(() => {
   height: var(--grid-size);
   border-top: 1px solid var(--cb-line);
   border-right: 1px solid var(--cb-line);
+}
+.text-list ul li:nth-child(6) {
+  border-left: 1px solid var(--cb-line);
 }
 
 .text-list ul:nth-child(1) .character {

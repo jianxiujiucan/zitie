@@ -76,7 +76,12 @@ const useStrokeSvg = computed(() => {
           <div class="stroke">
             <p>笔顺：</p>
             <template v-if="item">
-              <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
+              <StrokeSteps
+                v-if="useStrokeSvg"
+                :paths="strokePaths"
+                :cell-size="strokePaths.length > 17 ? 19 : 20"
+                :cell-gap="6"
+              />
               <span v-else class="stroke-text">{{
                 (item.strokeNames ?? []).join(" ")
               }}</span>
@@ -102,7 +107,9 @@ const useStrokeSvg = computed(() => {
                 <li>
                   组词：
                   <template v-if="item?.words?.length">
-                    <span v-for="w in item.words" :key="w">{{ w }}</span>
+                    <span>{{
+                      item.words.length ? item.words.join("、") : "—"
+                    }}</span>
                   </template>
                   <span v-else>—</span>
                 </li>
@@ -195,7 +202,7 @@ const useStrokeSvg = computed(() => {
 .detail {
   display: flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 0 0 10px;
 }
 
 .detail ul {
@@ -227,7 +234,7 @@ const useStrokeSvg = computed(() => {
   align-items: center;
   padding: 0 16px;
   height: var(--row-height);
-  font-size: 20px;
+  font-size: 18px;
   border-bottom: 1px solid var(--cb-line);
 }
 
@@ -261,7 +268,7 @@ const useStrokeSvg = computed(() => {
   left: 0;
   right: 0;
   width: 100%;
-  border-top: 1px dashed var(--cb-line);
+  border-top: 1px dashed var(--cb-line-soft);
   content: "";
 }
 
@@ -275,7 +282,6 @@ const useStrokeSvg = computed(() => {
 
 .pinyin ul {
   display: flex;
-  height: 43px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -298,6 +304,7 @@ const useStrokeSvg = computed(() => {
   font-size: 19px;
   text-align: center;
   letter-spacing: -1px;
+  color: var(--trace-text);
 }
 
 .words {

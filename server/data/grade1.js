@@ -632,7 +632,7 @@ const grade1 = [
     radical: "田",
     radicalCount: 5,
     structure: "上下",
-    words: ["男孩", "男子"],
+    words: ["男生", "男子"],
     volume: "上册",
     lesson: "识字6",
   },

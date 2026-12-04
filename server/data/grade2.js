@@ -1295,7 +1295,7 @@ const grade2 = [
     pinyin: "zhí",
     pinyinAll: ["zhí"],
     strokeCount: 8,
-    radical: "目",
+    radical: "十",
     radicalCount: 5,
     structure: "上下",
     words: ["直接", "直到"],

@@ -58,7 +58,11 @@ const firstRowTexts = computed(() => {
         <div class="order">
           <template v-if="item">
             <span>笔顺：</span>
-            <StrokeSteps v-if="useStrokeSvg" :paths="strokePaths" />
+            <StrokeSteps
+              v-if="useStrokeSvg"
+              :paths="strokePaths"
+              :cell-size="strokePaths?.length > 17 ? 19 : 22"
+            />
             <ol v-else class="stroke-list">
               <li
                 v-for="(name, i) in item.strokeNames ?? []"
@@ -83,11 +87,11 @@ const firstRowTexts = computed(() => {
             <li>
               部首：<span>{{ item.radical || "—" }}</span>
             </li>
-            <!-- <li>
+            <li>
               组词：<span>{{
                 item.words.length ? item.words.join("、") : "—"
               }}</span>
-            </li> -->
+            </li>
           </ul>
         </div>
 
@@ -171,6 +175,7 @@ const firstRowTexts = computed(() => {
   padding: 0 16px;
   height: 41px;
   border-bottom: solid 2px var(--cb-line);
+  white-space: nowrap;
 }
 
 .detail {
