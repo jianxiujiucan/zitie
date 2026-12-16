@@ -206,23 +206,3 @@ function toPlainPinyin(text) {
     .toLowerCase()
     .replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüńňǹ]/g, (c) => PINYIN_TONES[c] ?? c);
 }
-
-/** 导出当前年级的数据（JSON / CSV 文本） */
-export function toCsv(chars) {
-  const header = ['汉字', '拼音', '笔画数', '笔划（笔顺）', '部首', '部首笔画', '结构', '组词', '册', '课'];
-  const rows = chars.map((c) => [
-    c.char,
-    c.pinyin,
-    c.strokeCount,
-    (c.strokeNames ?? []).join(' '),
-    c.radical,
-    c.radicalCount,
-    c.structure,
-    c.words.join(' '),
-    c.volume ?? '',
-    c.lesson ?? '',
-  ]);
-  return [header, ...rows]
-    .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-    .join('\n');
-}

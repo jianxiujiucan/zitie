@@ -18,9 +18,6 @@ export const fetchGrade = (level) => request(`/api/grades/${level}`);
 /** 某个年级的逐笔 SVG 路径数据（{ level, strokes: {字: [path…]} | null }） */
 export const fetchGradeStrokes = (level) => request(`/api/grades/${level}/strokes`);
 
-/** 导出地址（JSON / CSV） */
-export const exportUrl = (level, format) => `${BASE}/api/grades/${level}/export?format=${format}`;
-
 /** 写字表：可用的年级册次列表 */
 export const fetchWriteVolumes = () => request('/api/write');
 

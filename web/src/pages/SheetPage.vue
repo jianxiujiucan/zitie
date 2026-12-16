@@ -1,14 +1,20 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import {
-  exportUrl,
   fetchGrade,
   fetchGrades,
   fetchGradeStrokes,
 } from "../api.js";
 import CardPage from "../components/CardPage.vue";
+import AppSelect from "../components/AppSelect.vue";
 import GenerateModal from "../components/GenerateModal.vue";
 import PreviewModal from "../components/PreviewModal.vue";
+import {
+  GRID_STYLE_OPTIONS,
+  IMAGE_FORMAT_OPTIONS,
+  SCALE_OPTIONS,
+  THEME_OPTIONS,
+} from "../utils/control-options.js";
 import {
   canvasToBlob,
   captureElement,
@@ -301,11 +307,6 @@ function closePreview() {
   }
 }
 
-function openExport(format) {
-  if (!grade.value) return;
-  window.open(exportUrl(grade.value.level, format), "_blank");
-}
-
 onMounted(async () => {
   try {
     await loadGrades();
@@ -319,71 +320,84 @@ onMounted(async () => {
 <template>
   <div class="app">
     <section class="panel">
+      <div class="panel-heading">
+        <span>练习设置</span>
+        <h2>字帖生成</h2>
+        <p>选择练习内容，调整字帖和导出样式。</p>
+      </div>
       <div class="controls">
         <label class="field">
           <span class="field-label">选择年级</span>
-          <select
-            :value="selection"
+          <AppSelect
+            :model-value="selection"
+            :options="gradeOptions"
+            option-label="text"
             :disabled="generating"
-            @change="loadGrade($event.target.value)"
-          >
-            <option v-for="o in gradeOptions" :key="o.value" :value="o.value">
-              {{ o.text }}
-            </option>
-          </select>
+            aria-label="选择年级"
+            @update:model-value="loadGrade"
+          />
         </label>
 
         <label v-if="!fixedLayout" class="field">
           <span class="field-label">页面样式</span>
-          <select v-model="layout" :disabled="generating">
-            <option v-for="l in LAYOUTS" :key="l.key" :value="l.key">
-              {{ l.label }}
-            </option>
-          </select>
+          <AppSelect
+            v-model="layout"
+            :options="LAYOUTS"
+            option-value="key"
+            :disabled="generating"
+            aria-label="页面样式"
+          />
         </label>
 
         <label class="field">
           <span class="field-label">格子样式</span>
-          <select v-model="options.gridStyle" :disabled="generating">
-            <option value="mi">米字格</option>
-            <option value="tian">田字格</option>
-            <option value="none">无格</option>
-          </select>
+          <AppSelect
+            v-model="options.gridStyle"
+            :options="GRID_STYLE_OPTIONS"
+            :disabled="generating"
+            aria-label="格子样式"
+          />
         </label>
 
         <label class="field">
           <span class="field-label">清晰度</span>
-          <select v-model.number="options.scale" :disabled="generating">
-            <option :value="2">标准（2 倍）</option>
-            <option :value="3">高清（3 倍）</option>
-          </select>
+          <AppSelect
+            v-model="options.scale"
+            :options="SCALE_OPTIONS"
+            :disabled="generating"
+            aria-label="清晰度"
+          />
         </label>
 
         <label class="field">
           <span class="field-label">图片格式</span>
-          <select v-model="options.format" :disabled="generating">
-            <option value="png">PNG（清晰）</option>
-            <option value="jpg">JPG（体积小）</option>
-          </select>
+          <AppSelect
+            v-model="options.format"
+            :options="IMAGE_FORMAT_OPTIONS"
+            :disabled="generating"
+            aria-label="图片格式"
+          />
         </label>
 
         <label class="field">
           <span class="field-label">配色方案</span>
-          <select v-model="theme" :disabled="generating">
-            <option value="default">清新绿（默认）</option>
-            <option value="blue">静谧蓝</option>
-            <option value="orange">暖阳橙</option>
-            <option value="purple">淡雅紫</option>
-          </select>
+          <AppSelect
+            v-model="theme"
+            :options="THEME_OPTIONS"
+            :disabled="generating"
+            aria-label="配色方案"
+          />
         </label>
 
         <label class="field">
           <span class="field-label">汉字字体</span>
-          <select v-model="hzFont" :disabled="generating">
-            <option v-for="f in FONT_OPTIONS" :key="f.key" :value="f.key">
-              {{ f.label }}
-            </option>
-          </select>
+          <AppSelect
+            v-model="hzFont"
+            :options="FONT_OPTIONS"
+            option-value="key"
+            :disabled="generating"
+            aria-label="汉字字体"
+          />
         </label>
 
         <div class="field actions">
@@ -417,20 +431,6 @@ onMounted(async () => {
             >
               预览当前页
             </button>
-            <button
-              class="btn ghost"
-              :disabled="generating"
-              @click="openExport('json')"
-            >
-              导出数据 JSON
-            </button>
-            <button
-              class="btn ghost"
-              :disabled="generating"
-              @click="openExport('csv')"
-            >
-              导出数据 CSV
-            </button>
           </div>
         </div>
       </div>
@@ -447,16 +447,17 @@ onMounted(async () => {
         <p v-if="error" class="status-text error">{{ error }}</p>
       </div>
       <div class="brand-side">
-        <a class="back-link" href="#/">← 返回菜单</a>
         <span class="version-tag">v1.0</span>
       </div>
     </section>
     <div class="main-container">
-      <header class="topbar">
-        <!-- <div class="brand">
+      <header class="content-header">
+        <div>
+          <p class="content-eyebrow">练习生成 / 字帖</p>
           <h1>{{ pageTitle }}</h1>
           <p>{{ pageSubtitle }}</p>
-        </div> -->
+        </div>
+        <span class="content-badge">字帖预览</span>
       </header>
       <main class="preview">
         <div v-if="loading" class="loading">正在加载汉字数据……</div>
@@ -619,7 +620,7 @@ onMounted(async () => {
 
 .field-label {
   font-size: 12px;
-  color: #fff;
+  color: var(--ink-soft);
 }
 
 .field select {
@@ -709,7 +710,7 @@ onMounted(async () => {
 .preview {
   width: 100%;
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   overflow-x: auto;
   padding: 4px 0 8px;
 }
@@ -736,7 +737,7 @@ onMounted(async () => {
 
 @media (max-width: 1140px) {
   .preview {
-    justify-content: center;
+    justify-content: safe center;
   }
 }
 </style>

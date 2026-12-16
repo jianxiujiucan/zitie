@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
-import { findChar, getGrade, getGrades, getGradeStrokes, getWriteTable, getWriteVolumes, GRADE_LABELS, searchChars, summary, toCsv } from './data/index.js';
+import { findChar, getGrade, getGrades, getGradeStrokes, getWriteTable, getWriteVolumes, GRADE_LABELS, searchChars, summary } from './data/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 /**
@@ -75,22 +75,6 @@ app.get('/api/write/:level/:volume', route(async (req, res) => {
 app.get('/api/search', route(async (req, res) => {
   const results = await searchChars(req.query.q, Number(req.query.limit) || 60);
   res.json({ q: req.query.q ?? '', count: results.length, results });
-}));
-
-/** 导出整个年级的数据文件（JSON / CSV） */
-app.get('/api/grades/:level/export', route(async (req, res) => {
-  const grade = await getGrade(req.params.level);
-  if (!grade) return res.status(404).json({ error: '年级不存在，可选值：1-6' });
-  const format = String(req.query.format || 'json').toLowerCase();
-  const base = `grade${grade.level}-${grade.label}汉字表`;
-  if (format === 'csv') {
-    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(base)}.csv"`);
-    return res.send(`\ufeff${toCsv(grade.chars)}`);
-  }
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(base)}.json"`);
-  return res.send(JSON.stringify({ ...grade }, null, 2));
 }));
 
 // 生产模式下托管前端静态资源（npm run build 之后可直接 npm start 访问）
