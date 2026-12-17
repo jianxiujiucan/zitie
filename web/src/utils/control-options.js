@@ -16,8 +16,8 @@ export const IMAGE_FORMAT_OPTIONS = [
 
 export const THEME_OPTIONS = [
   { value: "default", label: "松间碧（默认）" },
-  { value: "green", label: "清新绿（默认）" },
-  { value: "blue", label: "静谧蓝" },
-  { value: "orange", label: "暖阳橙" },
-  { value: "purple", label: "淡雅紫" },
+  { value: "green", label: "苔痕青" },
+  { value: "blue", label: "溪菘蓝" },
+  { value: "orange", label: "暮霞赭" },
+  { value: "purple", label: "烟萝紫" },
 ];
