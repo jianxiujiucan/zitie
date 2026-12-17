@@ -25,6 +25,7 @@ import PracticeLayout from "../components/PracticeLayout.vue";
 import WriteTableHead from "../components/WriteTableHead.vue";
 import GenerateModal from "../components/GenerateModal.vue";
 import PreviewModal from "../components/PreviewModal.vue";
+import { practiceSettings } from "../utils/practice-settings.js";
 import {
   canvasToBlob,
   captureElement,
@@ -41,7 +42,12 @@ const FILE_TAG = "笔顺表";
 
 const volumes = ref([]);
 /** 下拉框选中项：`年级序号-册次`，如 "1-上册" */
-const selection = ref("");
+const selection = computed({
+  get: () => practiceSettings.selection,
+  set: (value) => {
+    practiceSettings.selection = value;
+  },
+});
 const table = ref(null);
 /** 逐笔 SVG 路径表：{ 字: [path, …] }，未生成数据时为 null（按字回退文字笔画名称） */
 const strokeMap = ref(null);
@@ -59,23 +65,6 @@ const pageRef = ref(null);
  */
 const offscreenIndex = ref(0);
 const offscreenRef = ref(null);
-
-const options = reactive({
-  gridStyle: "tian",
-  scale: 2,
-  format: "png",
-});
-
-/** 汉字字体选项：family 为选中字体的首选字体名（空串表示直接用系统楷体） */
-const FONT_OPTIONS = [
-  { key: "tyz", family: '"田英章硬笔楷书简"', label: "田英章硬笔楷书简" },
-  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书" },
-  { key: "fzgbk", family: '"方正楷体_GBK"', label: "方正楷体_GBK（默认）" },
-  { key: "kaiti", family: "", label: "楷体" },
-];
-
-const theme = ref("default");
-const hzFont = ref("fzgbk");
 
 const generating = ref(false);
 /** 当前批量任务类型：zip（打包图片）或 pdf（合成 PDF），决定导出函数与文案 */
@@ -188,7 +177,12 @@ async function loadVolumes() {
   const data = await fetchWriteVolumes();
   volumes.value = data.volumes;
   if (data.volumes.length) {
-    selection.value = `${data.volumes[0].level}-${data.volumes[0].volume}`;
+    const selectionExists = data.volumes.some(
+      (volume) => selection.value === `${volume.level}-${volume.volume}`
+    );
+    if (!selectionExists) {
+      selection.value = `${data.volumes[0].level}-${data.volumes[0].volume}`;
+    }
   } else {
     error.value = "没有找到写字表数据（server data/write 目录为空）。";
   }
@@ -250,8 +244,8 @@ async function startGenerate(mode = "zip") {
       getPageElement: () => offscreenRef.value,
       goToPage: goToOffscreenPage,
       shouldStop: () => stopFlag,
-      scale: options.scale,
-      format: options.format,
+      scale: practiceSettings.scale,
+      format: practiceSettings.format,
       fileBaseName: `${table.value.label}${FILE_TAG}`,
       onProgress: (done, total) => {
         progress.done = done;
@@ -291,9 +285,9 @@ async function downloadCurrentPage() {
   if (!pageRef.value || !table.value || !currentPage.value) return;
   status.value = "正在导出当前页图片……";
   try {
-    const canvas = await captureElement(pageRef.value, options.scale);
-    const blob = await canvasToBlob(canvas, options.format);
-    const ext = options.format === "jpg" ? "jpg" : "png";
+    const canvas = await captureElement(pageRef.value, practiceSettings.scale);
+    const blob = await canvasToBlob(canvas, practiceSettings.format);
+    const ext = practiceSettings.format === "jpg" ? "jpg" : "png";
     downloadBlob(
       blob,
       `${table.value.label}${FILE_TAG}_${currentPage.value.title}_第${String(
@@ -315,7 +309,7 @@ async function previewCurrentPage() {
   if (!pageRef.value || !table.value || !currentPage.value) return;
   showPreview.value = true;
   try {
-    const canvas = await captureElement(pageRef.value, options.scale);
+    const canvas = await captureElement(pageRef.value, practiceSettings.scale);
     const blob = await canvasToBlob(canvas, "png");
     if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
     previewUrl.value = URL.createObjectURL(blob);
@@ -352,20 +346,8 @@ onMounted(async () => {
 
 <template>
   <PracticeLayout
-    sidebar-title="笔顺表生成"
-    sidebar-description="选择课程内容，设置笔顺练习和导出样式。"
-    eyebrow="练习生成 / 笔顺表"
-    title="小学汉字笔顺表生成器"
-    subtitle="逐笔展示汉字书写顺序，配合描红格进行笔顺练习。"
-    badge="笔顺表预览"
     :selection="selection"
     :selection-options="volumeOptions"
-    v-model:grid-style="options.gridStyle"
-    v-model:scale="options.scale"
-    v-model:format="options.format"
-    v-model:theme="theme"
-    v-model:hz-font="hzFont"
-    :font-options="FONT_OPTIONS"
     :generating="generating"
     :action-disabled="!table"
     :status-text="statusText"
@@ -389,7 +371,7 @@ onMounted(async () => {
       :page-number="pageNumber"
       :total-pages="totalPages"
       :items="currentPage.items"
-      :grid-style="options.gridStyle"
+      :grid-style="practiceSettings.gridStyle"
       :stroke-map="strokeMap"
       :total-chars="table?.charCount ?? 0"
       layout="v6"
@@ -412,7 +394,7 @@ onMounted(async () => {
           :page-number="offscreenIndex + 1"
           :total-pages="totalPages"
           :items="offscreenPage.items"
-          :grid-style="options.gridStyle"
+          :grid-style="practiceSettings.gridStyle"
           :stroke-map="strokeMap"
           :total-chars="table?.charCount ?? 0"
           layout="v6"

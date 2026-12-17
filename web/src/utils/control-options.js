@@ -22,3 +22,10 @@ export const THEME_OPTIONS = [
   { value: "orange", label: "暮霞赭" },
   { value: "purple", label: "烟萝紫" },
 ];
+
+export const FONT_OPTIONS = [
+  { key: "tyz", family: '"田英章硬笔楷书简"', label: "田英章硬笔楷书简" },
+  { key: "jxp", family: '"荆霄鹏楷书"', label: "荆霄鹏楷书" },
+  { key: "fzgbk", family: '"方正楷体_GBK"', label: "方正楷体_GBK" },
+  { key: "kaiti", family: "", label: "楷体" },
+];

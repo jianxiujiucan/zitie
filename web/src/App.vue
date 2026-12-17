@@ -18,9 +18,6 @@ const PAGES = {
     icon: "帖",
     component: SheetPage,
     props: {
-      pageTitle: "小学汉字字帖生成器",
-      pageSubtitle:
-        "一至六年级生字（拼音 / 笔划 / 笔画数 / 组词 / 结构 / 部首）",
       fileTag: "生字",
     },
   },
