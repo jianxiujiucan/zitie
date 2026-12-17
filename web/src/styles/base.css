@@ -18,7 +18,7 @@
   --cb-line: #1fa084;
   --cb-line-soft: #ceebe5;
   --cb-trace: #ceebe5;
-  --cb-hover: #f3f9f0;
+  --cb-hover: #ceebe5;
   --cb-stroke-red: #ef4444;
   --hz-font: "荆霄鹏楷书", "田英章硬笔楷书简", "方正楷体_GBK", "KaiTi",
     "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif;
@@ -35,11 +35,25 @@
  * 的值，需要单独调整时在块内补一行覆盖即可。
  * ================================================================= */
 
+/* 幽砚黑  */
+[data-theme="blank"] {
+  --ink: rgb(50, 50, 50);
+  --ink-soft: rgb(109, 109, 109);
+  --line: rgb(227, 227, 227);
+  --brand: #404040;
+  --brand-soft: rgb(232, 232, 232);
+  --brand-strong: #222;
+  --cb-line: #404040;
+  --cb-line-soft: rgb(215, 215, 215);
+  --cb-trace: rgb(218, 218, 218);
+  --cb-hover: rgb(228, 228, 228);
+}
+
 /* 清新绿 */
 [data-theme="green"] {
   --ink: #33312e;
   --ink-soft: #6d675f;
-  --line: #c3d9ec;
+  --line: #cde3c2;
   --brand: #7cab65;
   --brand-soft: #e8f1f9;
   --brand-strong: rgb(100, 139, 80);
