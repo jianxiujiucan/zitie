@@ -32,22 +32,6 @@ const MENU_ITEMS = [
       <p>统编版语文一至六年级生字 · 请选择要生成的练习类型</p>
     </header>
 
-    <nav class="menu-list">
-      <a
-        v-for="item in MENU_ITEMS"
-        :key="item.key"
-        class="menu-card"
-        :href="`#/${item.key}`"
-      >
-        <span class="menu-icon" aria-hidden="true">{{ item.icon }}</span>
-        <span class="menu-text">
-          <span class="menu-title">{{ item.title }}</span>
-          <span class="menu-desc">{{ item.desc }}</span>
-        </span>
-        <span class="menu-arrow" aria-hidden="true">→</span>
-      </a>
-    </nav>
-
     <footer class="menu-foot">
       <p>生字表来源：统编版（人教版）小学语文 12 册</p>
     </footer>

@@ -10,19 +10,13 @@
  * - 每页最多 8 个字（版式5），一课超过 8 字时拆成多页；
  * - 一页不足 8 字时下面留空，不补空行。
  */
-import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
+import { computed, nextTick, onMounted, reactive, ref } from "vue";
 import { fetchWriteTable, fetchWriteVolumes } from "../api.js";
 import CardPage from "../components/CardPage.vue";
-import AppSelect from "../components/AppSelect.vue";
+import PracticeLayout from "../components/PracticeLayout.vue";
 import WriteTableHead from "../components/WriteTableHead.vue";
 import GenerateModal from "../components/GenerateModal.vue";
 import PreviewModal from "../components/PreviewModal.vue";
-import {
-  GRID_STYLE_OPTIONS,
-  IMAGE_FORMAT_OPTIONS,
-  SCALE_OPTIONS,
-  THEME_OPTIONS,
-} from "../utils/control-options.js";
 import {
   canvasToBlob,
   captureElement,
@@ -61,17 +55,6 @@ const options = reactive({
   format: "png",
 });
 
-/** 配色方案：切换 <html> 的 data-theme，对应 base.css 里的主题块；
- *  immediate 保证进入页面时主题与下拉框初值一致（不受上一页面残留影响） */
-const theme = ref("default");
-watch(
-  theme,
-  (v) => {
-    document.documentElement.dataset.theme = v;
-  },
-  { immediate: true }
-);
-
 /** 汉字字体选项：family 为选中字体的首选字体名（空串表示直接用系统楷体） */
 const FONT_OPTIONS = [
   { key: "tyz", family: '"田英章硬笔楷书简"', label: "田英章硬笔楷书简" },
@@ -80,23 +63,8 @@ const FONT_OPTIONS = [
   { key: "kaiti", family: "", label: "楷体" },
 ];
 
-/** 汉字字体：在 <html> 上内联覆盖 --hz-font（优先级高于 base.css 的 :root），
- *  首选字体缺失时依次回退到系统楷体；
- *  immediate 保证进入页面时字体与下拉框初值一致（不受上一页面残留影响） */
+const theme = ref("default");
 const hzFont = ref("kaiti");
-watch(
-  hzFont,
-  (v) => {
-    const o = FONT_OPTIONS.find((f) => f.key === v);
-    const fallback =
-      '"KaiTi", "STKaiti", "Kaiti SC", "楷体", "Kaiti TC", serif';
-    document.documentElement.style.setProperty(
-      "--hz-font",
-      o?.family ? `${o.family}, ${fallback}` : fallback
-    );
-  },
-  { immediate: true }
-);
 
 const generating = ref(false);
 /** 当前批量任务类型：zip（打包图片）或 pdf（合成 PDF），决定导出函数与文案 */
@@ -290,6 +258,12 @@ function closePreview() {
   }
 }
 
+const statusText = computed(() => {
+  if (status.value) return status.value;
+  if (!table.value) return "正在加载数据……";
+  return `${table.value.label}共 ${table.value.lessonCount} 课 ${table.value.charCount} 个生字，每页 ${CHARS_PER_PAGE} 个，共 ${totalPages.value} 张图片。`;
+});
+
 onMounted(async () => {
   try {
     await loadVolumes();
@@ -301,358 +275,88 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="app">
-    <section class="panel">
-      <div class="panel-heading">
-        <span>练习设置</span>
-        <h2>写字表生成</h2>
-        <p>按课选择写字内容，设置书写和导出样式。</p>
-      </div>
-      <div class="controls">
-        <label class="field">
-          <span class="field-label">选择年级</span>
-          <AppSelect
-            :model-value="selection"
-            :options="volumeOptions"
-            option-label="text"
-            :disabled="generating"
-            aria-label="选择年级"
-            @update:model-value="loadTable"
-          />
-        </label>
-
-        <label class="field">
-          <span class="field-label">格子样式</span>
-          <AppSelect
-            v-model="options.gridStyle"
-            :options="GRID_STYLE_OPTIONS"
-            :disabled="generating"
-            aria-label="格子样式"
-          />
-        </label>
-
-        <label class="field">
-          <span class="field-label">清晰度</span>
-          <AppSelect
-            v-model="options.scale"
-            :options="SCALE_OPTIONS"
-            :disabled="generating"
-            aria-label="清晰度"
-          />
-        </label>
-
-        <label class="field">
-          <span class="field-label">图片格式</span>
-          <AppSelect
-            v-model="options.format"
-            :options="IMAGE_FORMAT_OPTIONS"
-            :disabled="generating"
-            aria-label="图片格式"
-          />
-        </label>
-
-        <label class="field">
-          <span class="field-label">配色方案</span>
-          <AppSelect
-            v-model="theme"
-            :options="THEME_OPTIONS"
-            :disabled="generating"
-            aria-label="配色方案"
-          />
-        </label>
-
-        <label class="field">
-          <span class="field-label">汉字字体</span>
-          <AppSelect
-            v-model="hzFont"
-            :options="FONT_OPTIONS"
-            option-value="key"
-            :disabled="generating"
-            aria-label="汉字字体"
-          />
-        </label>
-
-        <div class="field actions">
-          <span class="field-label">操作</span>
-          <div class="action-row">
-            <button
-              class="btn primary"
-              :disabled="generating || !table"
-              @click="startGenerate('zip')"
-            >
-              {{ generating ? "生成中…" : "一键生成全部图片" }}
-            </button>
-            <button
-              class="btn primary"
-              :disabled="generating || !table"
-              @click="startGenerate('pdf')"
-            >
-              {{ generating ? "生成中…" : "一键生成 PDF" }}
-            </button>
-            <button
-              class="btn"
-              :disabled="generating || !table"
-              @click="downloadCurrentPage"
-            >
-              导出当前页图片
-            </button>
-            <button
-              class="btn"
-              :disabled="generating || !table"
-              @click="previewCurrentPage"
-            >
-              预览当前页
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="status-area">
-        <p class="status-text">
-          <template v-if="status">{{ status }}</template>
-          <template v-else-if="table">
-            {{ table.label }}共 {{ table.lessonCount }} 课
-            {{ table.charCount }} 个生字，每页 {{ CHARS_PER_PAGE }} 个，共
-            {{ totalPages }} 张图片。
-          </template>
-          <template v-else>正在加载数据……</template>
-        </p>
-        <p v-if="error" class="status-text error">{{ error }}</p>
-      </div>
-      <div class="brand-side">
-        <span class="version-tag">v1.0</span>
-      </div>
-    </section>
-
-    <div class="main-container">
-      <header class="content-header">
-        <div>
-          <p class="content-eyebrow">练习生成 / 写字表</p>
-          <h1>小学汉字写字表生成器</h1>
-          <p>按课编排的大字书写练习，支持逐页预览和批量导出。</p>
-        </div>
-        <span class="content-badge">写字表预览</span>
-      </header>
-
-      <main class="preview">
-        <div v-if="loading" class="loading">正在加载写字表数据……</div>
-        <div v-else ref="pageRef" class="page-shell">
-          <CardPage
-            v-if="currentPage"
-            :grade-label="currentPage.title"
-            :page-number="pageNumber"
-            :total-pages="totalPages"
-            :items="currentPage.items"
-            :grid-style="options.gridStyle"
-            :total-chars="table?.charCount ?? 0"
-            layout="v5"
-          >
-            <template #head="{ title }">
-              <WriteTableHead :title="title" />
-            </template>
-          </CardPage>
-        </div>
-      </main>
-
-      <nav class="pager">
-        <button
-          class="btn"
-          :disabled="pageNumber <= 1 || generating"
-          @click="goToPage(pageIndex - 1)"
-        >
-          ← 上一页
-        </button>
-        <div class="pager-info">
-          <select
-            class="pager-select"
-            :value="pageIndex"
-            :disabled="generating"
-            @change="goToPage(Number($event.target.value))"
-          >
-            <option v-for="(p, n) in pages" :key="n" :value="n">
-              {{ p.title }}（第 {{ n + 1 }} 页）
-            </option>
-          </select>
-          <span class="page-total">共 {{ totalPages }} 页</span>
-        </div>
-        <button
-          class="btn"
-          :disabled="pageNumber >= totalPages || generating"
-          @click="goToPage(pageIndex + 1)"
-        >
-          下一页 →
-        </button>
-      </nav>
-    </div>
-
-    <!-- 批量生成的离屏渲染容器：移出视口，主预览区不跳页 -->
-    <div
-      v-if="generating"
-      ref="offscreenRef"
-      class="offscreen-shell"
-      aria-hidden="true"
+  <PracticeLayout
+    sidebar-title="写字表生成"
+    sidebar-description="按课选择写字内容，设置书写和导出样式。"
+    eyebrow="练习生成 / 写字表"
+    title="小学汉字写字表生成器"
+    subtitle="按课编排的大字书写练习，支持逐页预览和批量导出。"
+    badge="写字表预览"
+    :selection="selection"
+    :selection-options="volumeOptions"
+    v-model:grid-style="options.gridStyle"
+    v-model:scale="options.scale"
+    v-model:format="options.format"
+    v-model:theme="theme"
+    v-model:hz-font="hzFont"
+    :font-options="FONT_OPTIONS"
+    :generating="generating"
+    :action-disabled="!table"
+    :status-text="statusText"
+    :error="error"
+    :loading="loading"
+    loading-text="正在加载写字表数据……"
+    :page-index="pageIndex"
+    :page-number="pageNumber"
+    :total-pages="totalPages"
+    :pager-items="pages"
+    @update:selection="loadTable"
+    @generate="startGenerate"
+    @download="downloadCurrentPage"
+    @preview="previewCurrentPage"
+    @go-page="goToPage"
+    @preview-ref="pageRef = $event"
+  >
+    <CardPage
+      v-if="currentPage"
+      :grade-label="currentPage.title"
+      :page-number="pageNumber"
+      :total-pages="totalPages"
+      :items="currentPage.items"
+      :grid-style="options.gridStyle"
+      :total-chars="table?.charCount ?? 0"
+      layout="v5"
     >
-      <CardPage
-        v-if="offscreenPage"
-        :grade-label="offscreenPage.title"
-        :page-number="offscreenIndex + 1"
-        :total-pages="totalPages"
-        :items="offscreenPage.items"
-        :grid-style="options.gridStyle"
-        :total-chars="table?.charCount ?? 0"
-        layout="v5"
+      <template #head="{ title }">
+        <WriteTableHead :title="title" />
+      </template>
+    </CardPage>
+
+    <template #after>
+      <div
+        v-if="generating"
+        ref="offscreenRef"
+        class="offscreen-shell"
+        aria-hidden="true"
       >
-        <template #head="{ title }">
-          <WriteTableHead :title="title" />
-        </template>
-      </CardPage>
-    </div>
+        <CardPage
+          v-if="offscreenPage"
+          :grade-label="offscreenPage.title"
+          :page-number="offscreenIndex + 1"
+          :total-pages="totalPages"
+          :items="offscreenPage.items"
+          :grid-style="options.gridStyle"
+          :total-chars="table?.charCount ?? 0"
+          layout="v5"
+        >
+          <template #head="{ title }">
+            <WriteTableHead :title="title" />
+          </template>
+        </CardPage>
+      </div>
 
-    <!-- 生成进度弹窗（环形进度条） -->
-    <GenerateModal
-      v-if="generating"
-      :title="generateMode === 'pdf' ? '正在生成 PDF' : '正在生成图片'"
-      :done="progress.done"
-      :total="progress.total"
-      @cancel="cancelGenerate"
-    />
-
-    <!-- 当前页 A4 预览弹窗 -->
-    <PreviewModal
-      v-if="showPreview"
-      :image-url="previewUrl"
-      @close="closePreview"
-    />
-  </div>
+      <GenerateModal
+        v-if="generating"
+        :title="generateMode === 'pdf' ? '正在生成 PDF' : '正在生成图片'"
+        :done="progress.done"
+        :total="progress.total"
+        @cancel="cancelGenerate"
+      />
+      <PreviewModal
+        v-if="showPreview"
+        :image-url="previewUrl"
+        @close="closePreview"
+      />
+    </template>
+  </PracticeLayout>
 </template>
-
-<style scoped>
-.page-title {
-  font-weight: normal;
-}
-
-.main-container {
-  display: flex;
-}
-
-.topbar {
-  width: 100%;
-  max-width: 1140px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.brand h1 {
-  margin: 0;
-  font-size: 26px;
-  letter-spacing: 0.04em;
-  color: #2b2925;
-}
-
-.brand p {
-  margin: 6px 0 0;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.brand-side {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.back-link {
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-  font-size: 13px;
-  color: var(--ink-soft);
-  text-decoration: none;
-  transition: all 0.15s ease;
-}
-
-.back-link:hover {
-  border-color: var(--cb-trace);
-  background: var(--cb-hover);
-  color: var(--ink);
-}
-
-.version-tag {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--brand-soft);
-  color: var(--brand);
-  font-size: 12px;
-}
-
-/* .panel {
-  width: 100%;
-  max-width: 1140px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--card);
-} */
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 18px;
-  align-items: flex-end;
-}
-
-/* 离屏渲染容器：移出视口但保持完整布局，供 html2canvas 截图 */
-.offscreen-shell {
-  position: fixed;
-  top: 0;
-  left: -10000px;
-  pointer-events: none;
-}
-
-.status-text {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.status-text.error {
-  color: var(--warn);
-}
-
-.preview {
-  width: 100%;
-  display: flex;
-  justify-content: safe center;
-  overflow-x: auto;
-  padding: 4px 0 8px;
-}
-
-.page-shell {
-  flex: 0 0 auto;
-}
-
-.loading {
-  padding: 60px 0;
-  color: var(--ink-soft);
-}
-
-.foot {
-  max-width: 1140px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: #9c9384;
-}
-
-.foot p {
-  margin: 0;
-}
-
-@media (max-width: 1140px) {
-  .preview {
-    justify-content: safe center;
-  }
-}
-</style>

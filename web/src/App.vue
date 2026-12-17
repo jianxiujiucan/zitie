@@ -3,6 +3,7 @@ import { ref, watch } from "vue";
 import SheetPage from "./pages/SheetPage.vue";
 import WritingTablePage from "./pages/WritingTablePage.vue";
 import StrokeTablePage from "./pages/StrokeTablePage.vue";
+import SiteLogo from "./components/SiteLogo.vue";
 
 const APP_TITLE = "小学汉字练习";
 
@@ -62,7 +63,9 @@ watch(
   <div class="admin-shell">
     <header class="admin-header">
       <a class="admin-brand" href="#/zitie" aria-label="小学汉字练习首页">
-        <span class="admin-logo" aria-hidden="true">汉</span>
+        <span class="admin-logo" aria-hidden="true">
+          <SiteLogo color="#ffffff" />
+        </span>
         <span class="admin-brand-text">
           <strong>{{ APP_TITLE }}</strong>
           <small>练习生成工具台</small>
@@ -110,7 +113,7 @@ watch(
   gap: 42px;
   padding: 0 28px;
   border-bottom: 1px solid #e5e9ec;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--brand);
   box-shadow: 0 1px 5px rgba(31, 45, 38, 0.04);
 }
 
@@ -119,21 +122,16 @@ watch(
   display: flex;
   align-items: center;
   gap: 11px;
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
 }
 
 .admin-logo {
   width: 38px;
   height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: var(--brand);
-  color: #fff;
-  font-family: var(--hz-font);
-  font-size: 23px;
-  box-shadow: 0 4px 10px rgba(65, 105, 52, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .admin-brand-text {
@@ -148,7 +146,7 @@ watch(
 }
 
 .admin-brand-text small {
-  color: #8a938d;
+  color: rgba(255, 255, 255, 0.8);
   font-size: 11px;
   letter-spacing: 0.08em;
 }
@@ -168,7 +166,7 @@ watch(
   justify-content: center;
   gap: 8px;
   padding: 0 18px;
-  color: #68716b;
+  color: #fff;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -194,10 +192,11 @@ watch(
 .admin-nav-item.active {
   color: var(--brand-strong);
   font-weight: 600;
+  background: #fff;
 }
 
 .admin-nav-item.active::after {
-  background: var(--brand);
+  background: #fff;
 }
 
 .admin-nav-icon {
@@ -207,6 +206,7 @@ watch(
   place-items: center;
   border-radius: 7px;
   background: #f0f3f1;
+  color: var(--brand);
   font-family: var(--hz-font);
   font-size: 15px;
 }
